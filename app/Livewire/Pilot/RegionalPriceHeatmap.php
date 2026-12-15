@@ -22,7 +22,7 @@ class RegionalPriceHeatmap extends Component
     {
         /** @var User|null $user */
         $user = Auth::user();
-        $currency = ($user instanceof User && $user->currency !== '') ? $user->currency : 'PHP';
+        $currency = $user instanceof User ? ($user->currency ?: 'PHP') : 'PHP';
 
         $cells = $service->buildCitySpreads($this->fuelType, $this->citySearch);
 

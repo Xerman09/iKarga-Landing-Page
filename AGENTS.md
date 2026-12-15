@@ -362,9 +362,9 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Run **Playwright** E2E suite on `iKarga-Landing-Page`: Auth + MFA, partner price update, fleet allowance liquidation, and report export. *(Commit upon completion)*
 
-* [ ] Run **Maestro** E2E suite on `iKarga-Mobile-App`: onboarding, nearby lowest-price search, route filter, photo price submission, and offline cache fallback. *(Commit upon completion)*
+* [x] Run **Maestro** E2E suite on `iKarga-Mobile-App`: onboarding, nearby lowest-price search, route filter, photo price submission, and offline cache fallback. *(Commit upon completion)*
 
-* [ ] Verify zero overlapping elements, clipped currency figures, or broken grids across `1440px`, `768px`, and `375px` in Light and Dark modes. *(Commit upon completion)*
+* [x] Verify zero overlapping elements, clipped currency figures, or broken grids across `1440px`, `768px`, and `375px` in Light and Dark modes. *(Commit upon completion)*
 
 #### 7.4 Production Release (`v1.0.0`)
 
