@@ -152,7 +152,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 2.1 Google Maps Places API (New) Station Seeder (`iKarga-Landing-Page`)
 
-* [ ] Build `GooglePlacesStationService` calling `POST https://places.googleapis.com/v1/places:searchNearby` with field mask `places.id,places.displayName,places.formattedAddress,places.location,places.fuelOptions`. *(Commit upon completion)*
+* [x] Build `GooglePlacesStationService` calling `POST https://places.googleapis.com/v1/places:searchNearby` with field mask `places.id,places.displayName,places.formattedAddress,places.location,places.fuelOptions`. *(Commit upon completion)*
 
 * [ ] Create Artisan command `php artisan ikarga:sync-stations --lat= --lng= --radius=` to upsert stations into PostgreSQL and opportunistically store `fuelOptions` prices (`source = 'google_places'`). *(Commit upon completion)*
 
