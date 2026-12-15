@@ -108,7 +108,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
   * [x] `station_promos`, `doe_baselines`, and `audit_logs`. *(Commit upon completion)*
 
-* [ ] Add PostGIS `GIST` index on `stations(location)` and composite indexes on `fuel_prices(station_id, fuel_type, is_deleted, updated_at DESC)` and `refuel_logs(fleet_id, vehicle_id, created_at DESC)`. *(Commit upon completion)*
+* [x] Add PostGIS `GIST` index on `stations(location)` and composite indexes on `fuel_prices(station_id, fuel_type, is_deleted, updated_at DESC)` and `refuel_logs(fleet_id, vehicle_id, created_at DESC)`. *(Commit upon completion)*
 
 #### 1.2 Authentication, Sessions & Security Controls (`iKarga-Landing-Page`)
 
