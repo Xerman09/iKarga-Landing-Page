@@ -138,7 +138,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Build `CurrencyFormatter` (`PHP` -> `₱1,250.00`, `USD` -> `$1,250.00`) and `DateFormatter` (converting UTC `TIMESTAMPTZ` to user's selected timezone, e.g., `Dec 15, 2026 • 6:00 AM`). *(Commit upon completion)*
 
-* [ ] Build Auth & Profile API endpoints (`POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `GET /api/v1/me`, `PATCH /api/v1/me/preferences`) using dedicated `FormRequest` classes. *(Commit upon completion)*
+* [x] Build Auth & Profile API endpoints (`POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `GET /api/v1/me`, `PATCH /api/v1/me/preferences`) using dedicated `FormRequest` classes. *(Commit upon completion)*
 
 #### 1.5 Phase 1 Testing & Verification
 

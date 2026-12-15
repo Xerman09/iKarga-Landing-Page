@@ -3,6 +3,30 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Api\HealthController;
+use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', HealthController::class)->name('api.health');
+
+Route::prefix('v1')->name('api.v1.')->group(function (): void {
+    Route::prefix('auth')->name('auth.')->group(function (): void {
+        Route::post('/register', [AuthController::class, 'register'])
+            ->middleware('throttle:auth')
+            ->name('register');
+
+        Route::post('/login', [AuthController::class, 'login'])
+            ->middleware('throttle:auth')
+            ->name('login');
+
+        Route::post('/logout', [AuthController::class, 'logout'])
+            ->middleware('auth:sanctum')
+            ->name('logout');
+    });
+
+    Route::middleware('auth:sanctum')->group(function (): void {
+        Route::get('/me', [ProfileController::class, 'show'])->name('me.show');
+        Route::patch('/me/preferences', [ProfileController::class, 'updatePreferences'])
+            ->name('me.preferences.update');
+    });
+});
