@@ -214,7 +214,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Write Pest feature tests for partner price publishing, promo CRUD, and cross-station authorization isolation. *(Commit upon completion)*
 
-* [ ] Verify responsive layout at `1440px`, `768px`, and `375px` in Light and Dark modes. *(Commit upon completion)*
+* [x] Verify responsive layout at `1440px`, `768px`, and `375px` in Light and Dark modes. *(Commit upon completion)*
 
 * [ ] **Phase 3 Exit Gate:** All tests and visual checks pass, commit `v0.4.0`, and run `git push -u origin feat/phase-3-landing-and-partners`.
 
