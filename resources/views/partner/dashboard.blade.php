@@ -94,6 +94,7 @@
                     />
                 @else
                     <livewire:partner.live-price-publisher :station-id="$station->id" />
+                    <livewire:partner.price-history-log :station-id="$station->id" />
                 @endif
             </div>
         </main>

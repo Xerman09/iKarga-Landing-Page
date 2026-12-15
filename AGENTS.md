@@ -200,7 +200,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Implement **Instant Price Publishing** form (Livewire): update per-liter prices for all fuel grades in real time, immediately promoting the station to Tier 1 (`source = 'partner'`, `is_partner_verified = true`) and logging an `audit_logs` entry. *(Commit upon completion)*
 
-* [ ] Display historical price change log with human-readable timestamps in the partner's selected timezone. *(Commit upon completion)*
+* [x] Display historical price change log with human-readable timestamps in the partner's selected timezone. *(Commit upon completion)*
 
 #### 3.3 Station Partner Console — Promos & Local Benchmarking (`iKarga-Landing-Page`)
 
