@@ -354,7 +354,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Verify PostgreSQL Row-Level Security (RLS) policies, HMAC-SHA256 webhook signature verification, centralized tamper-evident audit logs, and PII redaction in error logs (Sentry + `correlation_id`). *(Commit upon completion)*
 
-* [ ] Document and verify automated encrypted off-site backups (`RPO <= 1h`, `RTO <= 4h`) and incident response playbook (aligned with NPC 72-hour breach reporting). *(Commit upon completion)*
+* [x] Document and verify automated encrypted off-site backups (`RPO <= 1h`, `RTO <= 4h`) and incident response playbook (aligned with NPC 72-hour breach reporting). *(Commit upon completion)*
 
 * [ ] Run `composer audit` and `npm audit` and resolve all high/critical vulnerabilities. *(Commit upon completion)*
 
