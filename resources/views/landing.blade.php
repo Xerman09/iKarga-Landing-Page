@@ -70,6 +70,10 @@
                 <a href="#partners" x-on:click="mobileOpen = false" class="rounded-lg px-3 py-2 text-sm font-medium text-text-primary hover:bg-brand-tint">Station Partners</a>
                 <a href="#pilot" x-on:click="mobileOpen = false" class="rounded-lg px-3 py-2 text-sm font-medium text-text-primary hover:bg-brand-tint">DOTr &amp; LGU Pilot</a>
                 <a href="/partner" class="rounded-lg px-3 py-2 text-sm font-semibold text-brand-primary hover:bg-brand-tint">Partner Console</a>
+                <a href="{{ $apkDownloadUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-brand-primary bg-brand-tint px-4 py-2.5 text-sm font-semibold text-brand-primary">
+                    <x-lucide-download class="h-4 w-4" aria-hidden="true" />
+                    <span>Download Android App (APK)</span>
+                </a>
                 <a href="#request-demo" x-on:click="mobileOpen = false" class="mt-1 inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-semibold text-white">Request Demo</a>
             </div>
         </nav>
@@ -95,8 +99,17 @@
 
                     <div class="mt-8 flex flex-wrap items-center gap-3">
                         <a
-                            href="#request-demo"
+                            href="{{ $apkDownloadUrl }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
                             class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand-primary px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                        >
+                            <x-lucide-download class="h-4 w-4" aria-hidden="true" />
+                            <span>Download Android App (APK)</span>
+                        </a>
+                        <a
+                            href="#request-demo"
+                            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-brand-primary bg-brand-tint px-5 py-3 text-sm font-semibold text-brand-primary transition-colors hover:bg-brand-primary hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
                         >
                             <span>Book a Fleet or Pilot Demo</span>
                             <x-lucide-arrow-right class="h-4 w-4" aria-hidden="true" />
@@ -640,6 +653,7 @@
             </div>
             <div class="flex flex-col items-start gap-2 sm:items-end">
                 <nav aria-label="Footer legal links" class="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-200">
+                    <a href="{{ $apkDownloadUrl }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-white underline-offset-4 hover:underline">Download Android APK</a>
                     <a href="{{ route('legal.privacy') }}" class="underline-offset-4 hover:underline">Privacy Policy</a>
                     <a href="{{ route('legal.terms') }}" class="underline-offset-4 hover:underline">Terms of Service</a>
                     <a href="{{ route('legal.refund') }}" class="underline-offset-4 hover:underline">Refund Policy</a>

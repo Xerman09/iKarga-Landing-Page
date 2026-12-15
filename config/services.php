@@ -56,4 +56,8 @@ return [
         'signing_secret' => env('WEBHOOK_SIGNING_SECRET'),
     ],
 
+    'mobile' => [
+        'apk_download_url' => env('MOBILE_APK_DOWNLOAD_URL', 'https://github.com/Xerman09/iKarga-Mobile-App/releases/tag/v1.0.0'),
+    ],
+
 ];
