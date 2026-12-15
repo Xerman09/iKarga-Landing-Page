@@ -94,6 +94,7 @@
                     />
                 @else
                     <livewire:partner.live-price-publisher :station-id="$station->id" />
+                    <livewire:partner.competitive-benchmarking :station-id="$station->id" />
                     <livewire:partner.promo-manager :station-id="$station->id" />
                     <livewire:partner.price-history-log :station-id="$station->id" />
                 @endif

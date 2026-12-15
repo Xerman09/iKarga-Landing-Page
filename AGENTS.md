@@ -206,7 +206,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Build **Fleet & PUV Promo Manager**: create/pause targeted per-liter rebates or off-peak discounts for registered PUV cooperatives and fleets. *(Commit upon completion)*
 
-* [ ] Build **Anonymized Competitive Benchmarking** widget: compare the partner's current prices against anonymized min/avg/max prices of neighboring stations within a `3 km`–`5 km` radius. *(Commit upon completion)*
+* [x] Build **Anonymized Competitive Benchmarking** widget: compare the partner's current prices against anonymized min/avg/max prices of neighboring stations within a `3 km`–`5 km` radius. *(Commit upon completion)*
 
 #### 3.4 Phase 3 QA & Visual Verification
 
