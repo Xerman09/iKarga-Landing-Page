@@ -116,7 +116,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Enforce `Argon2id` password hashing in `config/hashing.php`. *(Commit upon completion)*
 
-* [ ] Configure **Laravel Fortify** with mandatory Multi-Factor Authentication (MFA/2FA) for `fleet_manager`, `pilot_viewer`, and `super_admin` roles. *(Commit upon completion)*
+* [x] Configure **Laravel Fortify** with mandatory Multi-Factor Authentication (MFA/2FA) for `fleet_manager`, `pilot_viewer`, and `super_admin` roles. *(Commit upon completion)*
 
 * [ ] Apply strict rate limiting (`throttle:auth`) on login, registration, password reset, and OTP endpoints. *(Commit upon completion)*
 
