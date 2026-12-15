@@ -5,11 +5,11 @@
             <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
                 <a href="/" class="flex items-center gap-2.5">
                     <img
-                        src="{{ asset('images/ikarga-logo.png') }}"
+                        src="{{ asset('images/ikarga-mark.png') }}"
                         alt="iKarga logo"
                         width="36"
                         height="36"
-                        class="h-9 w-9 rounded-md bg-white p-0.5 object-contain"
+                        class="h-9 w-9 object-contain"
                     >
                     <span class="flex flex-col leading-tight">
                         <span class="font-display text-base font-bold">iKarga Partner</span>

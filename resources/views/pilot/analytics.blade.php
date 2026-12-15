@@ -4,11 +4,11 @@
             <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
                 <div class="flex items-center gap-3">
                     <img
-                        src="{{ asset('images/ikarga-logo.png') }}"
+                        src="{{ asset('images/ikarga-mark.png') }}"
                         alt="iKarga logo"
                         width="36"
                         height="36"
-                        class="h-9 w-9 rounded-md bg-white p-0.5 object-contain"
+                        class="h-9 w-9 object-contain"
                     >
                     <div>
                         <h1 class="font-display text-lg font-bold">iKarga Institutional Pilot Analytics</h1>
