@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\FleetWhitelistController;
 use App\Http\Controllers\Api\V1\PriceReportController;
 use App\Http\Controllers\Api\V1\ProfileController;
 use App\Http\Controllers\Api\V1\StationController;
@@ -39,5 +40,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::post('/stations/{station}/price-reports', [PriceReportController::class, 'store'])
             ->middleware('throttle:reports')
             ->name('stations.price-reports.store');
+
+        Route::get('/fleet/whitelisted-stations', [FleetWhitelistController::class, 'index'])
+            ->name('fleet.whitelisted-stations.index');
     });
 });

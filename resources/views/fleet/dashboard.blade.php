@@ -89,6 +89,7 @@
                     <div id="fleet-workspace" class="space-y-6">
                         <livewire:fleet.savings-dashboard :fleet-id="$fleet->id" />
                         <livewire:fleet.vehicle-manager :fleet-id="$fleet->id" />
+                        <livewire:fleet.corridor-whitelist-manager :fleet-id="$fleet->id" />
                     </div>
                 @endif
             </div>

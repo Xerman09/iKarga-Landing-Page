@@ -312,7 +312,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 6.2 Route-Aligned Station Whitelisting & Anomaly Alerts (`iKarga-Landing-Page`)
 
-* [ ] Build **Route Corridor Whitelisting**: let operators pin approved, lowest-cost stations along fixed PUV franchises or delivery routes and push them to assigned drivers' mobile apps. *(Commit upon completion)*
+* [x] Build **Route Corridor Whitelisting**: let operators pin approved, lowest-cost stations along fixed PUV franchises or delivery routes and push them to assigned drivers' mobile apps. *(Commit upon completion)*
 
 * [ ] Build `DetectFuelAnomalyJob` flagging abnormal refuel frequency, off-route refueling outside whitelisted stations, or sudden `km/L` efficiency drops (`--status-danger`). *(Commit upon completion)*
 
