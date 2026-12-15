@@ -224,45 +224,45 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 4.1 Mobile Auth, Onboarding & Preferences (`iKarga-Mobile-App`)
 
-* [ ] Build Login, Register (with explicit opt-in consent checkboxes), and Profile Settings screens connected to `/api/v1/auth/*` and `/api/v1/me/preferences`. *(Commit upon completion)*
+* [x] Build Login, Register (with explicit opt-in consent checkboxes), and Profile Settings screens connected to `/api/v1/auth/*` and `/api/v1/me/preferences`. *(Commit upon completion)*
 
-* [ ] Store Sanctum bearer tokens strictly in `expo-secure-store`. *(Commit upon completion)*
+* [x] Store Sanctum bearer tokens strictly in `expo-secure-store`. *(Commit upon completion)*
 
-* [ ] Implement user-selectable **Timezone**, **Currency**, **Default Fuel Grade**, and **Light/Dark Mode** toggle. *(Commit upon completion)*
+* [x] Implement user-selectable **Timezone**, **Currency**, **Default Fuel Grade**, and **Light/Dark Mode** toggle. *(Commit upon completion)*
 
 #### 4.2 Nearby Fuel Price Map, List & Detour Calculator (`iKarga-Mobile-App`)
 
-* [ ] Implement foreground GPS location request with clear rationale and a manual City/Barangay searchable fallback if GPS is denied or unavailable. *(Commit upon completion)*
+* [x] Implement foreground GPS location request with clear rationale and a manual City/Barangay searchable fallback if GPS is denied or unavailable. *(Commit upon completion)*
 
-* [ ] Build **Nearby Stations** screen with toggleable Map View and List View (highlighting Lowest Nearby with `--status-savings`, price source badge, freshness timestamp, and Net Savings badge). *(Commit upon completion)*
+* [x] Build **Nearby Stations** screen with toggleable Map View and List View (highlighting Lowest Nearby with `--status-savings`, price source badge, freshness timestamp, and Net Savings badge). *(Commit upon completion)*
 
-* [ ] Add searchable filter sheet: Fuel Grade, Radius, 24/7 Open, Payment Methods, and Amenities (debounce search inputs by `300ms`). *(Commit upon completion)*
+* [x] Add searchable filter sheet: Fuel Grade, Radius, 24/7 Open, Payment Methods, and Amenities (debounce search inputs by `300ms`). *(Commit upon completion)*
 
-* [ ] Build **Station Detail** screen with one-tap navigation launch (Google Maps / Waze) and active PUV promos. *(Commit upon completion)*
+* [x] Build **Station Detail** screen with one-tap navigation launch (Google Maps / Waze) and active PUV promos. *(Commit upon completion)*
 
 #### 4.3 Personal Refuel Log, Savings Tracker & Price Alerts (`iKarga-Mobile-App`)
 
-* [ ] Build **Log Refuel** screen (station, fuel grade, liters, price/L, odometer) calling `POST /api/v1/refuel-logs` with an `Idempotency-Key` header. *(Commit upon completion)*
+* [x] Build **Log Refuel** screen (station, fuel grade, liters, price/L, odometer) calling `POST /api/v1/refuel-logs` with an `Idempotency-Key` header. *(Commit upon completion)*
 
-* [ ] Build **My Savings Dashboard** showing Daily, Monthly, and Annual savings vs. area average formatted cleanly in user's currency. *(Commit upon completion)*
+* [x] Build **My Savings Dashboard** showing Daily, Monthly, and Annual savings vs. area average formatted cleanly in user's currency. *(Commit upon completion)*
 
-* [ ] Integrate Expo Push Notifications for weekly Tuesday price hike/rollback advisories. *(Commit upon completion)*
+* [x] Integrate Expo Push Notifications for weekly Tuesday price hike/rollback advisories. *(Commit upon completion)*
 
 #### 4.4 Offline-First Caching & In-App OTA Updates (`iKarga-Mobile-App`)
 
-* [ ] Cache latest synced nearby stations and regular route stations in local storage (SQLite/MMKV) so prices remain readable offline. *(Commit upon completion)*
+* [x] Cache latest synced nearby stations and regular route stations in local storage (SQLite/MMKV) so prices remain readable offline. *(Commit upon completion)*
 
-* [ ] Queue offline refuel logs locally, show non-blocking `OfflineBanner`, and auto-sync with exponential backoff when connectivity returns. *(Commit upon completion)*
+* [x] Queue offline refuel logs locally, show non-blocking `OfflineBanner`, and auto-sync with exponential backoff when connectivity returns. *(Commit upon completion)*
 
-* [ ] Implement silent/in-app OTA updates via `expo-updates` (in-app banner -> download -> `Updates.reloadAsync()`; never redirect to external browser). *(Commit upon completion)*
+* [x] Implement silent/in-app OTA updates via `expo-updates` (in-app banner -> download -> `Updates.reloadAsync()`; never redirect to external browser). *(Commit upon completion)*
 
 #### 4.5 Phase 4 Testing & Test APK Build
 
-* [ ] Write Jest unit/component tests for savings formatting, offline queue retry, and filter logic. *(Commit upon completion)*
+* [x] Write Jest unit/component tests for savings formatting, offline queue retry, and filter logic. *(Commit upon completion)*
 
-* [ ] Trigger GitHub Actions Android APK workflow, monitor via `gh run watch`, and verify APK size optimization (`arm64-v8a` + R8). *(Commit upon completion)*
+* [x] Trigger GitHub Actions Android APK workflow, monitor via `gh run watch`, and verify APK size optimization (`arm64-v8a` + R8). *(Commit upon completion)*
 
-* [ ] **Phase 4 Exit Gate:** All Jest tests pass, APK builds cleanly, commit `v0.5.0`, and run `git push -u origin feat/phase-4-driver-mobile-mvp`.
+* [x] **Phase 4 Exit Gate:** All Jest tests pass, APK builds cleanly, commit `v0.5.0`, and run `git push -u origin feat/phase-4-driver-mobile-mvp`.
 
 ### Phase 5: Crowdsourcing, AI Vision OCR & Moderation (`v0.6.0`)
 
@@ -270,15 +270,15 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 5.1 Mobile Price Reporting & Camera Capture (`iKarga-Mobile-App`)
 
-* [ ] Add one-tap **"Confirm Price"** button on Station Detail screen to refresh staleness timestamp. *(Commit upon completion)*
+* [x] Add one-tap **"Confirm Price"** button on Station Detail screen to refresh staleness timestamp. *(Commit upon completion)*
 
-* [ ] Add **"Report / Snap Price Board"** flow allowing drivers to enter manual prices or capture a photo of a roadside price pylon or fuel receipt (queued offline if disconnected). *(Commit upon completion)*
+* [x] Add **"Report / Snap Price Board"** flow allowing drivers to enter manual prices or capture a photo of a roadside price pylon or fuel receipt (queued offline if disconnected). *(Commit upon completion)*
 
-* [ ] Display driver reward points balance and contribution history. *(Commit upon completion)*
+* [x] Display driver reward points balance and contribution history. *(Commit upon completion)*
 
 #### 5.2 Laravel 13 AI SDK (Gemini OCR) Async Pipeline (`iKarga-Landing-Page`)
 
-* [ ] Build `POST /api/v1/stations/{station}/price-reports` with strict file validation (`image/jpeg`, `image/png`, `image/webp`, max `5 MB`), rate limiting, and server-side EXIF metadata stripping. *(Commit upon completion)*
+* [x] Build `POST /api/v1/stations/{station}/price-reports` with strict file validation (`image/jpeg`, `image/png`, `image/webp`, max `5 MB`), rate limiting, and server-side EXIF metadata stripping. *(Commit upon completion)*
 
 * [ ] Dispatch `ProcessPriceBoardOcrJob` to **Laravel Horizon (Redis)** with exponential retry and dead-letter failed-job logging. *(Commit upon completion)*
 

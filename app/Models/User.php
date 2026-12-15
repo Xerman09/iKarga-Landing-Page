@@ -44,6 +44,8 @@ class User extends Authenticatable
         'reward_points',
         'fleet_id',
         'station_id',
+        'is_banned',
+        'banned_at',
     ];
 
     /**
@@ -69,6 +71,8 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'reward_points' => 'integer',
+            'is_banned' => 'boolean',
+            'banned_at' => 'datetime',
             'is_deleted' => 'boolean',
             'deleted_at' => 'datetime',
             'two_factor_confirmed_at' => 'datetime',

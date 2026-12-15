@@ -49,5 +49,12 @@ class AppServiceProvider extends ServiceProvider
                     abort(429, 'Too many authentication attempts. Please try again later.', $headers);
                 });
         });
+
+        RateLimiter::for('reports', function (Request $request): Limit {
+            $user = $request->user();
+            $key = ($user !== null ? (string) $user->id : 'guest').'|'.$request->ip();
+
+            return Limit::perMinute(20)->by($key);
+        });
     }
 }
