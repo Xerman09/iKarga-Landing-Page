@@ -1,0 +1,64 @@
+<aside
+    id="ikarga-cookie-banner"
+    role="region"
+    aria-label="Cookie and Data Privacy Consent"
+    class="fixed inset-x-0 bottom-0 z-50 border-t border-border-subtle bg-bg-surface/95 px-4 py-4 shadow-lg backdrop-blur"
+    data-cookie-banner
+>
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+        <div class="text-xs leading-relaxed text-text-secondary">
+            <p class="font-semibold text-text-primary">
+                Cookie &amp; RA 10173 Data Privacy Notice
+            </p>
+            <p class="mt-1">
+                iKarga (Powered by USIntellix) uses strictly necessary session and CSRF cookies to secure your account.
+                Optional analytics cookies remain disabled unless you explicitly accept. Read our
+                <a href="{{ route('legal.privacy') }}" class="font-semibold text-brand-primary underline">Privacy Policy</a>
+                and
+                <a href="{{ route('legal.cookies') }}" class="font-semibold text-brand-primary underline">Cookie Policy</a>
+                or contact our DPO at
+                <a href="mailto:dpo@ikarga.ph" class="font-semibold text-brand-primary underline">dpo@ikarga.ph</a>.
+            </p>
+        </div>
+
+        <div class="flex shrink-0 flex-wrap items-center gap-2">
+            <button
+                type="button"
+                data-cookie-choice="essential"
+                class="min-h-11 rounded-lg border border-border-subtle bg-bg-canvas px-4 py-2 text-xs font-semibold text-text-primary transition hover:bg-brand-tint focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+            >
+                Essential Only
+            </button>
+            <button
+                type="button"
+                data-cookie-choice="all"
+                class="min-h-11 rounded-lg bg-brand-primary px-4 py-2 text-xs font-semibold text-white transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+            >
+                Accept Optional Analytics
+            </button>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            try {
+                const banner = document.getElementById('ikarga-cookie-banner');
+                if (!banner) return;
+                const saved = localStorage.getItem('ikarga-cookie-consent');
+                if (saved === 'essential' || saved === 'all') {
+                    banner.style.display = 'none';
+                    return;
+                }
+                banner.querySelectorAll('[data-cookie-choice]').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const choice = btn.getAttribute('data-cookie-choice') || 'essential';
+                        localStorage.setItem('ikarga-cookie-consent', choice);
+                        banner.style.display = 'none';
+                    });
+                });
+            } catch (e) {
+                // Keep banner accessible if storage is unavailable
+            }
+        })();
+    </script>
+</aside>

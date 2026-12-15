@@ -43,6 +43,8 @@
 <body class="min-h-full bg-bg-canvas text-text-primary antialiased">
     {{ $slot }}
 
+    <x-ui.cookie-consent-banner />
+
     @livewireScripts
 </body>
 </html>

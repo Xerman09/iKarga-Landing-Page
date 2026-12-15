@@ -9,6 +9,7 @@ use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\Partner\PartnerDashboardController;
 use App\Http\Controllers\Pilot\PilotAnalyticsController;
+use App\Http\Controllers\UnsubscribeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing');
@@ -24,6 +25,8 @@ Route::prefix('legal')
         Route::get('/refund', [LegalController::class, 'refund'])->name('refund');
         Route::get('/cookies', [LegalController::class, 'cookies'])->name('cookies');
     });
+
+Route::get('/unsubscribe/{token}', UnsubscribeController::class)->name('email.unsubscribe');
 
 Route::middleware(['auth', 'partner.access'])
     ->prefix('partner')

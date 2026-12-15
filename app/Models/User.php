@@ -46,6 +46,10 @@ class User extends Authenticatable
         'station_id',
         'is_banned',
         'banned_at',
+        'marketing_opt_in',
+        'email_unsubscribed_at',
+        'unsubscribe_token',
+        'anonymized_at',
     ];
 
     /**
@@ -73,6 +77,9 @@ class User extends Authenticatable
             'reward_points' => 'integer',
             'is_banned' => 'boolean',
             'banned_at' => 'datetime',
+            'marketing_opt_in' => 'boolean',
+            'email_unsubscribed_at' => 'datetime',
+            'anonymized_at' => 'datetime',
             'is_deleted' => 'boolean',
             'deleted_at' => 'datetime',
             'two_factor_confirmed_at' => 'datetime',
