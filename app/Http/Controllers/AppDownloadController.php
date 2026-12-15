@@ -4,34 +4,35 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class AppDownloadController extends Controller
 {
     /**
-     * Serve the locally hosted Android APK directly as an attachment when present,
-     * redirect to an explicitly configured MOBILE_APK_DOWNLOAD_URL,
-     * or show the branded Android download guide instead of a broken 404 redirect.
+     * Trigger an immediate automatic Android APK download:
+     * 1) Serve local public/downloads/iKarga-android.apk if present on the host, or
+     * 2) Redirect directly to the verified GitHub Release latest APK binary asset.
      */
-    public function android(): BinaryFileResponse|RedirectResponse|View
+    public function android(): BinaryFileResponse|RedirectResponse
     {
         $localApk = public_path('downloads/iKarga-android.apk');
 
         if (is_file($localApk)) {
-            return response()->download($localApk, 'iKarga-v1.0.0.apk', [
+            return response()->download($localApk, 'iKarga-android.apk', [
                 'Content-Type' => 'application/vnd.android.package-archive',
             ]);
         }
 
-        $configuredUrl = trim((string) config('services.mobile.apk_download_url', ''));
-        if ($configuredUrl !== '' && ! str_contains($configuredUrl, 'releases/latest/download/iKarga-android.apk')) {
-            return redirect()->away($configuredUrl);
-        }
+        $directUrl = trim((string) config(
+            'services.mobile.apk_download_url',
+            'https://github.com/Xerman09/iKarga-Mobile-App/releases/latest/download/iKarga-android.apk'
+        ));
 
-        return view('download.android', [
-            'releasesUrl' => 'https://github.com/Xerman09/iKarga-Mobile-App/releases',
-        ]);
+        return redirect()->away(
+            $directUrl !== ''
+                ? $directUrl
+                : 'https://github.com/Xerman09/iKarga-Mobile-App/releases/latest/download/iKarga-android.apk'
+        );
     }
 }
