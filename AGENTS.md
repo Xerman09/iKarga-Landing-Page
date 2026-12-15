@@ -190,7 +190,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Build responsive marketing landing page (`/`) branded **iKarga — Powered by USIntellix** using the USIntellix Blue palette (Light & Dark Mode). *(Commit upon completion)*
 
-* [ ] Include sections: Hero with live savings estimator widget, Driver & PUV Benefits, Fleet Operator ROI Calculator (1 to 500+ vehicles), Station Partner Program, DOTr/LGU Pilot Proposition, and Partner/Demo Request Form (protected by Cloudflare Turnstile). *(Commit upon completion)*
+* [x] Include sections: Hero with live savings estimator widget, Driver & PUV Benefits, Fleet Operator ROI Calculator (1 to 500+ vehicles), Station Partner Program, DOTr/LGU Pilot Proposition, and Partner/Demo Request Form (protected by Cloudflare Turnstile). *(Commit upon completion)*
 
 * [ ] Verify WCAG AA color contrast, semantic HTML, descriptive `alt` text, and keyboard navigation. *(Commit upon completion)*
 
