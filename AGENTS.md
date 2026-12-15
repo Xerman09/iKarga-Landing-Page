@@ -56,7 +56,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
   * [x] Theme toggle (Light/Dark persistence). *(Commit upon completion)*
 
-  * [ ] Searchable dropdown/select component (embedded filter input). *(Commit upon completion)*
+  * [x] Searchable dropdown/select component (embedded filter input). *(Commit upon completion)*
 
   * [ ] Standard UI state components: Skeleton Loader, Empty State (with CTA), and Error State (with Retry button). *(Commit upon completion)*
 
