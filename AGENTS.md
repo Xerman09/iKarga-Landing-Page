@@ -94,7 +94,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [ ] Create backward-compatible migrations (each with a tested `down()` rollback) for:
 
-  * [ ] `users` (with `timezone`, `currency`, `default_fuel_type`, `reward_points`). *(Commit upon completion)*
+  * [x] `users` (with `timezone`, `currency`, `default_fuel_type`, `reward_points`). *(Commit upon completion)*
 
   * [ ] `fleets` & `vehicles` (linked to `fleet_id`, `plate_number`, `fuel_type`, `expected_km_per_liter`). *(Commit upon completion)*
 
