@@ -4,6 +4,7 @@ use App\Http\Middleware\EnsureFleetRole;
 use App\Http\Middleware\EnsurePartnerRole;
 use App\Http\Middleware\EnsurePrivilegedMfaEnabled;
 use App\Http\Middleware\EnsureSuperAdminRole;
+use App\Http\Middleware\RequireIdempotencyKey;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -22,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'partner.access' => EnsurePartnerRole::class,
             'admin.access' => EnsureSuperAdminRole::class,
             'fleet.access' => EnsureFleetRole::class,
+            'idempotency.required' => RequireIdempotencyKey::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

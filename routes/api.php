@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\FleetAllowanceController;
 use App\Http\Controllers\Api\V1\FleetWhitelistController;
 use App\Http\Controllers\Api\V1\PriceReportController;
 use App\Http\Controllers\Api\V1\ProfileController;
@@ -43,5 +44,17 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
 
         Route::get('/fleet/whitelisted-stations', [FleetWhitelistController::class, 'index'])
             ->name('fleet.whitelisted-stations.index');
+
+        Route::post('/fleet/allowances', [FleetAllowanceController::class, 'disburse'])
+            ->middleware(['mfa.required', 'idempotency.required'])
+            ->name('fleet.allowances.disburse');
+
+        Route::post('/fleet/allowances/{allowance}/liquidate', [FleetAllowanceController::class, 'liquidate'])
+            ->middleware(['idempotency.required'])
+            ->name('fleet.allowances.liquidate');
+
+        Route::post('/fleet/allowances/{allowance}/approve', [FleetAllowanceController::class, 'approve'])
+            ->middleware(['mfa.required', 'idempotency.required'])
+            ->name('fleet.allowances.approve');
     });
 });
