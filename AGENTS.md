@@ -308,7 +308,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Implement Vehicle CRUD (plate number, vehicle type, fuel grade, assigned driver, expected `km/L`). *(Commit upon completion)*
 
-* [ ] Build **Multi-Vehicle Savings Dashboard** aggregating actual spend vs. city baseline spend per unit and across the entire fleet (10 to 500+ units). *(Commit upon completion)*
+* [x] Build **Multi-Vehicle Savings Dashboard** aggregating actual spend vs. city baseline spend per unit and across the entire fleet (10 to 500+ units). *(Commit upon completion)*
 
 #### 6.2 Route-Aligned Station Whitelisting & Anomaly Alerts (`iKarga-Landing-Page`)
 
