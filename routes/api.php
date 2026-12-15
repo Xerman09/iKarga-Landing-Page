@@ -30,6 +30,14 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             ->name('logout');
     });
 
+    Route::get('/app/version', function () {
+        return ApiResponse::success([
+            'latest_version' => (string) config('services.mobile.latest_version', '1.0.4'),
+            'min_supported_version' => '1.0.0',
+            'release_notes' => (string) config('services.mobile.release_notes', ''),
+        ]);
+    })->name('app.version');
+
     Route::prefix('stations')->name('stations.')->group(function (): void {
         Route::get('/nearby', [StationController::class, 'nearby'])->name('nearby');
         Route::get('/{station}', [StationController::class, 'show'])->name('show');

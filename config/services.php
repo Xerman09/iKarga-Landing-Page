@@ -58,6 +58,8 @@ return [
 
     'mobile' => [
         'apk_download_url' => env('MOBILE_APK_DOWNLOAD_URL', 'https://github.com/Xerman09/iKarga-Mobile-App/releases/latest/download/iKarga-android.apk'),
+        'latest_version' => env('MOBILE_LATEST_VERSION', '1.0.4'),
+        'release_notes' => env('MOBILE_RELEASE_NOTES', 'Includes verified NCR fuel prices, HTTPS production sync, and safe-zone adaptive icons.'),
     ],
 
 ];
