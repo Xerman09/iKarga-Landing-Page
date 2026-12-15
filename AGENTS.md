@@ -332,7 +332,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 6.5 Phase 6 Testing
 
-* [ ] Write Pest tests verifying strict multi-tenant fleet isolation, idempotent financial ledgers, anomaly detection rules, and CSV/PDF exports. *(Commit upon completion)*
+* [x] Write Pest tests verifying strict multi-tenant fleet isolation, idempotent financial ledgers, anomaly detection rules, and CSV/PDF exports. *(Commit upon completion)*
 
 * [ ] **Phase 6 Exit Gate:** All tests pass, zero N+1 queries verified on fleet dashboards, commit `v0.7.0`, and run `git push -u origin feat/phase-6-fleet-and-pilot`.
 
