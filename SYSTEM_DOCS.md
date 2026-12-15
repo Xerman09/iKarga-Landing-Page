@@ -1,7 +1,7 @@
 # iKarga — Web, Portals & API System Documentation (`SYSTEM_DOCS.md`)
 
 **Product:** iKarga (Powered by USIntellix)
-**Current Version:** `0.1.0`
+**Current Version:** `0.2.0`
 **Repository:** `https://github.com/Xerman09/iKarga-Landing-Page`
 
 ## 1. Architecture Overview
@@ -11,27 +11,42 @@
 - **Database & Cache Targets:** PostgreSQL + PostGIS (production), Redis + Horizon (cache & queues), SQLite/Array (local tests)
 - **Default Timezone:** `Asia/Manila` (UTC+8)
 
-## 2. Design System (USIntellix Blue)
+## 2. Core Database Schema & Soft Deletes
 
-All semantic color variables for Universal Light & Dark Mode are defined in `resources/css/app.css` and mapped into Tailwind v4 `@theme` tokens:
-- Brand: `--brand-primary`, `--brand-navy`, `--brand-accent`, `--brand-tint`
-- Surfaces & Text: `--bg-canvas`, `--bg-surface`, `--text-primary`, `--text-secondary`, `--border-subtle`
-- Status: `--status-savings`, `--status-alert`, `--status-danger`
-- Typography: `Plus Jakarta Sans` (headings/KPIs), `Inter` (body/controls), `JetBrains Mono` with `tabular-nums` (prices, liters, coordinates)
+All core models use `App\Traits\AuditableSoftDeletes`, which automatically manages `is_deleted`, `deleted_at`, `deleted_by`, `created_by`, `updated_by`, `created_at`, and `updated_at`, and strictly blocks hard deletes (`forceDelete()` throws `LogicException`).
 
-### Reusable UI Blade Components
-- `x-layouts.app` (`resources/views/components/layouts/app.blade.php`)
-- `x-ui.theme-toggle` (`resources/views/components/ui/theme-toggle.blade.php`)
-- `x-ui.searchable-select` (`resources/views/components/ui/searchable-select.blade.php`)
-- `x-ui.skeleton-loader` (`resources/views/components/ui/skeleton-loader.blade.php`)
-- `x-ui.empty-state` (`resources/views/components/ui/empty-state.blade.php`)
-- `x-ui.error-state` (`resources/views/components/ui/error-state.blade.php`)
+- `users`: Localization (`timezone`, `currency`, `default_fuel_type`), `reward_points`, tenant scopes (`fleet_id`, `station_id`), Fortify 2FA columns, audit soft deletes
+- `fleets` & `vehicles`: Fleet organizations and vehicles (`plate_number`, `fuel_type`, `expected_km_per_liter`)
+- `stations`: Fuel stations with PostGIS `GEOGRAPHY(POINT, 4326)` and `GIST` spatial index (`stations_location_gist_idx`)
+- `fuel_prices`: Per-liter prices (`NUMERIC(10,2)`) with composite lookup index (`fuel_prices_lookup_idx`)
+- `price_reports`: Crowdsourced and OCR submissions (`pending`, `approved`, `quarantined`, `rejected`)
+- `refuel_logs`: Driver and fleet refuel records (`NUMERIC(10,2)` amounts, `idempotency_key`) with composite index (`refuel_logs_fleet_vehicle_idx`)
+- `station_promos`, `doe_baselines`, `audit_logs`
 
-## 3. API Endpoints
+## 3. Authentication, Security & RBAC
 
-- `GET /api/health` (`App\Http\Controllers\Api\HealthController`): Verifies database, cache, and queue connectivity and returns HTTP `200` (`status: ok`) or HTTP `503` (`status: degraded`) using the `{ success, data, meta, error }` envelope.
+- **Password Hashing:** `Argon2id` enforced in `config/hashing.php`
+- **Sessions & Tokens:** Laravel Sanctum (`HttpOnly`, `Secure`, `SameSite=Lax` cookies for web portals; revocable personal access tokens for mobile)
+- **Mandatory MFA (Fortify):** `EnsurePrivilegedMfaEnabled` (`mfa.required`) enforces confirmed 2FA for `fleet_manager`, `pilot_viewer`, and `super_admin`
+- **Rate Limiting:** Named `throttle:auth` limiter (5 requests/min per normalized email + IP) applied to auth and OTP endpoints
+- **RBAC Roles (`RoleSeeder`):** `driver`, `station_staff`, `fleet_manager`, `pilot_viewer`, `super_admin`
+- **Tenant & Ownership Policies:** `RefuelLogPolicy`, `PriceReportPolicy`, `StationPolicy`, `FuelPricePolicy`, `StationPromoPolicy`, `FleetPolicy`, `VehiclePolicy`
 
-## 4. Quality Gates
+## 4. Standardized API Contract & Localization
+
+- `App\Support\ApiResponse`: Consistent `{ success, data, meta, error }` JSON envelope with offset & cursor pagination metadata
+- `App\Support\CurrencyFormatter`: Locale-formatted currency strings (`PHP` -> `₱1,250.00`, `USD` -> `$1,250.00`)
+- `App\Support\DateFormatter`: Converts UTC timestamps to the user's selected timezone (`Dec 15, 2026 • 6:00 AM`)
+
+### API Endpoints
+- `GET /api/health` — Database, cache, and queue connectivity probe
+- `POST /api/v1/auth/register` (`throttle:auth`) — Register driver account + Sanctum token
+- `POST /api/v1/auth/login` (`throttle:auth`) — Authenticate + Sanctum token
+- `POST /api/v1/auth/logout` (`auth:sanctum`) — Revoke current access token
+- `GET /api/v1/me` (`auth:sanctum`) — Authenticated user profile
+- `PATCH /api/v1/me/preferences` (`auth:sanctum`) — Update `timezone`, `currency`, `default_fuel_type`
+
+## 5. Quality Gates
 
 ```bash
 ./vendor/bin/pint --test
