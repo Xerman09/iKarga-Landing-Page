@@ -2,6 +2,14 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [0.4.0] - 2026-12-15
+
+### Added
+- Built responsive public landing page (`/`) branded **iKarga — Powered by USIntellix** with Universal Light & Dark Mode, Hero Live Net Savings Estimator, Driver & PUV Benefits, Fleet Operator ROI Calculator (1 to 500+ vehicles), Station Partner Program, DOTr/LGU Pilot Proposition, and Turnstile-protected Partner/Demo Request form (`demo_requests`).
+- Built authenticated Station Partner Console (`/partner`) restricted to `station_staff` and `super_admin` via `EnsurePartnerRole` middleware and strict station policies.
+- Built Livewire partner components: `LivePricePublisher` (Tier 1 instant publishing + `audit_logs`), `PriceHistoryLog` (timezone-aware human-readable timestamps + searchable grade filter), `PromoManager` (Fleet & PUV rebate CRUD), and `CompetitiveBenchmarking` (anonymized 3–5 km neighbor min/avg/max comparison).
+- Added Phase 3 Pest feature tests (`LandingPageTest`, `PartnerConsoleTest`, `ResponsiveAndThemeTest`) covering Turnstile verification, partner pricing, promo CRUD, cross-station isolation, and responsive/theme checks.
+
 ## [0.3.0] - 2026-12-15
 
 ### Added

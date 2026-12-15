@@ -1,7 +1,7 @@
 # iKarga — Web, Portals & API System Documentation (`SYSTEM_DOCS.md`)
 
 **Product:** iKarga (Powered by USIntellix)
-**Current Version:** `0.3.0`
+**Current Version:** `0.4.0`
 **Repository:** `https://github.com/Xerman09/iKarga-Landing-Page`
 
 ## 1. Architecture Overview
@@ -56,7 +56,20 @@ All core models use `App\Traits\AuditableSoftDeletes`, which automatically manag
 - **Net Detour Savings:** `DetourSavingsCalculator` calculates round-trip detour distance/fuel cost, gross savings vs. area average, and net savings (`gross_savings - detour_fuel_cost`).
 - **PostGIS GIST Index Plan Check:** Run `LocalStationCacheService::postgisExplainSql()` against PostgreSQL+PostGIS to verify `Index Scan using stations_location_gist_idx` on `stations(location)`.
 
-## 6. Quality Gates
+## 6. Public Landing Page & Station Partner Console
+
+- **Public Landing Page (`GET /`, `POST /demo-requests`):**
+  - Branded **iKarga — Powered by USIntellix** with Universal Light & Dark Mode and WCAG AA keyboard navigation.
+  - Sections: Hero with Live Net Savings Estimator widget, Driver & PUV Benefits, Fleet Operator ROI Calculator (1 to 500+ vehicles), Station Partner Program, DOTr/LGU Institutional Pilot Proposition, and Partner/Demo Request Form (`DemoRequest` model, explicit RA 10173 consent checkbox, Cloudflare Turnstile verification via `TurnstileVerifier`).
+- **Station Partner Console (`GET /partner`, middleware `auth` + `partner.access`):**
+  - Restricted to `station_staff` (scoped strictly to their `station_id`) and `super_admin`.
+  - Livewire components:
+    - `App\Livewire\Partner\LivePricePublisher`: Real-time Tier 1 (`source = 'partner'`) publishing, automatic `is_partner_verified = true` promotion, and `audit_logs` recording.
+    - `App\Livewire\Partner\PriceHistoryLog`: Historical price log with searchable fuel-grade filtering and timezone-aware human-readable timestamps.
+    - `App\Livewire\Partner\PromoManager`: Fleet & PUV per-liter rebate CRUD (create, pause/resume, auditable soft-delete).
+    - `App\Livewire\Partner\CompetitiveBenchmarking`: Anonymized 3–5 km min/avg/max local price benchmarking without exposing competitor names.
+
+## 7. Quality Gates
 
 ```bash
 ./vendor/bin/pint --test

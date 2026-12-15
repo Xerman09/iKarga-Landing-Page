@@ -216,7 +216,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Verify responsive layout at `1440px`, `768px`, and `375px` in Light and Dark modes. *(Commit upon completion)*
 
-* [ ] **Phase 3 Exit Gate:** All tests and visual checks pass, commit `v0.4.0`, and run `git push -u origin feat/phase-3-landing-and-partners`.
+* [x] **Phase 3 Exit Gate:** All tests and visual checks pass, commit `v0.4.0`, and run `git push -u origin feat/phase-3-landing-and-partners`.
 
 ### Phase 4: Driver Mobile App MVP (`v0.5.0`)
 
