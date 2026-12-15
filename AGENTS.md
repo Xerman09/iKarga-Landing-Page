@@ -104,7 +104,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
   * [x] `price_reports` (crowdsourced & OCR submissions with `status`: `pending`, `approved`, `quarantined`, `rejected`). *(Commit upon completion)*
 
-  * [ ] `refuel_logs` (`user_id`, `fleet_id`, `vehicle_id`, `station_id`, `fuel_type`, `liters` `NUMERIC(10,2)`, `price_per_liter` `NUMERIC(10,2)`, `total_amount` `NUMERIC(10,2)`, `baseline_price` `NUMERIC(10,2)`, `savings_amount` `NUMERIC(10,2)`, `odometer_km`, `receipt_path`, `idempotency_key`). *(Commit upon completion)*
+  * [x] `refuel_logs` (`user_id`, `fleet_id`, `vehicle_id`, `station_id`, `fuel_type`, `liters` `NUMERIC(10,2)`, `price_per_liter` `NUMERIC(10,2)`, `total_amount` `NUMERIC(10,2)`, `baseline_price` `NUMERIC(10,2)`, `savings_amount` `NUMERIC(10,2)`, `odometer_km`, `receipt_path`, `idempotency_key`). *(Commit upon completion)*
 
   * [ ] `station_promos`, `doe_baselines`, and `audit_logs`. *(Commit upon completion)*
 
