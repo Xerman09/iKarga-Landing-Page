@@ -156,7 +156,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Create Artisan command `php artisan ikarga:sync-stations --lat= --lng= --radius=` to upsert stations into PostgreSQL and opportunistically store `fuelOptions` prices (`source = 'google_places'`). *(Commit upon completion)*
 
-* [ ] Ensure mobile clients NEVER call Google Places directly for map pans—all queries read from the local PostGIS cache. *(Commit upon completion)*
+* [x] Ensure mobile clients NEVER call Google Places directly for map pans—all queries read from the local PostGIS cache. *(Commit upon completion)*
 
 #### 2.2 DOE Weekly Baseline & Tuesday Auto-Adjust Engine (`iKarga-Landing-Page`)
 
