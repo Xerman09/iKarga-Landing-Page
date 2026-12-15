@@ -1,7 +1,7 @@
 # iKarga — Web, Portals & API System Documentation (`SYSTEM_DOCS.md`)
 
 **Product:** iKarga (Powered by USIntellix)
-**Current Version:** `0.6.0`
+**Current Version:** `0.7.0`
 **Repository:** `https://github.com/Xerman09/iKarga-Landing-Page`
 
 ## 1. Architecture Overview
@@ -81,7 +81,22 @@ All core models use `App\Traits\AuditableSoftDeletes`, which automatically manag
   - `PriceReportPublisherService` auto-publishes valid Tier 2 (`ocr_verified`/`crowdsourced`) prices and credits driver reward points idempotently.
   - `App\Livewire\Admin\ModerationQueue` lets MFA-verified `super_admin` moderators inspect quarantined photos, approve/reject reports, and ban abusive accounts (revoking API tokens).
 
-## 8. Quality Gates
+## 8. B2B Fleet Operator Portal & Institutional Pilot Module (`v0.7.0`)
+
+- **Fleet Operator Portal (`GET /fleet`, middleware `auth` + `fleet.access` + `mfa.required`):**
+  - Strictly scoped to `fleet_manager` (own `fleet_id`) and `super_admin` with confirmed 2FA/MFA.
+  - `App\Livewire\Fleet\VehicleManager`: Vehicle CRUD (plate number, type, fuel grade, assigned driver, expected `km/L`) with eager-loaded drivers and audit logs.
+  - `App\Livewire\Fleet\SavingsDashboard` + `App\Services\FleetSavingsAggregator`: Constant-query (`<= 3` SQL queries) multi-vehicle actual vs. baseline spend aggregation (zero N+1 at 10–500+ units).
+  - `App\Livewire\Fleet\CorridorWhitelistManager` + `GET /api/v1/fleet/whitelisted-stations`: Route corridor station whitelisting pushed to assigned drivers' mobile apps.
+  - `App\Jobs\DetectFuelAnomalyJob` (`anomalies` queue): Flags `off_route_station`, `abnormal_frequency` (>= 3 refuels/24h), and `efficiency_drop` (< 70% expected `km/L`).
+- **Fuel Allowances, Liquidation & Audit Exports:**
+  - `POST /api/v1/fleet/allowances`, `/liquidate`, `/approve` protected by `idempotency.required` (`RequireIdempotencyKey`), `FuelAllowancePolicy`, and `FuelAllowanceService`.
+  - `GET /fleet/reports/export` (`format=csv|pdf`, `period=weekly|monthly`) powered by `FleetAuditReportExporter` with queued `GenerateFleetAuditReportJob` (`exports` queue) for large fleets.
+- **Institutional & Pilot Evaluation Workspace (`GET /pilot`, middleware `auth` + `pilot.access` + `mfa.required`):**
+  - Structured 30-, 60-, and 90-day pilot KPI rollups for transport cooperatives and DOTr/LGU partners.
+  - `App\Livewire\Pilot\RegionalPriceHeatmap` + `App\Services\RegionalPriceHeatmapService`: Anonymized regional min/avg/max/spread fuel price transparency heatmaps with zero driver PII.
+
+## 9. Quality Gates
 
 ```bash
 ./vendor/bin/pint --test

@@ -2,6 +2,18 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [0.7.0] - 2026-12-15
+
+### Added
+- Built authenticated B2B Fleet Operator Portal (`/fleet`, middleware `auth` + `fleet.access` + `mfa.required`) with strict `fleet_id` multi-tenant isolation.
+- Built Livewire `VehicleManager` (plate number, vehicle type, fuel grade, assigned driver, expected `km/L`) and `SavingsDashboard` backed by `FleetSavingsAggregator` (constant-query SQL aggregation, zero N+1 across 10–500+ units).
+- Built Route Corridor Whitelisting (`fleet_whitelisted_stations`, `CorridorWhitelistManager`, and mobile API `GET /api/v1/fleet/whitelisted-stations`).
+- Built `DetectFuelAnomalyJob` (`fuel_anomalies`) automatically flagging `off_route_station`, `abnormal_frequency` (>= 3 refuels/24h), and `efficiency_drop` (< 70% expected `km/L` or backwards odometer) with `danger` severity.
+- Built Digital Fuel Allowances & Receipt Liquidation (`fuel_allowances`, `FuelAllowancePolicy`, `FuelAllowanceService`) with mandatory `Idempotency-Key` enforcement (`RequireIdempotencyKey` middleware) on `POST /api/v1/fleet/allowances`, `/liquidate`, and `/approve`.
+- Built exportable weekly/monthly CSV and PDF financial audit reports (`GET /fleet/reports/export`, `FleetAuditReportExporter`, queued `GenerateFleetAuditReportJob` for large fleets).
+- Built Institutional & Pilot Evaluation Workspace (`/pilot`, middleware `auth` + `pilot.access` + `mfa.required`) supporting 30-, 60-, and 90-day pilot windows and `RegionalPriceHeatmap` (anonymized city price spreads with zero driver PII).
+- Added Phase 6 Pest test suite (`tests/Feature/FleetAndPilotTest.php`) verifying MFA, multi-tenant isolation, constant-query zero N+1 aggregation, corridor whitelisting, anomaly rules, idempotent financial ledgers, CSV/PDF/queued exports, and anonymized pilot heatmaps.
+
 ## [0.6.0] - 2026-12-15
 
 ### Added
