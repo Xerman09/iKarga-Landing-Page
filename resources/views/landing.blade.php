@@ -160,8 +160,8 @@
                         <div class="overflow-hidden rounded-lg border border-border-subtle bg-bg-surface shadow-lg dark:border-white/15 dark:bg-[#0B1E3B] dark:shadow-2xl">
                             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-brand-navy px-4 py-3 dark:bg-[#061224]">
                                 <div class="flex items-center gap-2">
-                                    <span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
-                                    <span id="corridor-feed-title" class="font-numeric text-xs font-semibold uppercase tracking-wider text-white">Metro Manila Diesel Feed</span>
+                                    <span class="h-2 w-2 rounded-full bg-brand-accent" aria-hidden="true"></span>
+                                    <span id="corridor-feed-title" class="font-numeric text-xs font-semibold uppercase tracking-wider text-white">Illustrative NCR Diesel Preview</span>
                                 </div>
                                 <div role="group" aria-label="Fuel grade selector" class="flex items-center gap-1.5">
                                     <button type="button" data-corridor-grade="diesel" aria-pressed="true" class="min-h-11 min-w-11 cursor-pointer rounded bg-brand-primary px-3 py-2 font-numeric text-xs font-semibold text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent md:min-h-9">Diesel</button>
@@ -217,7 +217,7 @@
                             </div>
 
                             <div class="flex items-center justify-between border-t border-border-subtle bg-bg-canvas px-4 py-2.5 font-numeric text-[11px] text-text-secondary dark:border-white/10 dark:bg-[#061224] dark:text-slate-400">
-                                <span>PostGIS ST_DWithin · Local Cache</span>
+                                <span>Illustrative sample · Live pump rates in app</span>
                                 <span class="font-semibold text-status-savings">Offline Ready</span>
                             </div>
                         </div>
@@ -525,11 +525,13 @@
                     <dl class="mt-8 divide-y divide-border-subtle border-y border-border-subtle text-sm">
                         <div class="py-4">
                             <dt class="font-numeric text-[11px] font-semibold uppercase tracking-wider text-text-secondary">Philippine Operations</dt>
-                            <dd class="mt-1 font-medium text-text-primary">Las Piñas City, Metro Manila, Philippines</dd>
+                            <dd class="mt-1 font-medium text-text-primary">Unit H, Solid Gold Bldg., Pulang Lupa Dos, Las Piñas City, Philippines</dd>
+                            <dd class="mt-0.5 font-numeric text-xs text-text-secondary"><a href="tel:+639471980694" class="hover:text-brand-primary hover:underline">+63-947-198-0694</a></dd>
                         </div>
                         <div class="py-4">
                             <dt class="font-numeric text-[11px] font-semibold uppercase tracking-wider text-text-secondary">United States Office</dt>
-                            <dd class="mt-1 font-medium text-text-primary">Chicago, Illinois, USA</dd>
+                            <dd class="mt-1 font-medium text-text-primary">5901 N Cicero Ave, Chicago, IL, USA</dd>
+                            <dd class="mt-0.5 font-numeric text-xs text-text-secondary"><a href="tel:+13127575058" class="hover:text-brand-primary hover:underline">+1-312-757-5058</a></dd>
                         </div>
                         <div class="py-4">
                             <dt class="font-numeric text-[11px] font-semibold uppercase tracking-wider text-text-secondary">Direct Contact &amp; DPO</dt>
@@ -759,8 +761,8 @@
                 <div>
                     <p class="font-numeric text-[11px] font-semibold uppercase tracking-wider text-slate-400">USIntellix Offices</p>
                     <ul class="mt-3 space-y-2 text-xs text-slate-300">
-                        <li>Las Piñas City, Philippines</li>
-                        <li>Chicago, Illinois, USA</li>
+                        <li>Unit H, Solid Gold Bldg., Pulang Lupa Dos, Las Piñas City · <a href="tel:+639471980694" class="text-slate-200 hover:text-white hover:underline">+63-947-198-0694</a></li>
+                        <li>5901 N Cicero Ave, Chicago, IL · <a href="tel:+13127575058" class="text-slate-200 hover:text-white hover:underline">+1-312-757-5058</a></li>
                         <li><a href="mailto:iask@usintellix.com" class="text-slate-200 hover:text-white hover:underline">iask@usintellix.com</a></li>
                         <li>DPO: <a href="mailto:dpo@ikarga.ph" class="text-slate-200 hover:text-white hover:underline">dpo@ikarga.ph</a></li>
                     </ul>

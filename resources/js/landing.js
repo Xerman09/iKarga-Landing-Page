@@ -1,6 +1,6 @@
 const CORRIDOR_FEEDS = {
     diesel: {
-        label: 'Metro Manila Diesel Feed',
+        label: 'Illustrative NCR Diesel Preview',
         rows: [
             { name: 'Cleanfuel C5 Pasig', meta: 'TIER 1 PARTNER · +0.6 km detour', price: '₱54.10', net: 'Net +₱119.50', highlight: true },
             { name: 'Unioil Commonwealth QC', meta: 'TIER 2 OCR VERIFIED · +1.1 km', price: '₱54.85', net: 'Net +₱86.20', highlight: false },
@@ -9,7 +9,7 @@ const CORRIDOR_FEEDS = {
         ],
     },
     unleaded_91: {
-        label: 'Metro Manila Unleaded 91 Feed',
+        label: 'Illustrative NCR Unleaded 91 Preview',
         rows: [
             { name: 'Unioil Shaw Blvd Mandaluyong', meta: 'TIER 1 PARTNER · +0.5 km detour', price: '₱57.65', net: 'Net +₱115.20', highlight: true },
             { name: 'Cleanfuel Quezon Ave QC', meta: 'TIER 1 PARTNER · +0.9 km', price: '₱58.20', net: 'Net +₱91.40', highlight: false },
@@ -18,7 +18,7 @@ const CORRIDOR_FEEDS = {
         ],
     },
     premium_95: {
-        label: 'Metro Manila Premium 95 Feed',
+        label: 'Illustrative NCR Premium 95 Preview',
         rows: [
             { name: 'Seaoil Alabang-Zapote Rd', meta: 'TIER 1 PARTNER · +0.6 km detour', price: '₱59.40', net: 'Net +₱126.80', highlight: true },
             { name: 'Cleanfuel EDSA Guadalupe', meta: 'TIER 2 OCR VERIFIED · +0.8 km', price: '₱60.15', net: 'Net +₱97.50', highlight: false },
