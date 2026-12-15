@@ -212,7 +212,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Verify all dropdowns (City, Brand, Fuel Grade) are searchable and all Livewire views handle Loading, Empty, and Error states. *(Commit upon completion)*
 
-* [ ] Write Pest feature tests for partner price publishing, promo CRUD, and cross-station authorization isolation. *(Commit upon completion)*
+* [x] Write Pest feature tests for partner price publishing, promo CRUD, and cross-station authorization isolation. *(Commit upon completion)*
 
 * [ ] Verify responsive layout at `1440px`, `768px`, and `375px` in Light and Dark modes. *(Commit upon completion)*
 
