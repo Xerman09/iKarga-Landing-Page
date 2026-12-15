@@ -88,7 +88,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 1.1 PostgreSQL + PostGIS Schema & Auditable Soft Deletes (`iKarga-Landing-Page`)
 
-* [ ] Enable PostGIS extension in migration (`CREATE EXTENSION IF NOT EXISTS postgis;`). *(Commit upon completion)*
+* [x] Enable PostGIS extension in migration (`CREATE EXTENSION IF NOT EXISTS postgis;`). *(Commit upon completion)*
 
 * [ ] Create `App\Traits\AuditableSoftDeletes` automatically managing `is_deleted`, `deleted_at`, `deleted_by`, `created_by`, `updated_by`, `created_at`, and `updated_at` (blocking hard deletes on core models). *(Commit upon completion)*
 
