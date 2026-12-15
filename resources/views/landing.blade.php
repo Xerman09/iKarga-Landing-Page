@@ -55,10 +55,10 @@
                 <x-ui.theme-toggle />
 
                 <a
-                    href="/partner"
+                    href="{{ route('login') }}"
                     class="hidden min-h-11 items-center justify-center rounded-md border border-border-subtle bg-bg-canvas px-4 py-2 text-sm font-semibold text-text-primary transition-colors hover:border-brand-primary hover:text-brand-primary sm:inline-flex"
                 >
-                    Partner Console
+                    Sign In
                 </a>
 
                 <a

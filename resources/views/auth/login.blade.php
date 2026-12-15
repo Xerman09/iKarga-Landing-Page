@@ -72,8 +72,9 @@
                 </button>
             </form>
 
-            <div class="mt-6 border-t border-border-subtle pt-4 text-center text-xs text-text-secondary">
-                <a href="{{ route('landing') }}" class="font-semibold text-brand-primary hover:underline">Back to iKarga Home</a>
+            <div class="mt-6 flex items-center justify-between border-t border-border-subtle pt-4 text-xs text-text-secondary">
+                <a href="{{ route('register') }}" class="font-semibold text-brand-primary hover:underline">Create an account</a>
+                <a href="{{ route('landing') }}" class="hover:text-text-primary hover:underline">Back to Home</a>
             </div>
         </div>
     </main>
