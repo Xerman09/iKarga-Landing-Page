@@ -38,7 +38,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Install dev quality tools: `laravel/pint`, `larastan/larastan`, and `pestphp/pest`. *(Commit upon completion)*
 
-* [ ] Set `'timezone' => 'Asia/Manila'` in `config/app.php`. *(Commit upon completion)*
+* [x] Set `'timezone' => 'Asia/Manila'` in `config/app.php`. *(Commit upon completion)*
 
 * [ ] Configure strict `.gitignore` (excluding `.env`, `.env.local`, `/vendor`, `/node_modules`, `/public/build`, `/public/hot`, `/storage/*.key`). *(Commit upon completion)*
 
