@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Livewire\Livewire;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -25,6 +26,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Livewire::forceAssetInjection();
+
         RateLimiter::for('auth', function (Request $request): Limit {
             $identifier = Str::lower((string) $request->input('email', 'guest'));
             $key = $identifier.'|'.$request->ip();

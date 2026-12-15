@@ -160,18 +160,22 @@
                         </div>
                     </div>
 
-                    {{-- Live-Style Metro Manila Corridor Telemetry Table (Adaptive Light & Dark Mode) --}}
+                    {{-- Live-Style Metro Manila Corridor Telemetry Table (Interactive Fuel-Grade Tabs) --}}
                     <div class="lg:col-span-5">
                         <div class="overflow-hidden rounded-lg border border-border-subtle bg-bg-surface shadow-lg dark:border-white/15 dark:bg-[#0B1E3B] dark:shadow-2xl">
-                            <div class="flex items-center justify-between border-b border-white/10 bg-brand-navy px-4 py-3 dark:bg-[#061224]">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-brand-navy px-4 py-3 dark:bg-[#061224]">
                                 <div class="flex items-center gap-2">
                                     <span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
-                                    <span class="font-numeric text-xs font-semibold uppercase tracking-wider text-white">Metro Manila Diesel Feed</span>
+                                    <span id="corridor-feed-title" class="font-numeric text-xs font-semibold uppercase tracking-wider text-white">Metro Manila Diesel Feed</span>
                                 </div>
-                                <span class="font-numeric text-[11px] text-slate-300">35L Refill · 10 km/L</span>
+                                <div role="group" aria-label="Fuel grade selector" class="flex items-center gap-1">
+                                    <button type="button" data-corridor-grade="diesel" aria-pressed="true" class="cursor-pointer rounded px-2 py-1 font-numeric text-[10px] font-semibold bg-brand-primary text-white transition-colors">Diesel</button>
+                                    <button type="button" data-corridor-grade="unleaded_91" aria-pressed="false" class="cursor-pointer rounded px-2 py-1 font-numeric text-[10px] font-semibold bg-white/10 text-slate-300 transition-colors hover:text-white">91</button>
+                                    <button type="button" data-corridor-grade="premium_95" aria-pressed="false" class="cursor-pointer rounded px-2 py-1 font-numeric text-[10px] font-semibold bg-white/10 text-slate-300 transition-colors hover:text-white">95</button>
+                                </div>
                             </div>
 
-                            <div class="divide-y divide-border-subtle text-xs dark:divide-white/10">
+                            <div id="corridor-feed-rows" class="divide-y divide-border-subtle text-xs dark:divide-white/10">
                                 <div class="flex items-center justify-between bg-emerald-500/10 px-4 py-3.5">
                                     <div>
                                         <p class="font-display text-sm font-bold text-text-primary dark:text-white">Cleanfuel C5 Pasig</p>
@@ -320,6 +324,7 @@
                                         min="5"
                                         max="300"
                                         step="1"
+                                        value="35"
                                         x-model.number="litersPerRefill"
                                         class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-surface px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
                                     >
@@ -332,6 +337,7 @@
                                         min="1"
                                         max="14"
                                         step="1"
+                                        value="3"
                                         x-model.number="refillsPerWeek"
                                         class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-surface px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
                                     >
@@ -347,6 +353,7 @@
                                         min="0.5"
                                         max="12"
                                         step="0.25"
+                                        value="3.50"
                                         x-model.number="savingsPerLiter"
                                         class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-surface px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
                                     >
@@ -359,6 +366,7 @@
                                         min="0"
                                         max="20"
                                         step="0.5"
+                                        value="1.5"
                                         x-model.number="detourKm"
                                         class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-surface px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
                                     >
@@ -368,26 +376,26 @@
                             <dl class="divide-y divide-border-subtle rounded-md border border-border-subtle bg-bg-surface">
                                 <div class="flex items-center justify-between px-4 py-2.5 text-xs">
                                     <dt class="text-text-secondary">Gross Pump Savings / Refill</dt>
-                                    <dd class="font-numeric font-semibold text-text-primary" x-text="formatPhp(grossPerRefill)"></dd>
+                                    <dd id="out-est-gross" class="font-numeric font-semibold text-text-primary" x-text="formatPhp(grossPerRefill)">₱122.50</dd>
                                 </div>
                                 <div class="flex items-center justify-between px-4 py-2.5 text-xs">
                                     <dt class="text-text-secondary">Round-Trip Detour Fuel Burn</dt>
-                                    <dd class="font-numeric font-semibold text-status-alert" x-text="'-' + formatPhp(detourCost)"></dd>
+                                    <dd id="out-est-detour" class="font-numeric font-semibold text-status-alert" x-text="'-' + formatPhp(detourCost)">-₱16.95</dd>
                                 </div>
                                 <div class="flex items-center justify-between bg-brand-tint/60 px-4 py-3 text-sm">
                                     <dt class="font-semibold text-text-primary">Net Savings / Refill</dt>
-                                    <dd class="font-numeric text-base font-bold text-status-savings" x-text="formatPhp(netPerRefill)"></dd>
+                                    <dd id="out-est-net" class="font-numeric text-base font-bold text-status-savings" x-text="formatPhp(netPerRefill)">₱105.55</dd>
                                 </div>
                             </dl>
 
                             <div class="grid grid-cols-2 gap-3">
                                 <div class="rounded-md border border-border-subtle bg-bg-surface p-3.5">
                                     <p class="text-[11px] font-medium text-text-secondary">Estimated Monthly Net</p>
-                                    <p class="mt-1 font-numeric text-lg font-bold text-brand-primary" x-text="formatPhp(monthlyNet)"></p>
+                                    <p id="out-est-monthly" class="mt-1 font-numeric text-lg font-bold text-brand-primary" x-text="formatPhp(monthlyNet)">₱1,371.09</p>
                                 </div>
                                 <div class="rounded-md border border-border-subtle bg-bg-surface p-3.5">
                                     <p class="text-[11px] font-medium text-text-secondary">Estimated Annual Net</p>
-                                    <p class="mt-1 font-numeric text-lg font-bold text-status-savings" x-text="formatPhp(annualNet)"></p>
+                                    <p id="out-est-annual" class="mt-1 font-numeric text-lg font-bold text-status-savings" x-text="formatPhp(annualNet)">₱16,453.13</p>
                                 </div>
                             </div>
                         </div>
@@ -450,14 +458,14 @@
                     >
                         <div class="bg-brand-navy px-6 py-5 text-white">
                             <p class="font-numeric text-[11px] font-semibold uppercase tracking-wider text-slate-300">Projected Annual Fleet Fuel Savings</p>
-                            <p class="mt-1 font-numeric text-3xl font-extrabold text-emerald-400 sm:text-4xl" x-text="formatPhp(annualSavings)"></p>
+                            <p id="out-roi-annual" class="mt-1 font-numeric text-3xl font-extrabold text-emerald-400 sm:text-4xl" x-text="formatPhp(annualSavings)">₱529,200.00</p>
                         </div>
 
                         <div class="space-y-6 p-6">
                             <div>
                                 <div class="flex items-center justify-between text-sm">
                                     <label for="roi-vehicles" class="font-semibold text-text-primary">Active Fleet Vehicles</label>
-                                    <span class="font-numeric text-base font-bold text-brand-primary" x-text="vehicles + ' units'"></span>
+                                    <span id="out-roi-vehicles" class="font-numeric text-base font-bold text-brand-primary" x-text="vehicles + ' units'">35 units</span>
                                 </div>
                                 <input
                                     id="roi-vehicles"
@@ -465,6 +473,7 @@
                                     min="1"
                                     max="500"
                                     step="1"
+                                    value="35"
                                     x-model.number="vehicles"
                                     class="mt-2.5 h-2 w-full cursor-pointer accent-brand-primary"
                                 >
@@ -484,6 +493,7 @@
                                         min="50"
                                         max="5000"
                                         step="10"
+                                        value="420"
                                         x-model.number="litersPerVehicleMonth"
                                         class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-canvas px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
                                     >
@@ -496,6 +506,7 @@
                                         min="0.5"
                                         max="10"
                                         step="0.25"
+                                        value="3.00"
                                         x-model.number="savingsPerLiter"
                                         class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-canvas px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
                                     >
@@ -505,11 +516,11 @@
                             <dl class="grid grid-cols-1 gap-4 border-t border-border-subtle pt-5 sm:grid-cols-2">
                                 <div>
                                     <dt class="text-xs text-text-secondary">Monthly Fuel Volume</dt>
-                                    <dd class="mt-1 font-numeric text-lg font-bold text-text-primary" x-text="formatNum(monthlyLiters) + ' L'"></dd>
+                                    <dd id="out-roi-volume" class="mt-1 font-numeric text-lg font-bold text-text-primary" x-text="formatNum(monthlyLiters) + ' L'">14,700 L</dd>
                                 </div>
                                 <div>
                                     <dt class="text-xs text-text-secondary">Estimated Monthly Savings</dt>
-                                    <dd class="mt-1 font-numeric text-lg font-bold text-brand-primary" x-text="formatPhp(monthlySavings)"></dd>
+                                    <dd id="out-roi-monthly" class="mt-1 font-numeric text-lg font-bold text-brand-primary" x-text="formatPhp(monthlySavings)">₱44,100.00</dd>
                                 </div>
                             </dl>
                         </div>
