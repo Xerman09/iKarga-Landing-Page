@@ -11,6 +11,7 @@ use App\Models\PriceReport;
 use App\Models\Station;
 use App\Models\User;
 use App\Services\ImageSanitizerService;
+use App\Services\PriceReportPublisherService;
 use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\UploadedFile;
@@ -18,7 +19,8 @@ use Illuminate\Http\UploadedFile;
 class PriceReportController extends Controller
 {
     public function __construct(
-        private readonly ImageSanitizerService $imageSanitizer
+        private readonly ImageSanitizerService $imageSanitizer,
+        private readonly PriceReportPublisherService $publisher
     ) {}
 
     public function store(StorePriceReportRequest $request, Station $station): JsonResponse
@@ -82,6 +84,17 @@ class PriceReportController extends Controller
 
         if ($imagePath !== null) {
             ProcessPriceBoardOcrJob::dispatch($report->id);
+        } elseif (isset($validated['fuel_type'], $validated['reported_price'])) {
+            $points = $mode === 'confirm'
+                ? PriceReportPublisherService::POINTS_CONFIRM
+                : PriceReportPublisherService::POINTS_MANUAL;
+
+            $report = $this->publisher->evaluateAndPublish(
+                $report,
+                [(string) $validated['fuel_type'] => (float) $validated['reported_price']],
+                'crowdsourced',
+                $points
+            );
         }
 
         return ApiResponse::created([

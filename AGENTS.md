@@ -288,7 +288,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Implement automated sanity guardrails: any submitted or OCR-extracted price deviating by more than plus or minus `PHP 8.00–10.00` from the active city DOE baseline is automatically marked `status = 'quarantined'` instead of publishing live. *(Commit upon completion)*
 
-* [ ] Valid reports auto-publish as Tier 2 (`ocr_verified` / `crowdsourced`) and credit driver reward points idempotently. *(Commit upon completion)*
+* [x] Valid reports auto-publish as Tier 2 (`ocr_verified` / `crowdsourced`) and credit driver reward points idempotently. *(Commit upon completion)*
 
 * [ ] Build Admin Moderation Queue (`/admin/moderation`) to review quarantined photos, approve/reject reports, and ban abusive accounts. *(Commit upon completion)*
 

@@ -7,6 +7,7 @@ namespace App\Jobs;
 use App\Models\AuditLog;
 use App\Models\PriceReport;
 use App\Services\GeminiPriceBoardOcrService;
+use App\Services\PriceReportPublisherService;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Log;
@@ -33,8 +34,10 @@ class ProcessPriceBoardOcrJob implements ShouldQueue
         $this->onQueue('ocr');
     }
 
-    public function handle(GeminiPriceBoardOcrService $ocrService): void
-    {
+    public function handle(
+        GeminiPriceBoardOcrService $ocrService,
+        PriceReportPublisherService $publisher
+    ): void {
         $report = PriceReport::query()
             ->with(['station', 'user'])
             ->where('is_deleted', false)
@@ -63,9 +66,19 @@ class ProcessPriceBoardOcrJob implements ShouldQueue
         if ($prices === [] || $confidence < GeminiPriceBoardOcrService::MIN_CONFIDENCE_THRESHOLD) {
             $report->status = PriceReport::STATUS_QUARANTINED;
             $report->moderation_notes = 'Unreadable image or low OCR confidence; queued for moderator review.';
+            $report->save();
+
+            return;
         }
 
         $report->save();
+
+        $publisher->evaluateAndPublish(
+            $report,
+            $prices,
+            'ocr_verified',
+            PriceReportPublisherService::POINTS_OCR
+        );
     }
 
     /**
