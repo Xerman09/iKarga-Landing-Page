@@ -282,7 +282,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Dispatch `ProcessPriceBoardOcrJob` to **Laravel Horizon (Redis)** with exponential retry and dead-letter failed-job logging. *(Commit upon completion)*
 
-* [ ] Use **Laravel 13 AI SDK (Gemini provider)** to extract structured JSON (`diesel`, `unleaded_91`, `premium_95`, `premium_97`, `kerosene`, `confidence_score`) from the uploaded image. *(Commit upon completion)*
+* [x] Use **Laravel 13 AI SDK (Gemini provider)** to extract structured JSON (`diesel`, `unleaded_91`, `premium_95`, `premium_97`, `kerosene`, `confidence_score`) from the uploaded image. *(Commit upon completion)*
 
 #### 5.3 Outlier Quarantine & Moderation Queue (`iKarga-Landing-Page`)
 

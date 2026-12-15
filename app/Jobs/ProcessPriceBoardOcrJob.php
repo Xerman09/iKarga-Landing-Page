@@ -6,6 +6,7 @@ namespace App\Jobs;
 
 use App\Models\AuditLog;
 use App\Models\PriceReport;
+use App\Services\GeminiPriceBoardOcrService;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Log;
@@ -32,7 +33,7 @@ class ProcessPriceBoardOcrJob implements ShouldQueue
         $this->onQueue('ocr');
     }
 
-    public function handle(): void
+    public function handle(GeminiPriceBoardOcrService $ocrService): void
     {
         $report = PriceReport::query()
             ->with(['station', 'user'])
@@ -43,8 +44,28 @@ class ProcessPriceBoardOcrJob implements ShouldQueue
             return;
         }
 
-        // Structured Gemini OCR extraction and guardrail evaluation wired in 5.2.3 & 5.3
-        $report->touch();
+        $extracted = $ocrService->extractFromStoredImage($report->image_path);
+        $confidence = $extracted['confidence_score'];
+
+        $prices = array_filter([
+            'diesel' => $extracted['diesel'],
+            'unleaded_91' => $extracted['unleaded_91'],
+            'premium_95' => $extracted['premium_95'],
+            'premium_97' => $extracted['premium_97'],
+            'kerosene' => $extracted['kerosene'],
+        ], fn (?float $price): bool => $price !== null);
+
+        $report->fill([
+            'extracted_prices_json' => $prices,
+            'confidence_score' => $confidence,
+        ]);
+
+        if ($prices === [] || $confidence < GeminiPriceBoardOcrService::MIN_CONFIDENCE_THRESHOLD) {
+            $report->status = PriceReport::STATUS_QUARANTINED;
+            $report->moderation_notes = 'Unreadable image or low OCR confidence; queued for moderator review.';
+        }
+
+        $report->save();
     }
 
     /**
