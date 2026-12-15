@@ -54,6 +54,8 @@
                     <p class="mt-1 text-xs text-text-secondary">Verified vs. city DOE baseline</p>
                 </div>
             </section>
+
+            <livewire:pilot.regional-price-heatmap />
         </main>
     </div>
 </x-layouts.app>
