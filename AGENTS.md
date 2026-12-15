@@ -350,7 +350,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 7.2 Security Hardening & Infrastructure Audit (`iKarga-Landing-Page`)
 
-* [ ] Configure strict HTTP security headers middleware (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`). *(Commit upon completion)*
+* [x] Configure strict HTTP security headers middleware (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`). *(Commit upon completion)*
 
 * [ ] Verify PostgreSQL Row-Level Security (RLS) policies, HMAC-SHA256 webhook signature verification, centralized tamper-evident audit logs, and PII redaction in error logs (Sentry + `correlation_id`). *(Commit upon completion)*
 

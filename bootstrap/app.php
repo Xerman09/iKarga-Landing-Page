@@ -6,6 +6,7 @@ use App\Http\Middleware\EnsurePilotRole;
 use App\Http\Middleware\EnsurePrivilegedMfaEnabled;
 use App\Http\Middleware\EnsureSuperAdminRole;
 use App\Http\Middleware\RequireIdempotencyKey;
+use App\Http\Middleware\SecurityHeadersMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -19,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->statefulApi();
+        $middleware->append(SecurityHeadersMiddleware::class);
         $middleware->alias([
             'mfa.required' => EnsurePrivilegedMfaEnabled::class,
             'partner.access' => EnsurePartnerRole::class,
