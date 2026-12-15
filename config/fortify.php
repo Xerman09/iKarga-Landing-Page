@@ -115,8 +115,8 @@ return [
     */
 
     'limiters' => [
-        'login' => 'login',
-        'two-factor' => 'two-factor',
+        'login' => 'auth',
+        'two-factor' => 'auth',
         'passkeys' => 'passkeys',
     ],
 

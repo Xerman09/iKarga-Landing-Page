@@ -1,8 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Providers;
 
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +25,29 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        RateLimiter::for('auth', function (Request $request): Limit {
+            $identifier = Str::lower((string) $request->input('email', 'guest'));
+            $key = $identifier.'|'.$request->ip();
+
+            return Limit::perMinute(5)
+                ->by($key)
+                ->response(function (Request $req, array $headers) {
+                    if ($req->expectsJson() || $req->is('api/*')) {
+                        return response()->json([
+                            'success' => false,
+                            'data' => null,
+                            'meta' => [
+                                'retry_after' => (int) ($headers['Retry-After'] ?? 60),
+                            ],
+                            'error' => [
+                                'code' => 'RATE_LIMITED',
+                                'message' => 'Too many authentication attempts. Please try again later.',
+                            ],
+                        ], 429, $headers);
+                    }
+
+                    abort(429, 'Too many authentication attempts. Please try again later.', $headers);
+                });
+        });
     }
 }

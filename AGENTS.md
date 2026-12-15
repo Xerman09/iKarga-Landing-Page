@@ -118,7 +118,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Configure **Laravel Fortify** with mandatory Multi-Factor Authentication (MFA/2FA) for `fleet_manager`, `pilot_viewer`, and `super_admin` roles. *(Commit upon completion)*
 
-* [ ] Apply strict rate limiting (`throttle:auth`) on login, registration, password reset, and OTP endpoints. *(Commit upon completion)*
+* [x] Apply strict rate limiting (`throttle:auth`) on login, registration, password reset, and OTP endpoints. *(Commit upon completion)*
 
 #### 1.3 Role-Based Access Control (RBAC) & Tenant Policies (`iKarga-Landing-Page`)
 
