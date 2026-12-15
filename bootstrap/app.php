@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsurePartnerRole;
 use App\Http\Middleware\EnsurePrivilegedMfaEnabled;
+use App\Http\Middleware\EnsureSuperAdminRole;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -18,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'mfa.required' => EnsurePrivilegedMfaEnabled::class,
             'partner.access' => EnsurePartnerRole::class,
+            'admin.access' => EnsureSuperAdminRole::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

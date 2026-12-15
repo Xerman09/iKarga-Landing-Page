@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Admin\ModerationController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\Partner\PartnerDashboardController;
 use Illuminate\Support\Facades\Route;
@@ -16,4 +17,13 @@ Route::middleware(['auth', 'partner.access'])
     ->name('partner.')
     ->group(function (): void {
         Route::get('/', [PartnerDashboardController::class, 'index'])->name('dashboard');
+    });
+
+Route::middleware(['auth', 'admin.access', 'mfa.required'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function (): void {
+        Route::get('/moderation', [ModerationController::class, 'index'])->name('moderation.index');
+        Route::get('/moderation/reports/{priceReport}/photo', [ModerationController::class, 'photo'])
+            ->name('moderation.photo');
     });

@@ -290,7 +290,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Valid reports auto-publish as Tier 2 (`ocr_verified` / `crowdsourced`) and credit driver reward points idempotently. *(Commit upon completion)*
 
-* [ ] Build Admin Moderation Queue (`/admin/moderation`) to review quarantined photos, approve/reject reports, and ban abusive accounts. *(Commit upon completion)*
+* [x] Build Admin Moderation Queue (`/admin/moderation`) to review quarantined photos, approve/reject reports, and ban abusive accounts. *(Commit upon completion)*
 
 #### 5.4 Phase 5 Testing
 
