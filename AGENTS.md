@@ -34,7 +34,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 0.1 Laravel 13 Core Setup (`iKarga-Landing-Page`)
 
-* [ ] Initialize Laravel 13 (PHP 8.3+) with Vite, Tailwind CSS, Livewire 3, and `blade-lucide-icons`. *(Commit upon completion)*
+* [x] Initialize Laravel 13 (PHP 8.3+) with Vite, Tailwind CSS, Livewire 3, and `blade-lucide-icons`. *(Commit upon completion)*
 
 * [ ] Install dev quality tools: `laravel/pint`, `larastan/larastan`, and `pestphp/pest`. *(Commit upon completion)*
 
