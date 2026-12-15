@@ -160,7 +160,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 2.2 DOE Weekly Baseline & Tuesday Auto-Adjust Engine (`iKarga-Landing-Page`)
 
-* [ ] Build `DoeBaselineService` and admin upload/import command for weekly DOE prevailing retail prices by city, brand, and fuel grade (`diesel`, `unleaded_91`, `premium_95`, `premium_97`, `kerosene`). *(Commit upon completion)*
+* [x] Build `DoeBaselineService` and admin upload/import command for weekly DOE prevailing retail prices by city, brand, and fuel grade (`diesel`, `unleaded_91`, `premium_95`, `premium_97`, `kerosene`). *(Commit upon completion)*
 
 * [ ] Create `ApplyTuesdayPriceAdjustmentJob` (queued via Redis/Horizon) that applies announced uniform weekly deltas (e.g., Diesel `-₱4.00`, Gasoline `-₱0.40`) to stations without a fresher Tier 1–2 update, tagging them `source = 'estimated_tuesday_delta'`. *(Commit upon completion)*
 
