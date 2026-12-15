@@ -178,7 +178,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Build `GET /api/v1/stations/{station}` returning full station details, all fuel grades, active promos, price source label, and human-readable freshness timestamp. *(Commit upon completion)*
 
-* [ ] Write Pest/PHPUnit tests verifying PostGIS radius queries, Tier 1–4 precedence, Tuesday cron math, and DetourSavingsCalculator edge cases. *(Commit upon completion)*
+* [x] Write Pest/PHPUnit tests verifying PostGIS radius queries, Tier 1–4 precedence, Tuesday cron math, and DetourSavingsCalculator edge cases. *(Commit upon completion)*
 
 * [ ] **Phase 2 Exit Gate:** All tests pass, `EXPLAIN ANALYZE` confirms `GIST` index usage, commit `v0.3.0`, and run `git push -u origin feat/phase-2-fuel-price-engine`.
 
