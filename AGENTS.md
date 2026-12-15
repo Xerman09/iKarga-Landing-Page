@@ -98,7 +98,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
   * [x] `fleets` & `vehicles` (linked to `fleet_id`, `plate_number`, `fuel_type`, `expected_km_per_liter`). *(Commit upon completion)*
 
-  * [ ] `stations` (`google_place_id`, `name`, `brand`, `address`, `city`, `province`, `location` `GEOGRAPHY(POINT, 4326)`, `is_partner_verified`, `is_24_hours`, `amenities_json`, `payment_methods_json`). *(Commit upon completion)*
+  * [x] `stations` (`google_place_id`, `name`, `brand`, `address`, `city`, `province`, `location` `GEOGRAPHY(POINT, 4326)`, `is_partner_verified`, `is_24_hours`, `amenities_json`, `payment_methods_json`). *(Commit upon completion)*
 
   * [ ] `fuel_prices` (`station_id`, `fuel_type`, `price` `NUMERIC(10,2)`, `source`, `verified_at`, `expires_at`). *(Commit upon completion)*
 
