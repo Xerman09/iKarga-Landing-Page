@@ -1,0 +1,110 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Api\V1;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\V1\DisburseAllowanceRequest;
+use App\Http\Requests\Api\V1\LiquidateAllowanceRequest;
+use App\Models\Fleet;
+use App\Models\FuelAllowance;
+use App\Models\User;
+use App\Services\FuelAllowanceService;
+use App\Services\ImageSanitizerService;
+use App\Support\ApiResponse;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Gate;
+
+class FleetAllowanceController extends Controller
+{
+    public function __construct(
+        private readonly FuelAllowanceService $allowanceService,
+        private readonly ImageSanitizerService $imageSanitizer
+    ) {}
+
+    public function disburse(DisburseAllowanceRequest $request): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+
+        if ($user->fleet_id === null) {
+            return ApiResponse::error('FLEET_REQUIRED', 'User is not assigned to a fleet.', 403);
+        }
+
+        $fleet = Fleet::query()->where('is_deleted', false)->findOrFail($user->fleet_id);
+        Gate::forUser($user)->authorize('update', $fleet);
+
+        $validated = $request->validated();
+        $idempotencyKey = trim((string) $request->header('Idempotency-Key'));
+
+        $result = $this->allowanceService->disburse(
+            fleet: $fleet,
+            driverId: (int) $validated['driver_id'],
+            vehicleId: isset($validated['vehicle_id']) ? (int) $validated['vehicle_id'] : null,
+            amount: (float) $validated['amount'],
+            idempotencyKey: $idempotencyKey,
+            actorId: (int) $user->id,
+            notes: isset($validated['notes']) ? (string) $validated['notes'] : null
+        );
+
+        $allowance = $result['allowance'];
+        $status = $result['replayed'] ? 200 : 201;
+
+        return ApiResponse::success([
+            'id' => $allowance->id,
+            'voucher_code' => $allowance->voucher_code,
+            'amount' => (float) $allowance->amount,
+            'status' => $allowance->status,
+            'idempotent_replay' => $result['replayed'],
+        ], [], $status);
+    }
+
+    public function liquidate(LiquidateAllowanceRequest $request, FuelAllowance $allowance): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+        Gate::forUser($user)->authorize('liquidate', $allowance);
+
+        $validated = $request->validated();
+        $idempotencyKey = trim((string) $request->header('Idempotency-Key'));
+
+        $receiptFile = $request->file('receipt');
+        $receiptPath = $receiptFile instanceof UploadedFile
+            ? $this->imageSanitizer->stripExifAndStore($receiptFile, 'allowance-receipts')
+            : null;
+
+        $result = $this->allowanceService->submitLiquidation(
+            allowance: $allowance,
+            liquidatedAmount: (float) $validated['liquidated_amount'],
+            receiptPath: $receiptPath,
+            idempotencyKey: $idempotencyKey,
+            actorId: (int) $user->id
+        );
+
+        $updated = $result['allowance'];
+
+        return ApiResponse::success([
+            'id' => $updated->id,
+            'status' => $updated->status,
+            'liquidated_amount' => (float) $updated->liquidated_amount,
+            'idempotent_replay' => $result['replayed'],
+        ]);
+    }
+
+    public function approve(Request $request, FuelAllowance $allowance): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+        Gate::forUser($user)->authorize('approve', $allowance);
+
+        $approved = $this->allowanceService->approveLiquidation($allowance, (int) $user->id);
+
+        return ApiResponse::success([
+            'id' => $approved->id,
+            'status' => $approved->status,
+        ]);
+    }
+}

@@ -1,0 +1,79 @@
+# Changelog
+
+All notable changes to **iKarga-Landing-Page** are documented in this file.
+
+## [1.0.0] - 2026-12-15
+
+### Added
+- Published accessible RA 10173-compliant Privacy Policy (`/legal/privacy`), Terms of Service (`/legal/terms`), Refund Policy (`/legal/refund`), and Cookie Policy (`/legal/cookies`) with DPO contact (`dpo@ikarga.ph`).
+- Added global Web Cookie Consent Banner (`<x-ui.cookie-consent-banner />`) and working one-click email unsubscribe (`GET /unsubscribe/{token}`).
+- Implemented self-serve **Delete My Account & Data** workflow (`DELETE /api/v1/me`, `POST /account/delete`, `AccountErasureService`) performing PII anonymization, cryptographic credential erasure, and Sanctum token revocation.
+- Enforced strict HTTP security headers globally (`SecurityHeadersMiddleware`: CSP, HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`) and `X-Correlation-ID` tracing (`CorrelationIdMiddleware`).
+- Added PostgreSQL Row-Level Security (`fleet_isolation_policy`), HMAC-SHA256 webhook signature verification (`VerifyWebhookSignature`), tamper-evident SHA-256 hash-chained `audit_logs` (`AuditLog::verifyChainIntegrity()`), and centralized PII redaction (`PiiRedactor`).
+- Documented encrypted off-site backup/DR runbook (`RPO <= 1h`, `RTO <= 4h`) and NPC 72-hour breach reporting playbook (`docs/BACKUP_AND_INCIDENT_PLAYBOOK.md`) with `php artisan ikarga:verify-backup-readiness`.
+- Added Playwright E2E suite (`playwright.config.ts`, `tests/e2e/ikarga.spec.ts`), `SecurityAndComplianceTest.php`, and extended `ResponsiveAndThemeTest.php` across all portals.
+
+### Fixed
+- Guarded `RegionalPriceHeatmap` currency resolution against `null` user currency values, defaulting safely to `PHP`.
+
+## [0.7.0] - 2026-12-15
+
+### Added
+- Built authenticated B2B Fleet Operator Portal (`/fleet`, middleware `auth` + `fleet.access` + `mfa.required`) with strict `fleet_id` multi-tenant isolation.
+- Built Livewire `VehicleManager` (plate number, vehicle type, fuel grade, assigned driver, expected `km/L`) and `SavingsDashboard` backed by `FleetSavingsAggregator` (constant-query SQL aggregation, zero N+1 across 10–500+ units).
+- Built Route Corridor Whitelisting (`fleet_whitelisted_stations`, `CorridorWhitelistManager`, and mobile API `GET /api/v1/fleet/whitelisted-stations`).
+- Built `DetectFuelAnomalyJob` (`fuel_anomalies`) automatically flagging `off_route_station`, `abnormal_frequency` (>= 3 refuels/24h), and `efficiency_drop` (< 70% expected `km/L` or backwards odometer) with `danger` severity.
+- Built Digital Fuel Allowances & Receipt Liquidation (`fuel_allowances`, `FuelAllowancePolicy`, `FuelAllowanceService`) with mandatory `Idempotency-Key` enforcement (`RequireIdempotencyKey` middleware) on `POST /api/v1/fleet/allowances`, `/liquidate`, and `/approve`.
+- Built exportable weekly/monthly CSV and PDF financial audit reports (`GET /fleet/reports/export`, `FleetAuditReportExporter`, queued `GenerateFleetAuditReportJob` for large fleets).
+- Built Institutional & Pilot Evaluation Workspace (`/pilot`, middleware `auth` + `pilot.access` + `mfa.required`) supporting 30-, 60-, and 90-day pilot windows and `RegionalPriceHeatmap` (anonymized city price spreads with zero driver PII).
+- Added Phase 6 Pest test suite (`tests/Feature/FleetAndPilotTest.php`) verifying MFA, multi-tenant isolation, constant-query zero N+1 aggregation, corridor whitelisting, anomaly rules, idempotent financial ledgers, CSV/PDF/queued exports, and anonymized pilot heatmaps.
+
+## [0.6.0] - 2026-12-15
+
+### Added
+- Built `POST /api/v1/stations/{station}/price-reports` with strict MIME/size validation (`jpeg`/`png`/`webp`, max `5 MB`), `throttle:reports` rate limiting, `Idempotency-Key` deduplication, and server-side EXIF stripping (`ImageSanitizerService`).
+- Built `ProcessPriceBoardOcrJob` (queued on `ocr` with exponential retry and dead-letter logging) and `GeminiPriceBoardOcrService` extracting structured fuel grade JSON and confidence scores.
+- Built `PriceReportSanityGuard` (±PHP 9.00 city DOE baseline outlier quarantine) and `PriceReportPublisherService` (Tier 2 auto-publishing + idempotent driver reward point crediting).
+- Built MFA-protected Admin Moderation Queue (`/admin/moderation`, `EnsureSuperAdminRole` + `ModerationQueue`) to inspect quarantined photos, approve/reject reports, and ban abusive accounts.
+- Added Phase 5 Pest integration tests mocking Gemini OCR responses (valid JSON, unreadable image, outlier quarantine, invalid MIME rejection, and moderation queue actions).
+
+## [0.4.0] - 2026-12-15
+
+### Added
+- Built responsive public landing page (`/`) branded **iKarga — Powered by USIntellix** with Universal Light & Dark Mode, Hero Live Net Savings Estimator, Driver & PUV Benefits, Fleet Operator ROI Calculator (1 to 500+ vehicles), Station Partner Program, DOTr/LGU Pilot Proposition, and Turnstile-protected Partner/Demo Request form (`demo_requests`).
+- Built authenticated Station Partner Console (`/partner`) restricted to `station_staff` and `super_admin` via `EnsurePartnerRole` middleware and strict station policies.
+- Built Livewire partner components: `LivePricePublisher` (Tier 1 instant publishing + `audit_logs`), `PriceHistoryLog` (timezone-aware human-readable timestamps + searchable grade filter), `PromoManager` (Fleet & PUV rebate CRUD), and `CompetitiveBenchmarking` (anonymized 3–5 km neighbor min/avg/max comparison).
+- Added Phase 3 Pest feature tests (`LandingPageTest`, `PartnerConsoleTest`, `ResponsiveAndThemeTest`) covering Turnstile verification, partner pricing, promo CRUD, cross-station isolation, and responsive/theme checks.
+
+## [0.3.0] - 2026-12-15
+
+### Added
+- Built `GooglePlacesStationService` and `ikarga:sync-stations` Artisan command for Google Places API (New) station and opportunistic `fuelOptions` syncing.
+- Built `LocalStationCacheService` enforcing local PostGIS (`ST_DWithin`/`ST_Distance`) reads so mobile map pans never call Google Places directly.
+- Built `DoeBaselineService`, `ikarga:import-doe-baselines` CSV import command, and queued `ApplyTuesdayPriceAdjustmentJob` scheduled weekly on Tuesdays at `06:00` (`Asia/Manila`).
+- Built `FuelPriceResolver` (4-tier precedence) and `DetourSavingsCalculator` (round-trip detour cost vs. gross/net savings).
+- Built `GET /api/v1/stations/nearby` (filters, sorting, pagination) and `GET /api/v1/stations/{station}` (all fuel grades, active promos, price source label, human-readable freshness timestamp).
+- Added Phase 2 Pest test suites covering Places sync, 4-tier resolution, Tuesday adjustment math, detour savings edge cases, and station APIs.
+
+## [0.2.0] - 2026-12-15
+
+### Added
+- Enabled PostGIS extension migration and created `App\Traits\AuditableSoftDeletes` blocking hard deletes on core models.
+- Created backward-compatible migrations (with tested `down()` rollbacks) and models for `users`, `fleets`, `vehicles`, `stations` (`GEOGRAPHY(POINT, 4326)`), `fuel_prices`, `price_reports`, `refuel_logs`, `station_promos`, `doe_baselines`, and `audit_logs`.
+- Added PostGIS `GIST` index on `stations(location)` and composite indexes on `fuel_prices` and `refuel_logs`.
+- Configured Laravel Sanctum (secure `HttpOnly`/`Secure`/`SameSite=Lax` cookies and revocable API tokens), `Argon2id` password hashing, Laravel Fortify mandatory MFA middleware (`mfa.required`) for privileged roles, and `throttle:auth` rate limiting.
+- Installed Spatie Laravel Permission, seeded `driver`, `station_staff`, `fleet_manager`, `pilot_viewer`, and `super_admin` roles, and wrote strict ownership/tenant Policies (`RefuelLogPolicy`, `PriceReportPolicy`, `StationPolicy`, `FuelPricePolicy`, `StationPromoPolicy`, `FleetPolicy`, `VehiclePolicy`).
+- Built `App\Support\ApiResponse`, `CurrencyFormatter`, `DateFormatter`, and `/api/v1` Auth & Profile endpoints with dedicated `FormRequest` classes.
+- Added comprehensive Pest test suites for Auth API, MFA enforcement, RBAC/tenant isolation, auditable soft deletes, and localization helpers.
+
+## [0.1.0] - 2026-12-15
+
+### Added
+- Initialized Laravel backend with Vite, Tailwind CSS v4, Livewire, and `blade-lucide-icons`.
+- Configured `laravel/pint`, `larastan/larastan` (`phpstan.neon`), and `pestphp/pest` (`tests/Pest.php`).
+- Set default application timezone to `Asia/Manila`.
+- Added strict `.gitignore` and `.env.example` with PostgreSQL, Redis, Google Maps, Gemini, Turnstile, and Sentry placeholders.
+- Implemented `GET /api/health` endpoint with Pest feature tests verifying database, cache, and queue connectivity.
+- Defined USIntellix Blue semantic CSS tokens for Light and Dark Mode and configured `Plus Jakarta Sans`, `Inter`, and `JetBrains Mono` (`tabular-nums`) typography.
+- Built reusable Blade UI components: `theme-toggle`, `searchable-select`, `skeleton-loader`, `empty-state`, and `error-state` with Pest render tests.
+- Added starter `SYSTEM_DOCS.md`, `CHANGELOG.md`, and `ISSUES.md`.
