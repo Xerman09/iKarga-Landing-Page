@@ -24,6 +24,8 @@ class CompetitiveBenchmarking extends Component
 
     public int $radiusKm = 5;
 
+    public ?string $errorMessage = null;
+
     public function mount(int $stationId): void
     {
         $this->stationId = $stationId;

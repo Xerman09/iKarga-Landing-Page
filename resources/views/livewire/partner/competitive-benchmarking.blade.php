@@ -22,6 +22,12 @@
         </div>
     </div>
 
+    @if ($errorMessage)
+        <div class="mt-4">
+            <x-ui.error-state :message="$errorMessage" retry-action="refreshBenchmarks" />
+        </div>
+    @endif
+
     <div wire:loading.delay wire:target="setRadius" class="mt-4">
         <x-ui.skeleton-loader :lines="4" :show-header="false" />
     </div>

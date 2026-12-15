@@ -210,7 +210,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 3.4 Phase 3 QA & Visual Verification
 
-* [ ] Verify all dropdowns (City, Brand, Fuel Grade) are searchable and all Livewire views handle Loading, Empty, and Error states. *(Commit upon completion)*
+* [x] Verify all dropdowns (City, Brand, Fuel Grade) are searchable and all Livewire views handle Loading, Empty, and Error states. *(Commit upon completion)*
 
 * [ ] Write Pest feature tests for partner price publishing, promo CRUD, and cross-station authorization isolation. *(Commit upon completion)*
 

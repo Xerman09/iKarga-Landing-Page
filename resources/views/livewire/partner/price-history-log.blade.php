@@ -10,6 +10,19 @@
         </div>
 
         <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <div
+                class="w-full sm:w-48"
+                x-on:searchable-select-changed="$wire.set('gradeFilter', $event.detail.value)"
+            >
+                <x-ui.searchable-select
+                    name="history_grade_filter"
+                    placeholder="All Fuel Grades"
+                    search-placeholder="Filter fuel grades..."
+                    :options="$gradeOptions"
+                    :selected="$gradeFilter"
+                />
+            </div>
+
             <div class="relative">
                 <x-lucide-search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" aria-hidden="true" />
                 <input
@@ -17,11 +30,17 @@
                     wire:model.live.debounce.300ms="search"
                     placeholder="Filter grade or source..."
                     aria-label="Filter price history by fuel grade or source"
-                    class="min-h-10 w-full rounded-lg border border-border-subtle bg-bg-canvas py-2 pl-9 pr-3 text-sm text-text-primary placeholder:text-text-secondary focus:border-brand-primary focus:outline-none sm:w-56"
+                    class="min-h-11 w-full rounded-lg border border-border-subtle bg-bg-canvas py-2 pl-9 pr-3 text-sm text-text-primary placeholder:text-text-secondary focus:border-brand-primary focus:outline-none sm:w-56"
                 >
             </div>
         </div>
     </div>
+
+    @if ($errorMessage)
+        <div class="mt-4">
+            <x-ui.error-state :message="$errorMessage" retry-action="refreshHistory" />
+        </div>
+    @endif
 
     <div wire:loading.delay class="mt-4">
         <x-ui.skeleton-loader :lines="4" :show-header="false" />

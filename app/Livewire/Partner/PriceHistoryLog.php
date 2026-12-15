@@ -24,6 +24,8 @@ class PriceHistoryLog extends Component
 
     public string $search = '';
 
+    public ?string $errorMessage = null;
+
     public function mount(int $stationId): void
     {
         $this->stationId = $stationId;
