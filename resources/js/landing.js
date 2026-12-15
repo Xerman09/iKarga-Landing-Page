@@ -76,26 +76,26 @@ function initCorridorTabs() {
         container.innerHTML = feed.rows
             .map((row) => {
                 const rowBg = row.highlight
-                    ? 'bg-emerald-500/10'
+                    ? 'bg-emerald-500/15'
                     : row.baseline
-                      ? 'opacity-85'
+                      ? 'bg-[#050C42]/60'
                       : '';
                 const metaColor = row.highlight
-                    ? 'font-semibold text-status-savings'
+                    ? 'font-semibold text-emerald-400'
                     : row.baseline
-                      ? 'text-status-alert'
-                      : 'text-brand-primary dark:text-brand-accent';
+                      ? 'text-amber-400'
+                      : 'text-sky-300';
                 const netColor = row.baseline
-                    ? 'text-text-secondary dark:text-slate-400'
-                    : 'font-semibold text-status-savings';
+                    ? 'text-slate-400'
+                    : 'font-semibold text-emerald-400';
                 return `
-                    <div class="flex items-center justify-between px-4 py-3.5 ${rowBg}">
-                        <div>
-                            <p class="font-display text-sm ${row.highlight ? 'font-bold' : 'font-semibold'} text-text-primary dark:text-white">${row.name}</p>
-                            <p class="mt-0.5 font-numeric text-[11px] ${metaColor}">${row.meta}</p>
+                    <div class="flex items-center justify-between gap-3 px-5 py-3.5 ${rowBg}">
+                        <div class="min-w-0">
+                            <p class="truncate font-display text-sm ${row.highlight ? 'font-bold' : 'font-semibold'} text-white">${row.name}</p>
+                            <p class="mt-0.5 truncate font-numeric text-[11px] ${metaColor}">${row.meta}</p>
                         </div>
-                        <div class="text-right">
-                            <p class="font-numeric text-base font-bold text-text-primary dark:text-white">${row.price}<span class="text-xs font-normal text-text-secondary dark:text-slate-400">/L</span></p>
+                        <div class="shrink-0 text-right">
+                            <p class="font-numeric text-base font-bold text-white">${row.price}<span class="text-xs font-normal text-slate-400">/L</span></p>
                             <p class="font-numeric text-[11px] ${netColor}">${row.net}</p>
                         </div>
                     </div>
@@ -312,10 +312,53 @@ function initMobileMenu() {
     });
 }
 
+function initAccordions() {
+    document.querySelectorAll('[data-accordion-group]').forEach((group) => {
+        const items = Array.from(group.querySelectorAll('[data-accordion-item]'));
+        const pills = Array.from(group.querySelectorAll('[data-approach-pill]'));
+
+        function activate(index) {
+            items.forEach((item, idx) => {
+                const isOpen = idx === index;
+                const btn = item.querySelector('[data-accordion-trigger]');
+                const body = item.querySelector('[data-accordion-body]');
+                const icon = item.querySelector('[data-accordion-icon]');
+                if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                if (body) body.classList.toggle('hidden', !isOpen);
+                if (icon) icon.textContent = isOpen ? '−' : '+';
+            });
+
+            pills.forEach((pill, idx) => {
+                const isActive = idx === index;
+                pill.classList.toggle('bg-[#0044E9]', isActive);
+                pill.classList.toggle('text-white', isActive);
+                pill.classList.toggle('border-[#0044E9]', isActive);
+                pill.classList.toggle('bg-transparent', !isActive);
+                pill.classList.toggle('text-[#040A47]', !isActive);
+                pill.classList.toggle('dark:text-slate-200', !isActive);
+                pill.classList.toggle('border-[#040A47]/40', !isActive);
+                pill.classList.toggle('dark:border-white/25', !isActive);
+            });
+        }
+
+        items.forEach((item, idx) => {
+            const btn = item.querySelector('[data-accordion-trigger]');
+            if (btn) {
+                btn.addEventListener('click', () => activate(idx));
+            }
+        });
+
+        pills.forEach((pill, idx) => {
+            pill.addEventListener('click', () => activate(idx));
+        });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initCorridorTabs();
     initSavingsEstimator();
     initFleetRoiCalculator();
     initSearchableSelects();
     initMobileMenu();
+    initAccordions();
 });
