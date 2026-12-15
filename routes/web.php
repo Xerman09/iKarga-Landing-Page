@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Admin\ModerationController;
+use App\Http\Controllers\Fleet\FleetDashboardController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\Partner\PartnerDashboardController;
 use Illuminate\Support\Facades\Route;
@@ -26,4 +27,11 @@ Route::middleware(['auth', 'admin.access', 'mfa.required'])
         Route::get('/moderation', [ModerationController::class, 'index'])->name('moderation.index');
         Route::get('/moderation/reports/{priceReport}/photo', [ModerationController::class, 'photo'])
             ->name('moderation.photo');
+    });
+
+Route::middleware(['auth', 'fleet.access', 'mfa.required'])
+    ->prefix('fleet')
+    ->name('fleet.')
+    ->group(function (): void {
+        Route::get('/', [FleetDashboardController::class, 'index'])->name('dashboard');
     });

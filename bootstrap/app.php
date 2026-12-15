@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureFleetRole;
 use App\Http\Middleware\EnsurePartnerRole;
 use App\Http\Middleware\EnsurePrivilegedMfaEnabled;
 use App\Http\Middleware\EnsureSuperAdminRole;
@@ -20,6 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'mfa.required' => EnsurePrivilegedMfaEnabled::class,
             'partner.access' => EnsurePartnerRole::class,
             'admin.access' => EnsureSuperAdminRole::class,
+            'fleet.access' => EnsureFleetRole::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

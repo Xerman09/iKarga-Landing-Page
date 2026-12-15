@@ -304,7 +304,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 6.1 Fleet Onboarding & Multi-Vehicle Savings Dashboard (`iKarga-Landing-Page`)
 
-* [ ] Build authenticated `/fleet` portal (scoped to `fleet_manager` + MFA required). *(Commit upon completion)*
+* [x] Build authenticated `/fleet` portal (scoped to `fleet_manager` + MFA required). *(Commit upon completion)*
 
 * [ ] Implement Vehicle CRUD (plate number, vehicle type, fuel grade, assigned driver, expected `km/L`). *(Commit upon completion)*
 
