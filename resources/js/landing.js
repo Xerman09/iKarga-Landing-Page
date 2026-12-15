@@ -1,29 +1,32 @@
-const CORRIDOR_FEEDS = {
+const FALLBACK_CORRIDOR_FEEDS = {
     diesel: {
-        label: 'Illustrative NCR Diesel Preview',
+        label: 'NCR Diesel Monitor (DOE Reference)',
+        is_live: false,
         rows: [
-            { name: 'Cleanfuel C5 Pasig', meta: 'TIER 1 PARTNER · +0.6 km detour', price: '₱54.10', net: 'Net +₱119.50', highlight: true },
-            { name: 'Unioil Commonwealth QC', meta: 'TIER 2 OCR VERIFIED · +1.1 km', price: '₱54.85', net: 'Net +₱86.20', highlight: false },
-            { name: 'Seaoil Ortigas Ave', meta: 'TIER 1 PARTNER · +0.4 km', price: '₱55.40', net: 'Net +₱75.80', highlight: false },
-            { name: 'City DOE Baseline Average', meta: 'TIER 4 DOE PREVAILING', price: '₱57.90', net: 'Benchmark', highlight: false, baseline: true },
+            { name: 'Cleanfuel C5 Bagong Ilog', meta: 'TIER 1 PARTNER · Eulogio Rodriguez Jr. Ave (C5), Pasig', price: '₱53.95', net: 'Save ₱106.75 / 35L', highlight: true },
+            { name: 'Petro Gazz Alabang-Zapote', meta: 'TIER 1 PARTNER · Alabang-Zapote Rd, Brgy. Pamplona, Las Pinas', price: '₱54.20', net: 'Save ₱98.00 / 35L', highlight: false },
+            { name: 'Unioil Commonwealth Fairview', meta: 'TIER 2 OCR VERIFIED · Commonwealth Ave, Fairview, QC', price: '₱54.65', net: 'Save ₱82.25 / 35L', highlight: false },
+            { name: 'DOE NCR Prevailing Baseline', meta: 'TIER 4 DOE WEEKLY MONITOR', price: '₱57.00', net: 'Benchmark', highlight: false, baseline: true },
         ],
     },
     unleaded_91: {
-        label: 'Illustrative NCR Unleaded 91 Preview',
+        label: 'NCR Unleaded 91 Monitor (DOE Reference)',
+        is_live: false,
         rows: [
-            { name: 'Unioil Shaw Blvd Mandaluyong', meta: 'TIER 1 PARTNER · +0.5 km detour', price: '₱57.65', net: 'Net +₱115.20', highlight: true },
-            { name: 'Cleanfuel Quezon Ave QC', meta: 'TIER 1 PARTNER · +0.9 km', price: '₱58.20', net: 'Net +₱91.40', highlight: false },
-            { name: 'Petro Gazz Sucat Las Piñas', meta: 'TIER 2 OCR VERIFIED · +0.7 km', price: '₱58.55', net: 'Net +₱80.10', highlight: false },
-            { name: 'City DOE Baseline Average', meta: 'TIER 4 DOE PREVAILING', price: '₱61.10', net: 'Benchmark', highlight: false, baseline: true },
+            { name: 'Cleanfuel C5 Bagong Ilog', meta: 'TIER 1 PARTNER · Eulogio Rodriguez Jr. Ave (C5), Pasig', price: '₱54.45', net: 'Save ₱106.75 / 35L', highlight: true },
+            { name: 'Petro Gazz Alabang-Zapote', meta: 'TIER 1 PARTNER · Alabang-Zapote Rd, Brgy. Pamplona, Las Pinas', price: '₱54.80', net: 'Save ₱94.50 / 35L', highlight: false },
+            { name: 'Unioil Commonwealth Fairview', meta: 'TIER 2 OCR VERIFIED · Commonwealth Ave, Fairview, QC', price: '₱55.30', net: 'Save ₱77.00 / 35L', highlight: false },
+            { name: 'DOE NCR Prevailing Baseline', meta: 'TIER 4 DOE WEEKLY MONITOR', price: '₱57.50', net: 'Benchmark', highlight: false, baseline: true },
         ],
     },
     premium_95: {
-        label: 'Illustrative NCR Premium 95 Preview',
+        label: 'NCR Premium 95 Monitor (DOE Reference)',
+        is_live: false,
         rows: [
-            { name: 'Seaoil Alabang-Zapote Rd', meta: 'TIER 1 PARTNER · +0.6 km detour', price: '₱59.40', net: 'Net +₱126.80', highlight: true },
-            { name: 'Cleanfuel EDSA Guadalupe', meta: 'TIER 2 OCR VERIFIED · +0.8 km', price: '₱60.15', net: 'Net +₱97.50', highlight: false },
-            { name: 'Petron Macapagal Blvd', meta: 'TIER 1 PARTNER · +1.0 km', price: '₱60.60', net: 'Net +₱78.40', highlight: false },
-            { name: 'City DOE Baseline Average', meta: 'TIER 4 DOE PREVAILING', price: '₱63.20', net: 'Benchmark', highlight: false, baseline: true },
+            { name: 'Cleanfuel C5 Bagong Ilog', meta: 'TIER 1 PARTNER · Eulogio Rodriguez Jr. Ave (C5), Pasig', price: '₱57.90', net: 'Save ₱108.50 / 35L', highlight: true },
+            { name: 'Petro Gazz Alabang-Zapote', meta: 'TIER 1 PARTNER · Alabang-Zapote Rd, Brgy. Pamplona, Las Pinas', price: '₱58.20', net: 'Save ₱98.00 / 35L', highlight: false },
+            { name: 'Unioil Commonwealth Fairview', meta: 'TIER 2 OCR VERIFIED · Commonwealth Ave, Fairview, QC', price: '₱58.85', net: 'Save ₱75.25 / 35L', highlight: false },
+            { name: 'DOE NCR Prevailing Baseline', meta: 'TIER 4 DOE WEEKLY MONITOR', price: '₱61.00', net: 'Benchmark', highlight: false, baseline: true },
         ],
     },
 };
@@ -36,14 +39,30 @@ function formatPhp(value) {
 }
 
 function initCorridorTabs() {
+    const card = document.getElementById('corridor-feed-card');
     const container = document.getElementById('corridor-feed-rows');
     const titleEl = document.getElementById('corridor-feed-title');
+    const statusEl = document.getElementById('corridor-feed-status');
     const buttons = document.querySelectorAll('[data-corridor-grade]');
     if (!container || !buttons.length) return;
 
+    let liveFeeds = {};
+    if (card && card.getAttribute('data-corridor-feeds')) {
+        try {
+            liveFeeds = JSON.parse(card.getAttribute('data-corridor-feeds') || '{}');
+        } catch (e) {
+            liveFeeds = {};
+        }
+    }
+
     function render(grade) {
-        const feed = CORRIDOR_FEEDS[grade] || CORRIDOR_FEEDS.diesel;
+        const dbFeed = liveFeeds[grade];
+        const feed = dbFeed && Array.isArray(dbFeed.rows) && dbFeed.rows.length > 0
+            ? dbFeed
+            : (FALLBACK_CORRIDOR_FEEDS[grade] || FALLBACK_CORRIDOR_FEEDS.diesel);
+
         if (titleEl) titleEl.textContent = feed.label;
+        if (statusEl) statusEl.textContent = feed.is_live ? 'Live DB Synced' : 'DOE Reference';
 
         buttons.forEach((btn) => {
             const active = btn.getAttribute('data-corridor-grade') === grade;

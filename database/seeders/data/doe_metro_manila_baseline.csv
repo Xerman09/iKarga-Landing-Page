@@ -1,19 +1,16 @@
 city,brand,fuel_type,prevailing_price,effective_date
-Quezon City,,diesel,56.50,2026-12-15
-Quezon City,,unleaded_91,60.20,2026-12-15
-Quezon City,,premium_95,62.40,2026-12-15
-Quezon City,,premium_97,65.10,2026-12-15
-Quezon City,,kerosene,72.80,2026-12-15
-Makati,,diesel,57.10,2026-12-15
-Makati,,unleaded_91,60.90,2026-12-15
-Makati,,premium_95,63.20,2026-12-15
-Pasig,,diesel,56.30,2026-12-15
-Pasig,,unleaded_91,59.95,2026-12-15
-Pasig,,premium_95,62.10,2026-12-15
-Taguig,,diesel,57.25,2026-12-15
-Taguig,,unleaded_91,61.00,2026-12-15
-Taguig,,premium_95,63.45,2026-12-15
-Manila,,diesel,56.40,2026-12-15
-Manila,,unleaded_91,60.10,2026-12-15
-Mandaluyong,,diesel,56.60,2026-12-15
-Mandaluyong,,unleaded_91,60.35,2026-12-15
+Pasig,,diesel,57.00,2026-12-15
+Pasig,,unleaded_91,57.50,2026-12-15
+Pasig,,premium_95,61.00,2026-12-15
+Quezon City,,diesel,57.00,2026-12-15
+Quezon City,,unleaded_91,57.50,2026-12-15
+Quezon City,,premium_95,61.00,2026-12-15
+Las Pinas,,diesel,56.80,2026-12-15
+Las Pinas,,unleaded_91,57.20,2026-12-15
+Las Pinas,,premium_95,60.80,2026-12-15
+Makati,,diesel,57.60,2026-12-15
+Makati,,unleaded_91,58.00,2026-12-15
+Makati,,premium_95,62.00,2026-12-15
+Mandaluyong,,diesel,57.10,2026-12-15
+Mandaluyong,,unleaded_91,57.60,2026-12-15
+Mandaluyong,,premium_95,61.20,2026-12-15

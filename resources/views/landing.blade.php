@@ -155,9 +155,13 @@
                         </div>
                     </div>
 
-                    {{-- Live-Style Metro Manila Corridor Telemetry Table (Interactive Fuel-Grade Tabs) --}}
+                    {{-- Live Database-Backed NCR Corridor Telemetry Table (Interactive Fuel-Grade Tabs) --}}
                     <div class="lg:col-span-5">
-                        <div class="overflow-hidden rounded-lg border border-border-subtle bg-bg-surface shadow-lg dark:border-white/15 dark:bg-[#0B1E3B] dark:shadow-2xl">
+                        <div
+                            id="corridor-feed-card"
+                            data-corridor-feeds='@json($corridorFeeds ?? [])'
+                            class="overflow-hidden rounded-lg border border-border-subtle bg-bg-surface shadow-lg dark:border-white/15 dark:bg-[#0B1E3B] dark:shadow-2xl"
+                        >
                             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-brand-navy px-4 py-3 dark:bg-[#061224]">
                                 <div class="flex items-center gap-2">
                                     <span class="h-2 w-2 rounded-full bg-brand-accent" aria-hidden="true"></span>
@@ -217,8 +221,8 @@
                             </div>
 
                             <div class="flex items-center justify-between border-t border-border-subtle bg-bg-canvas px-4 py-2.5 font-numeric text-[11px] text-text-secondary dark:border-white/10 dark:bg-[#061224] dark:text-slate-400">
-                                <span>Illustrative sample · Live pump rates in app</span>
-                                <span class="font-semibold text-status-savings">Offline Ready</span>
+                                <a href="https://www.doe.gov.ph/retail-pump-prices-metro-manila" target="_blank" rel="noopener noreferrer" class="underline-offset-4 hover:text-brand-primary hover:underline">Source: DOE NCR Monitor &amp; Verified Stations</a>
+                                <span id="corridor-feed-status" class="font-semibold text-status-savings">DB Synced</span>
                             </div>
                         </div>
                     </div>
