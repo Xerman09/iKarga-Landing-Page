@@ -54,7 +54,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [ ] Build reusable Blade/Livewire base components:
 
-  * [ ] Theme toggle (Light/Dark persistence). *(Commit upon completion)*
+  * [x] Theme toggle (Light/Dark persistence). *(Commit upon completion)*
 
   * [ ] Searchable dropdown/select component (embedded filter input). *(Commit upon completion)*
 
