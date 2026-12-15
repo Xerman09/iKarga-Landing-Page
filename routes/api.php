@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\ProfileController;
+use App\Http\Controllers\Api\V1\StationController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', HealthController::class)->name('api.health');
@@ -22,6 +23,10 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::post('/logout', [AuthController::class, 'logout'])
             ->middleware('auth:sanctum')
             ->name('logout');
+    });
+
+    Route::prefix('stations')->name('stations.')->group(function (): void {
+        Route::get('/nearby', [StationController::class, 'nearby'])->name('nearby');
     });
 
     Route::middleware('auth:sanctum')->group(function (): void {

@@ -174,7 +174,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 2.4 Geospatial Nearby Stations API & Tests (`iKarga-Landing-Page`)
 
-* [ ] Build `GET /api/v1/stations/nearby` using PostGIS `ST_DWithin` and `ST_Distance`, supporting filters (`fuel_type`, `radius_km`, `is_24_hours`, `payment_method`, `brand`, `sort=price|net_savings|distance`) with pagination. *(Commit upon completion)*
+* [x] Build `GET /api/v1/stations/nearby` using PostGIS `ST_DWithin` and `ST_Distance`, supporting filters (`fuel_type`, `radius_km`, `is_24_hours`, `payment_method`, `brand`, `sort=price|net_savings|distance`) with pagination. *(Commit upon completion)*
 
 * [ ] Build `GET /api/v1/stations/{station}` returning full station details, all fuel grades, active promos, price source label, and human-readable freshness timestamp. *(Commit upon completion)*
 
