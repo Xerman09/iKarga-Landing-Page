@@ -2,6 +2,13 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.1] - 2026-12-15
+
+### Added
+- Added multi-stage production `Dockerfile` (Node 22 Vite builder + PHP 8.3-FPM with `pdo_pgsql`, `gd`, `redis`, `Asia/Manila` timezone).
+- Added `docker-compose.prod.yml` orchestrating Nginx, PHP-FPM, Redis queue worker (`default,ocr,anomalies,exports`), Laravel scheduler, PostgreSQL 16 + PostGIS 3.4, and Redis 7 (AOF).
+- Added Nginx server config (`docker/nginx/default.conf`) and `docs/DEPLOYMENT.md` with Uptime Kuma `/api/health` probe setup.
+
 ## [1.0.0] - 2026-12-15
 
 ### Added

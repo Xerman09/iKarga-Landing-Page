@@ -1,7 +1,7 @@
 # iKarga — Web, Portals & API System Documentation (`SYSTEM_DOCS.md`)
 
 **Product:** iKarga (Powered by USIntellix)
-**Current Version:** `1.0.0`
+**Current Version:** `1.0.1`
 **Repository:** `https://github.com/Xerman09/iKarga-Landing-Page`
 
 ## 1. Architecture Overview
