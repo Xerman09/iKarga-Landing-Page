@@ -122,7 +122,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 1.3 Role-Based Access Control (RBAC) & Tenant Policies (`iKarga-Landing-Page`)
 
-* [ ] Install and seed **Spatie Laravel Permission** roles: `driver`, `station_staff`, `fleet_manager`, `pilot_viewer`, `super_admin`. *(Commit upon completion)*
+* [x] Install and seed **Spatie Laravel Permission** roles: `driver`, `station_staff`, `fleet_manager`, `pilot_viewer`, `super_admin`. *(Commit upon completion)*
 
 * [ ] Write Laravel Policies enforcing strict record ownership:
 

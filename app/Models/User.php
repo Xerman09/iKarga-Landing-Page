@@ -11,11 +11,12 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use AuditableSoftDeletes, HasApiTokens, HasFactory, Notifiable, TwoFactorAuthenticatable;
+    use AuditableSoftDeletes, HasApiTokens, HasFactory, HasRoles, Notifiable, TwoFactorAuthenticatable;
 
     /**
      * Roles that strictly require confirmed Multi-Factor Authentication (MFA/2FA).
@@ -76,10 +77,6 @@ class User extends Authenticatable
 
     public function requiresMandatoryMfa(): bool
     {
-        if (! method_exists($this, 'hasAnyRole')) {
-            return false;
-        }
-
         return $this->hasAnyRole(self::MFA_REQUIRED_ROLES);
     }
 
