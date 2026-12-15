@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsureFleetRole;
 use App\Http\Middleware\EnsurePartnerRole;
+use App\Http\Middleware\EnsurePilotRole;
 use App\Http\Middleware\EnsurePrivilegedMfaEnabled;
 use App\Http\Middleware\EnsureSuperAdminRole;
 use App\Http\Middleware\RequireIdempotencyKey;
@@ -23,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'partner.access' => EnsurePartnerRole::class,
             'admin.access' => EnsureSuperAdminRole::class,
             'fleet.access' => EnsureFleetRole::class,
+            'pilot.access' => EnsurePilotRole::class,
             'idempotency.required' => RequireIdempotencyKey::class,
         ]);
     })

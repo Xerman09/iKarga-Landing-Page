@@ -7,6 +7,7 @@ use App\Http\Controllers\Fleet\FleetDashboardController;
 use App\Http\Controllers\Fleet\FleetReportExportController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\Partner\PartnerDashboardController;
+use App\Http\Controllers\Pilot\PilotAnalyticsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing');
@@ -36,4 +37,11 @@ Route::middleware(['auth', 'fleet.access', 'mfa.required'])
     ->group(function (): void {
         Route::get('/', [FleetDashboardController::class, 'index'])->name('dashboard');
         Route::get('/reports/export', [FleetReportExportController::class, 'export'])->name('reports.export');
+    });
+
+Route::middleware(['auth', 'pilot.access', 'mfa.required'])
+    ->prefix('pilot')
+    ->name('pilot.')
+    ->group(function (): void {
+        Route::get('/', [PilotAnalyticsController::class, 'index'])->name('analytics');
     });

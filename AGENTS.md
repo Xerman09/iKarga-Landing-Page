@@ -326,7 +326,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 6.4 Institutional & Pilot Evaluation Module (`iKarga-Landing-Page`)
 
-* [ ] Build `/pilot` analytics workspace (scoped to `pilot_viewer` & `super_admin`) for structured 30-, 60-, and 90-day pilot programs with transport cooperatives or DOTr/LGU partners. *(Commit upon completion)*
+* [x] Build `/pilot` analytics workspace (scoped to `pilot_viewer` & `super_admin`) for structured 30-, 60-, and 90-day pilot programs with transport cooperatives or DOTr/LGU partners. *(Commit upon completion)*
 
 * [ ] Implement **Anonymized Regional Price Transparency Heatmaps** displaying city/corridor price spreads without exposing individual driver PII. *(Commit upon completion)*
 
