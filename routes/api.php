@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Api\HealthController;
+use App\Http\Controllers\Api\V1\AccountDeletionController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\FleetAllowanceController;
 use App\Http\Controllers\Api\V1\FleetWhitelistController;
@@ -37,6 +38,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::get('/me', [ProfileController::class, 'show'])->name('me.show');
         Route::patch('/me/preferences', [ProfileController::class, 'updatePreferences'])
             ->name('me.preferences.update');
+        Route::delete('/me', [AccountDeletionController::class, 'destroy'])
+            ->name('me.destroy');
 
         Route::post('/stations/{station}/price-reports', [PriceReportController::class, 'store'])
             ->middleware('throttle:reports')

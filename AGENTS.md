@@ -346,7 +346,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Add web cookie consent banner, NPC-compliant Data Privacy notices (with DPO contact details), explicit opt-in checkboxes, and working one-click email unsubscribe links. *(Commit upon completion)*
 
-* [ ] Implement self-serve **Delete My Account & Data** workflow performing PII anonymization / cryptographic erasure. *(Commit upon completion)*
+* [x] Implement self-serve **Delete My Account & Data** workflow performing PII anonymization / cryptographic erasure. *(Commit upon completion)*
 
 #### 7.2 Security Hardening & Infrastructure Audit (`iKarga-Landing-Page`)
 

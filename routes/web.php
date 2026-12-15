@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\AccountDeletionWebController;
 use App\Http\Controllers\Admin\ModerationController;
 use App\Http\Controllers\Fleet\FleetDashboardController;
 use App\Http\Controllers\Fleet\FleetReportExportController;
@@ -27,6 +28,9 @@ Route::prefix('legal')
     });
 
 Route::get('/unsubscribe/{token}', UnsubscribeController::class)->name('email.unsubscribe');
+
+Route::middleware('auth')->post('/account/delete', [AccountDeletionWebController::class, 'destroy'])
+    ->name('account.destroy');
 
 Route::middleware(['auth', 'partner.access'])
     ->prefix('partner')
