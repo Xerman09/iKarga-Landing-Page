@@ -128,7 +128,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
   * [x] Drivers can only view/edit their own `refuel_logs` and `price_reports`. *(Commit upon completion)*
 
-  * [ ] `station_staff` can only manage their assigned `station_id`. *(Commit upon completion)*
+  * [x] `station_staff` can only manage their assigned `station_id`. *(Commit upon completion)*
 
   * [ ] `fleet_manager` can only access resources scoped to their `fleet_id`. *(Commit upon completion)*
 
