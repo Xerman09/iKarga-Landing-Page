@@ -36,7 +36,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Initialize Laravel 13 (PHP 8.3+) with Vite, Tailwind CSS, Livewire 3, and `blade-lucide-icons`. *(Commit upon completion)*
 
-* [ ] Install dev quality tools: `laravel/pint`, `larastan/larastan`, and `pestphp/pest`. *(Commit upon completion)*
+* [x] Install dev quality tools: `laravel/pint`, `larastan/larastan`, and `pestphp/pest`. *(Commit upon completion)*
 
 * [ ] Set `'timezone' => 'Asia/Manila'` in `config/app.php`. *(Commit upon completion)*
 
