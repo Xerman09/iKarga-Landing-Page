@@ -7,6 +7,8 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\NearbyStationsRequest;
 use App\Models\FuelPrice;
+use App\Models\Station;
+use App\Models\StationPromo;
 use App\Services\DetourSavingsCalculator;
 use App\Services\FuelPriceResolver;
 use App\Services\LocalStationCacheService;
@@ -14,6 +16,7 @@ use App\Support\ApiResponse;
 use App\Support\CurrencyFormatter;
 use App\Support\DateFormatter;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
@@ -171,6 +174,100 @@ class StationController extends Controller
             'area_average_formatted' => $areaAveragePrice !== null
                 ? CurrencyFormatter::format($areaAveragePrice, $currency)
                 : null,
+        ]);
+    }
+
+    public function show(Request $request, Station $station): JsonResponse
+    {
+        if ($station->is_deleted) {
+            return ApiResponse::error('STATION_NOT_FOUND', 'Station not found.', 404);
+        }
+
+        $user = $request->user();
+        $timezone = $user !== null ? $user->timezone : DateFormatter::DEFAULT_TIMEZONE;
+        $currency = $user !== null ? $user->currency : 'PHP';
+        $now = now();
+
+        $station->load([
+            'fuelPrices' => fn ($query) => $query->where('is_deleted', false),
+            'promos' => fn ($query) => $query
+                ->where('is_deleted', false)
+                ->where('is_active', true)
+                ->where(function ($q) use ($now): void {
+                    $q->whereNull('starts_at')->orWhere('starts_at', '<=', $now);
+                })
+                ->where(function ($q) use ($now): void {
+                    $q->whereNull('ends_at')->orWhere('ends_at', '>=', $now);
+                }),
+        ]);
+
+        $resolvedGrades = $this->priceResolver->resolveAllGrades($station);
+
+        $formattedGrades = [];
+        $primarySourceLabel = null;
+        $primaryTier = 99;
+        $freshestTimestamp = null;
+
+        foreach ($resolvedGrades as $grade => $priceData) {
+            $updatedAtHuman = $priceData['verified_at'] !== null
+                ? DateFormatter::format($priceData['verified_at'], $timezone)
+                : null;
+
+            $formattedGrades[$grade] = [
+                'fuel_type' => $priceData['fuel_type'],
+                'amount' => $priceData['price'],
+                'formatted' => CurrencyFormatter::format($priceData['price'], $currency),
+                'source' => $priceData['source'],
+                'source_label' => $priceData['source_label'],
+                'tier' => $priceData['tier'],
+                'is_estimated' => $priceData['is_estimated'],
+                'updated_at_human' => $updatedAtHuman,
+            ];
+
+            if ($priceData['tier'] < $primaryTier) {
+                $primaryTier = $priceData['tier'];
+                $primarySourceLabel = $priceData['source_label'];
+            }
+
+            if ($priceData['verified_at'] !== null && ($freshestTimestamp === null || $priceData['verified_at']->greaterThan($freshestTimestamp))) {
+                $freshestTimestamp = $priceData['verified_at'];
+            }
+        }
+
+        $activePromos = $station->promos->map(function (StationPromo $promo) use ($timezone, $currency): array {
+            return [
+                'id' => $promo->id,
+                'title' => $promo->title,
+                'description' => $promo->description,
+                'fuel_type' => $promo->fuel_type,
+                'discount_per_liter' => round((float) $promo->discount_per_liter, 2),
+                'discount_formatted' => CurrencyFormatter::format((float) $promo->discount_per_liter, $currency),
+                'target_segment' => $promo->target_segment,
+                'starts_at_human' => $promo->starts_at ? DateFormatter::format($promo->starts_at, $timezone) : null,
+                'ends_at_human' => $promo->ends_at ? DateFormatter::format($promo->ends_at, $timezone) : null,
+            ];
+        })->values()->all();
+
+        return ApiResponse::success([
+            'id' => $station->id,
+            'google_place_id' => $station->google_place_id,
+            'name' => $station->name,
+            'brand' => $station->brand,
+            'address' => $station->address,
+            'city' => $station->city,
+            'province' => $station->province,
+            'latitude' => $station->latitude !== null ? (float) $station->latitude : null,
+            'longitude' => $station->longitude !== null ? (float) $station->longitude : null,
+            'is_partner_verified' => $station->is_partner_verified,
+            'is_24_hours' => $station->is_24_hours,
+            'amenities' => $station->amenities_json ?? [],
+            'payment_methods' => $station->payment_methods_json ?? [],
+            'price_source_label' => $primarySourceLabel,
+            'freshness_timestamp' => $freshestTimestamp !== null
+                ? DateFormatter::format($freshestTimestamp, $timezone)
+                : null,
+            'fuel_prices' => $formattedGrades,
+            'active_promos' => $activePromos,
         ]);
     }
 }

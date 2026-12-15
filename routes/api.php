@@ -27,6 +27,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
 
     Route::prefix('stations')->name('stations.')->group(function (): void {
         Route::get('/nearby', [StationController::class, 'nearby'])->name('nearby');
+        Route::get('/{station}', [StationController::class, 'show'])->name('show');
     });
 
     Route::middleware('auth:sanctum')->group(function (): void {
