@@ -90,7 +90,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Enable PostGIS extension in migration (`CREATE EXTENSION IF NOT EXISTS postgis;`). *(Commit upon completion)*
 
-* [ ] Create `App\Traits\AuditableSoftDeletes` automatically managing `is_deleted`, `deleted_at`, `deleted_by`, `created_by`, `updated_by`, `created_at`, and `updated_at` (blocking hard deletes on core models). *(Commit upon completion)*
+* [x] Create `App\Traits\AuditableSoftDeletes` automatically managing `is_deleted`, `deleted_at`, `deleted_by`, `created_by`, `updated_by`, `created_at`, and `updated_at` (blocking hard deletes on core models). *(Commit upon completion)*
 
 * [ ] Create backward-compatible migrations (each with a tested `down()` rollback) for:
 
