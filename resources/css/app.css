@@ -85,6 +85,10 @@
         outline: 2px solid var(--brand-primary);
         outline-offset: 2px;
     }
+
+    [x-cloak] {
+        display: none !important;
+    }
 }
 
 @layer utilities {

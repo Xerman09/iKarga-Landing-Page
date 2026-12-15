@@ -158,8 +158,145 @@ function initFleetRoiCalculator() {
     update();
 }
 
+function initSearchableSelects() {
+    const selects = document.querySelectorAll('[data-searchable-select]');
+    if (!selects.length) return;
+
+    function closeAll(except) {
+        selects.forEach((root) => {
+            if (root === except) return;
+            const panel = root.querySelector('[data-ss-panel]');
+            const trigger = root.querySelector('[data-ss-trigger]');
+            const chevron = root.querySelector('[data-ss-chevron]');
+            if (panel) panel.classList.add('hidden');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+            if (chevron) chevron.classList.remove('rotate-180');
+        });
+    }
+
+    selects.forEach((root) => {
+        const placeholder = root.getAttribute('data-placeholder') || 'Select an option';
+        const trigger = root.querySelector('[data-ss-trigger]');
+        const labelEl = root.querySelector('[data-ss-label]');
+        const inputEl = root.querySelector('[data-ss-input]');
+        const clearBtn = root.querySelector('[data-ss-clear]');
+        const chevron = root.querySelector('[data-ss-chevron]');
+        const panel = root.querySelector('[data-ss-panel]');
+        const searchInput = root.querySelector('[data-ss-search]');
+        const items = Array.from(root.querySelectorAll('[data-ss-item]'));
+        const emptyEl = root.querySelector('[data-ss-empty]');
+
+        if (!trigger || !panel) return;
+
+        function setOpen(open) {
+            if (open) closeAll(root);
+            panel.classList.toggle('hidden', !open);
+            trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (chevron) chevron.classList.toggle('rotate-180', open);
+            if (open && searchInput) {
+                searchInput.value = '';
+                filterOptions('');
+                setTimeout(() => searchInput.focus(), 10);
+            }
+        }
+
+        function filterOptions(query) {
+            const q = query.trim().toLowerCase();
+            let visibleCount = 0;
+            items.forEach((li) => {
+                const text = li.getAttribute('data-label') || '';
+                const match = q === '' || text.includes(q);
+                li.classList.toggle('hidden', !match);
+                if (match) visibleCount++;
+            });
+            if (emptyEl) emptyEl.classList.toggle('hidden', visibleCount > 0);
+        }
+
+        function setSelection(value, label) {
+            if (inputEl) {
+                inputEl.value = value;
+                inputEl.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            if (labelEl) {
+                labelEl.textContent = label || placeholder;
+                labelEl.classList.toggle('text-text-primary', Boolean(label));
+                labelEl.classList.toggle('text-text-secondary', !label);
+            }
+            if (clearBtn) clearBtn.classList.toggle('hidden', !value);
+
+            root.querySelectorAll('[data-ss-option]').forEach((optBtn) => {
+                const isSelected = optBtn.getAttribute('data-value') === value && value !== '';
+                optBtn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+                optBtn.classList.toggle('bg-brand-tint', isSelected);
+                optBtn.classList.toggle('font-medium', isSelected);
+                optBtn.classList.toggle('text-brand-primary', isSelected);
+                const check = optBtn.querySelector('[data-ss-check]');
+                if (check) check.classList.toggle('hidden', !isSelected);
+            });
+        }
+
+        trigger.addEventListener('click', () => {
+            setOpen(panel.classList.contains('hidden'));
+        });
+
+        if (clearBtn) {
+            clearBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                setSelection('', '');
+            });
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('input', () => {
+                filterOptions(searchInput.value);
+            });
+        }
+
+        root.querySelectorAll('[data-ss-option]').forEach((optBtn) => {
+            optBtn.addEventListener('click', () => {
+                setSelection(
+                    optBtn.getAttribute('data-value') || '',
+                    optBtn.getAttribute('data-label') || ''
+                );
+                setOpen(false);
+            });
+        });
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('[data-searchable-select]')) {
+            closeAll(null);
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAll(null);
+    });
+}
+
+function initMobileMenu() {
+    const toggleBtn = document.querySelector('[data-mobile-menu-toggle]');
+    const panel = document.querySelector('[data-mobile-menu-panel]');
+    if (!toggleBtn || !panel) return;
+
+    toggleBtn.addEventListener('click', () => {
+        const willOpen = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !willOpen);
+        toggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+
+    panel.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+            panel.classList.add('hidden');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+        });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initCorridorTabs();
     initSavingsEstimator();
     initFleetRoiCalculator();
+    initSearchableSelects();
+    initMobileMenu();
 });

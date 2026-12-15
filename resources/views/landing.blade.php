@@ -28,10 +28,7 @@
     </div>
 
     {{-- Sticky Enterprise Header (Responds cleanly to Light & Dark Mode) --}}
-    <header
-        x-data="{ mobileOpen: false }"
-        class="sticky top-0 z-30 border-b border-border-subtle bg-bg-surface/95 text-text-primary backdrop-blur"
-    >
+    <header class="sticky top-0 z-40 border-b border-border-subtle bg-bg-surface/95 text-text-primary backdrop-blur">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
             <a href="/" class="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
                 <img
@@ -73,22 +70,20 @@
 
                 <button
                     type="button"
-                    x-on:click="mobileOpen = !mobileOpen"
-                    :aria-expanded="mobileOpen.toString()"
+                    data-mobile-menu-toggle
+                    aria-expanded="false"
                     aria-label="Toggle navigation menu"
-                    class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border-subtle bg-bg-surface text-text-primary md:hidden"
+                    class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-border-subtle bg-bg-surface text-text-primary md:hidden"
                 >
-                    <x-lucide-menu x-show="!mobileOpen" class="h-5 w-5" aria-hidden="true" />
-                    <x-lucide-x x-show="mobileOpen" x-cloak class="h-5 w-5" aria-hidden="true" />
+                    <x-lucide-menu class="h-5 w-5" aria-hidden="true" />
                 </button>
             </div>
         </div>
 
         <nav
-            x-show="mobileOpen"
-            x-cloak
+            data-mobile-menu-panel
             aria-label="Mobile navigation"
-            class="border-t border-border-subtle bg-bg-surface px-4 py-3 md:hidden"
+            class="hidden border-t border-border-subtle bg-bg-surface px-4 py-3 md:hidden"
         >
             <div class="flex flex-col gap-1.5">
                 <a href="#estimator" x-on:click="mobileOpen = false" class="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-text-primary hover:bg-brand-tint">Estimator</a>
