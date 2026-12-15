@@ -87,7 +87,7 @@
                     />
                 @else
                     <div id="fleet-workspace" class="space-y-6">
-                        <p class="text-sm text-text-secondary">Fleet #{{ $fleet->id }} workspace active.</p>
+                        <livewire:fleet.vehicle-manager :fleet-id="$fleet->id" />
                     </div>
                 @endif
             </div>
