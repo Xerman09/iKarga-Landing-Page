@@ -139,6 +139,34 @@
                             </a>
                         </div>
 
+                        {{-- Scannable QR Code for Direct Android APK Download --}}
+                        <div class="mt-6 inline-flex items-center gap-4 rounded-lg border border-border-subtle bg-bg-surface p-3 shadow-xs dark:border-white/15 dark:bg-white/5">
+                            <a
+                                href="{{ $apkDownloadUrl }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Scan or click QR code to download iKarga Android APK v1.0.0"
+                                class="shrink-0 rounded-md bg-white p-1.5 ring-1 ring-slate-200 transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                            >
+                                <img
+                                    src="{{ asset('images/ikarga-apk-qr.png') }}"
+                                    alt="QR code to download iKarga Android App v1.0.0 APK"
+                                    width="84"
+                                    height="84"
+                                    class="h-21 w-21 block"
+                                >
+                            </a>
+                            <div class="min-w-0">
+                                <p class="flex items-center gap-1.5 font-display text-xs font-bold text-text-primary dark:text-white">
+                                    <x-lucide-qr-code class="h-3.5 w-3.5 text-brand-primary dark:text-brand-accent" aria-hidden="true" />
+                                    <span>Scan to Download on Android</span>
+                                </p>
+                                <p class="mt-1 text-xs leading-snug text-text-secondary dark:text-slate-300">
+                                    Point your phone camera at the QR code to get <strong class="font-numeric font-semibold text-text-primary dark:text-white">iKarga v1.0.0 APK</strong> (<span class="font-numeric">arm64-v8a</span>).
+                                </p>
+                            </div>
+                        </div>
+
                         <div class="mt-10 grid grid-cols-1 gap-4 border-t border-border-subtle pt-6 dark:border-white/10 sm:grid-cols-3 sm:gap-6">
                             <div>
                                 <p class="whitespace-nowrap font-numeric text-xl font-bold text-text-primary dark:text-white sm:text-2xl">4-Tier</p>
