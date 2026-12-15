@@ -126,7 +126,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [ ] Write Laravel Policies enforcing strict record ownership:
 
-  * [ ] Drivers can only view/edit their own `refuel_logs` and `price_reports`. *(Commit upon completion)*
+  * [x] Drivers can only view/edit their own `refuel_logs` and `price_reports`. *(Commit upon completion)*
 
   * [ ] `station_staff` can only manage their assigned `station_id`. *(Commit upon completion)*
 
