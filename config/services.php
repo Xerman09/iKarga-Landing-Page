@@ -57,7 +57,7 @@ return [
     ],
 
     'mobile' => [
-        'apk_download_url' => env('MOBILE_APK_DOWNLOAD_URL', 'https://github.com/Xerman09/iKarga-Mobile-App/releases/tag/v1.0.0'),
+        'apk_download_url' => env('MOBILE_APK_DOWNLOAD_URL', 'https://github.com/Xerman09/iKarga-Mobile-App/releases/latest/download/iKarga-android.apk'),
     ],
 
 ];

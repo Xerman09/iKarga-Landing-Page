@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\AccountDeletionWebController;
 use App\Http\Controllers\Admin\ModerationController;
+use App\Http\Controllers\AppDownloadController;
 use App\Http\Controllers\Fleet\FleetDashboardController;
 use App\Http\Controllers\Fleet\FleetReportExportController;
 use App\Http\Controllers\LandingController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\UnsubscribeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing');
+Route::get('/download/android', [AppDownloadController::class, 'android'])->name('download.android');
 Route::post('/demo-requests', [LandingController::class, 'storeDemoRequest'])
     ->middleware('throttle:auth')
     ->name('landing.demo-requests.store');

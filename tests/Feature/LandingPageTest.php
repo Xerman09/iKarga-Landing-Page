@@ -21,7 +21,7 @@ it('renders the landing page with semantic HTML landmarks, keyboard skip link, a
         ->assertSee('Station Partner Program')
         ->assertSee('DOTr &amp; LGU Institutional Pilot', false)
         ->assertSee('Download Android App (APK)')
-        ->assertSee('https://github.com/Xerman09/iKarga-Mobile-App/releases/tag/v1.0.0')
+        ->assertSee('/download/android')
         ->assertSee('Request a Fleet, Station Partner, or Institutional Pilot Demo')
         ->assertSee('<header', false)
         ->assertSee('<nav', false)
