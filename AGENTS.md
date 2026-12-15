@@ -92,7 +92,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Create `App\Traits\AuditableSoftDeletes` automatically managing `is_deleted`, `deleted_at`, `deleted_by`, `created_by`, `updated_by`, `created_at`, and `updated_at` (blocking hard deletes on core models). *(Commit upon completion)*
 
-* [ ] Create backward-compatible migrations (each with a tested `down()` rollback) for:
+* [x] Create backward-compatible migrations (each with a tested `down()` rollback) for:
 
   * [x] `users` (with `timezone`, `currency`, `default_fuel_type`, `reward_points`). *(Commit upon completion)*
 
@@ -106,7 +106,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
   * [x] `refuel_logs` (`user_id`, `fleet_id`, `vehicle_id`, `station_id`, `fuel_type`, `liters` `NUMERIC(10,2)`, `price_per_liter` `NUMERIC(10,2)`, `total_amount` `NUMERIC(10,2)`, `baseline_price` `NUMERIC(10,2)`, `savings_amount` `NUMERIC(10,2)`, `odometer_km`, `receipt_path`, `idempotency_key`). *(Commit upon completion)*
 
-  * [ ] `station_promos`, `doe_baselines`, and `audit_logs`. *(Commit upon completion)*
+  * [x] `station_promos`, `doe_baselines`, and `audit_logs`. *(Commit upon completion)*
 
 * [ ] Add PostGIS `GIST` index on `stations(location)` and composite indexes on `fuel_prices(station_id, fuel_type, is_deleted, updated_at DESC)` and `refuel_logs(fleet_id, vehicle_id, created_at DESC)`. *(Commit upon completion)*
 
