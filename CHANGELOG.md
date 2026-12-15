@@ -2,6 +2,20 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.0] - 2026-12-15
+
+### Added
+- Published accessible RA 10173-compliant Privacy Policy (`/legal/privacy`), Terms of Service (`/legal/terms`), Refund Policy (`/legal/refund`), and Cookie Policy (`/legal/cookies`) with DPO contact (`dpo@ikarga.ph`).
+- Added global Web Cookie Consent Banner (`<x-ui.cookie-consent-banner />`) and working one-click email unsubscribe (`GET /unsubscribe/{token}`).
+- Implemented self-serve **Delete My Account & Data** workflow (`DELETE /api/v1/me`, `POST /account/delete`, `AccountErasureService`) performing PII anonymization, cryptographic credential erasure, and Sanctum token revocation.
+- Enforced strict HTTP security headers globally (`SecurityHeadersMiddleware`: CSP, HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`) and `X-Correlation-ID` tracing (`CorrelationIdMiddleware`).
+- Added PostgreSQL Row-Level Security (`fleet_isolation_policy`), HMAC-SHA256 webhook signature verification (`VerifyWebhookSignature`), tamper-evident SHA-256 hash-chained `audit_logs` (`AuditLog::verifyChainIntegrity()`), and centralized PII redaction (`PiiRedactor`).
+- Documented encrypted off-site backup/DR runbook (`RPO <= 1h`, `RTO <= 4h`) and NPC 72-hour breach reporting playbook (`docs/BACKUP_AND_INCIDENT_PLAYBOOK.md`) with `php artisan ikarga:verify-backup-readiness`.
+- Added Playwright E2E suite (`playwright.config.ts`, `tests/e2e/ikarga.spec.ts`), `SecurityAndComplianceTest.php`, and extended `ResponsiveAndThemeTest.php` across all portals.
+
+### Fixed
+- Guarded `RegionalPriceHeatmap` currency resolution against `null` user currency values, defaulting safely to `PHP`.
+
 ## [0.7.0] - 2026-12-15
 
 ### Added

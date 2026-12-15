@@ -1,7 +1,7 @@
 # iKarga — Web, Portals & API System Documentation (`SYSTEM_DOCS.md`)
 
 **Product:** iKarga (Powered by USIntellix)
-**Current Version:** `0.7.0`
+**Current Version:** `1.0.0`
 **Repository:** `https://github.com/Xerman09/iKarga-Landing-Page`
 
 ## 1. Architecture Overview
@@ -96,7 +96,20 @@ All core models use `App\Traits\AuditableSoftDeletes`, which automatically manag
   - Structured 30-, 60-, and 90-day pilot KPI rollups for transport cooperatives and DOTr/LGU partners.
   - `App\Livewire\Pilot\RegionalPriceHeatmap` + `App\Services\RegionalPriceHeatmapService`: Anonymized regional min/avg/max/spread fuel price transparency heatmaps with zero driver PII.
 
-## 9. Quality Gates
+## 9. Legal Compliance, Security Hardening & Production Release (`v1.0.0`)
+
+- **RA 10173 & Legal Compliance:**
+  - Accessible policy routes `/legal/privacy`, `/legal/terms`, `/legal/refund`, `/legal/cookies` with DPO contact (`dpo@ikarga.ph`).
+  - Global cookie consent banner (`<x-ui.cookie-consent-banner />`) and one-click email unsubscribe (`GET /unsubscribe/{token}`).
+  - Self-serve account erasure (`DELETE /api/v1/me`, `POST /account/delete`, `AccountErasureService`) performing PII anonymization and token revocation while preserving soft-delete audit integrity.
+- **Security Hardening & Infrastructure:**
+  - `SecurityHeadersMiddleware`: CSP, HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`.
+  - `CorrelationIdMiddleware` (`X-Correlation-ID`), `VerifyWebhookSignature` (HMAC-SHA256 + 300s replay guard), PostgreSQL RLS (`fleet_isolation_policy`), SHA-256 hash-chained `audit_logs` (`AuditLog::verifyChainIntegrity()`), and `PiiRedactor`.
+  - Automated encrypted backup/DR runbook (`RPO <= 1h`, `RTO <= 4h`) and NPC 72-hour breach playbook in `docs/BACKUP_AND_INCIDENT_PLAYBOOK.md`, verified via `php artisan ikarga:verify-backup-readiness`.
+- **E2E & Visual Regression:**
+  - Playwright E2E suite (`tests/e2e/ikarga.spec.ts`) and Pest security/responsive/visual tests covering `1440px`, `768px`, and `375px` in Light and Dark modes.
+
+## 10. Quality Gates
 
 ```bash
 ./vendor/bin/pint --test
