@@ -44,7 +44,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Create `.env.example` with dummy placeholders (`DB_CONNECTION=pgsql`, `REDIS_HOST`, `GOOGLE_MAPS_API_KEY`, `GEMINI_API_KEY`, `TURNSTILE_SECRET_KEY`, `SENTRY_DSN`). *(Commit upon completion)*
 
-* [ ] Create `GET /api/health` returning HTTP 200 JSON verifying PostgreSQL, Redis cache, and queue connectivity. *(Commit upon completion)*
+* [x] Create `GET /api/health` returning HTTP 200 JSON verifying PostgreSQL, Redis cache, and queue connectivity. *(Commit upon completion)*
 
 #### 0.2 USIntellix Blue Design System & Base Layouts (`iKarga-Landing-Page`)
 
