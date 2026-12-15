@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Admin\ModerationController;
 use App\Http\Controllers\Fleet\FleetDashboardController;
+use App\Http\Controllers\Fleet\FleetReportExportController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\Partner\PartnerDashboardController;
 use Illuminate\Support\Facades\Route;
@@ -34,4 +35,5 @@ Route::middleware(['auth', 'fleet.access', 'mfa.required'])
     ->name('fleet.')
     ->group(function (): void {
         Route::get('/', [FleetDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/reports/export', [FleetReportExportController::class, 'export'])->name('reports.export');
     });

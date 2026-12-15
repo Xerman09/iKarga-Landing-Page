@@ -54,6 +54,22 @@
                                     &middot; {{ $fleet->city }}
                                 @endif
                             </p>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <a
+                                    href="{{ route('fleet.reports.export', ['format' => 'csv', 'period' => 'monthly', 'fleet_id' => $fleet->id]) }}"
+                                    class="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-surface px-3 py-1.5 text-xs font-semibold text-text-primary hover:border-brand-primary hover:text-brand-primary"
+                                >
+                                    <x-lucide-file-spreadsheet class="h-3.5 w-3.5" aria-hidden="true" />
+                                    <span>Export CSV</span>
+                                </a>
+                                <a
+                                    href="{{ route('fleet.reports.export', ['format' => 'pdf', 'period' => 'monthly', 'fleet_id' => $fleet->id]) }}"
+                                    class="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border-subtle bg-bg-surface px-3 py-1.5 text-xs font-semibold text-text-primary hover:border-brand-primary hover:text-brand-primary"
+                                >
+                                    <x-lucide-file-text class="h-3.5 w-3.5" aria-hidden="true" />
+                                    <span>Export PDF</span>
+                                </a>
+                            </div>
                         @endif
                     </div>
 

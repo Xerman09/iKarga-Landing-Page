@@ -322,7 +322,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Enforce mandatory `Idempotency-Key` header on all allowance disbursement and liquidation mutation endpoints. *(Commit upon completion)*
 
-* [ ] Build exportable weekly/monthly **PDF and CSV** financial audit reports (queued generation for large fleets). *(Commit upon completion)*
+* [x] Build exportable weekly/monthly **PDF and CSV** financial audit reports (queued generation for large fleets). *(Commit upon completion)*
 
 #### 6.4 Institutional & Pilot Evaluation Module (`iKarga-Landing-Page`)
 
