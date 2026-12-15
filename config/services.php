@@ -52,4 +52,8 @@ return [
         'base_url' => env('GEMINI_BASE_URL', 'https://generativelanguage.googleapis.com/v1beta/models'),
     ],
 
+    'webhooks' => [
+        'signing_secret' => env('WEBHOOK_SIGNING_SECRET'),
+    ],
+
 ];

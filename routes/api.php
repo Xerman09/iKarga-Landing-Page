@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\V1\FleetWhitelistController;
 use App\Http\Controllers\Api\V1\PriceReportController;
 use App\Http\Controllers\Api\V1\ProfileController;
 use App\Http\Controllers\Api\V1\StationController;
+use App\Support\ApiResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', HealthController::class)->name('api.health');
@@ -33,6 +34,10 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::get('/nearby', [StationController::class, 'nearby'])->name('nearby');
         Route::get('/{station}', [StationController::class, 'show'])->name('show');
     });
+
+    Route::post('/webhooks/partner-feed', function () {
+        return ApiResponse::success(['received' => true]);
+    })->middleware('webhook.signed')->name('webhooks.partner-feed');
 
     Route::middleware('auth:sanctum')->group(function (): void {
         Route::get('/me', [ProfileController::class, 'show'])->name('me.show');
