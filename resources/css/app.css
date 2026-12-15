@@ -1,12 +1,69 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source "../**/*.blade.php";
 @source "../**/*.js";
 @source "../**/*.vue";
 
+:root {
+    --brand-primary: #1D4ED8;
+    --brand-navy: #0F294D;
+    --brand-accent: #0284C7;
+    --brand-tint: #EFF6FF;
+    --bg-canvas: #F8FAFC;
+    --bg-surface: #FFFFFF;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --status-savings: #10B981;
+    --status-alert: #F59E0B;
+    --status-danger: #EF4444;
+    --border-subtle: #E2E8F0;
+}
+
+.dark,
+[data-theme="dark"] {
+    --brand-primary: #3B82F6;
+    --brand-navy: #091930;
+    --brand-accent: #38BDF8;
+    --brand-tint: #172554;
+    --bg-canvas: #0B1220;
+    --bg-surface: #111C30;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --status-savings: #34D399;
+    --status-alert: #FBBF24;
+    --status-danger: #F87171;
+    --border-subtle: #1E293B;
+}
+
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-brand-primary: var(--brand-primary);
+    --color-brand-navy: var(--brand-navy);
+    --color-brand-accent: var(--brand-accent);
+    --color-brand-tint: var(--brand-tint);
+    --color-bg-canvas: var(--bg-canvas);
+    --color-bg-surface: var(--bg-surface);
+    --color-text-primary: var(--text-primary);
+    --color-text-secondary: var(--text-secondary);
+    --color-status-savings: var(--status-savings);
+    --color-status-alert: var(--status-alert);
+    --color-status-danger: var(--status-danger);
+    --color-border-subtle: var(--border-subtle);
+}
+
+@layer base {
+    html {
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+    }
+
+    body {
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
 }

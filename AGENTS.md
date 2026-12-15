@@ -48,7 +48,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 0.2 USIntellix Blue Design System & Base Layouts (`iKarga-Landing-Page`)
 
-* [ ] Define all USIntellix Blue semantic CSS variables (Section 3) for **Universal Light & Dark Mode** in `resources/css/app.css`. *(Commit upon completion)*
+* [x] Define all USIntellix Blue semantic CSS variables (Section 3) for **Universal Light & Dark Mode** in `resources/css/app.css`. *(Commit upon completion)*
 
 * [ ] Configure typography: `Plus Jakarta Sans` (headings/KPIs), `Inter` (body/controls), `JetBrains Mono` with `tabular-nums` (prices, liters, coordinates). *(Commit upon completion)*
 
