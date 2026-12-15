@@ -44,6 +44,11 @@ jobs:
       - name: Run PHPStan (Larastan)
         run: ./vendor/bin/phpstan analyse --no-progress
 
+      - name: Install Node dependencies and build Vite assets
+        run: |
+          npm ci
+          npm run build
+
       - name: Run Pest test suite
         env:
           APP_ENV: testing
@@ -53,11 +58,6 @@ jobs:
           QUEUE_CONNECTION: sync
           SESSION_DRIVER: array
         run: php artisan test
-
-      - name: Install Node dependencies and build Vite assets
-        run: |
-          npm ci
-          npm run build
 
       - name: Run Composer security audit
         run: composer audit --locked
