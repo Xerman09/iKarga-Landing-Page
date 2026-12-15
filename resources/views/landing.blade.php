@@ -11,18 +11,18 @@
         <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1.5 px-4 py-2 sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <a href="https://usintellix.com" target="_blank" rel="noopener noreferrer" class="font-display font-bold tracking-tight text-white hover:text-brand-accent">USIntellix</a>
-                <span class="text-slate-600">/</span>
-                <span class="text-slate-300">Chicago, IL &amp; Las Piñas City, Philippines</span>
-                <span class="hidden text-slate-600 sm:inline">/</span>
-                <a href="mailto:iask@usintellix.com" class="hidden text-slate-300 hover:text-white sm:inline">iask@usintellix.com</a>
+                <span class="text-slate-400" aria-hidden="true">/</span>
+                <span class="text-slate-200">Chicago, IL &amp; Las Piñas City, Philippines</span>
+                <span class="hidden text-slate-400 sm:inline" aria-hidden="true">/</span>
+                <a href="mailto:iask@usintellix.com" class="hidden text-slate-200 underline-offset-4 hover:text-white hover:underline sm:inline">iask@usintellix.com</a>
             </div>
-            <div class="flex items-center gap-4 font-numeric text-[11px] text-slate-300">
-                <span class="inline-flex items-center gap-1.5 text-emerald-400">
+            <div class="flex items-center gap-4 font-numeric text-[11px] text-slate-200">
+                <span class="inline-flex items-center gap-1.5 rounded border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-emerald-300">
                     <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
                     <span>DOE AUTO-SYNC · TUE 06:00 PHT</span>
                 </span>
-                <a href="/fleet" class="hidden hover:text-white md:inline">Fleet Portal</a>
-                <a href="/pilot" class="hidden hover:text-white md:inline">Pilot</a>
+                <a href="/fleet" class="hidden underline-offset-4 hover:text-white hover:underline md:inline">Fleet Portal</a>
+                <a href="/pilot" class="hidden underline-offset-4 hover:text-white hover:underline md:inline">Pilot</a>
             </div>
         </div>
     </div>
@@ -30,9 +30,9 @@
     {{-- Sticky Enterprise Header (Responds cleanly to Light & Dark Mode) --}}
     <header
         x-data="{ mobileOpen: false }"
-        class="sticky top-0 z-40 border-b border-border-subtle bg-bg-surface/95 text-text-primary backdrop-blur"
+        class="sticky top-0 z-30 border-b border-border-subtle bg-bg-surface/95 text-text-primary backdrop-blur"
     >
-        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
             <a href="/" class="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
                 <img
                     src="{{ asset('images/ikarga-mark.png') }}"
@@ -47,11 +47,11 @@
                 </span>
             </a>
 
-            <nav aria-label="Primary navigation" class="hidden items-center gap-7 md:flex">
-                <a href="#estimator" class="text-sm font-medium text-text-secondary transition-colors hover:text-brand-primary">Savings Calculator</a>
-                <a href="#drivers" class="text-sm font-medium text-text-secondary transition-colors hover:text-brand-primary">4-Tier Engine</a>
-                <a href="#fleet-roi" class="text-sm font-medium text-text-secondary transition-colors hover:text-brand-primary">Fleet ROI</a>
-                <a href="#partners" class="text-sm font-medium text-text-secondary transition-colors hover:text-brand-primary">Partners &amp; Pilot</a>
+            <nav aria-label="Primary navigation" class="hidden items-center gap-5 md:flex lg:gap-7">
+                <a href="#estimator" class="text-sm font-medium text-text-secondary transition-colors hover:text-brand-primary">Estimator</a>
+                <a href="#drivers" class="text-sm font-medium text-text-secondary transition-colors hover:text-brand-primary">Pricing</a>
+                <a href="#fleet-roi" class="text-sm font-medium text-text-secondary transition-colors hover:text-brand-primary">Fleet</a>
+                <a href="#partners" class="text-sm font-medium text-text-secondary transition-colors hover:text-brand-primary">Partners</a>
             </nav>
 
             <div class="flex items-center gap-2.5">
@@ -59,14 +59,14 @@
 
                 <a
                     href="/partner"
-                    class="hidden min-h-10 items-center justify-center rounded-md border border-border-subtle bg-bg-canvas px-3.5 py-2 text-sm font-semibold text-text-primary transition-colors hover:border-brand-primary hover:text-brand-primary sm:inline-flex"
+                    class="hidden min-h-11 items-center justify-center rounded-md border border-border-subtle bg-bg-canvas px-4 py-2 text-sm font-semibold text-text-primary transition-colors hover:border-brand-primary hover:text-brand-primary sm:inline-flex"
                 >
                     Partner Console
                 </a>
 
                 <a
                     href="#request-demo"
-                    class="hidden min-h-10 items-center justify-center rounded-md bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 sm:inline-flex"
+                    class="hidden min-h-11 items-center justify-center rounded-md bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 sm:inline-flex"
                 >
                     Book Demo
                 </a>
@@ -76,7 +76,7 @@
                     x-on:click="mobileOpen = !mobileOpen"
                     :aria-expanded="mobileOpen.toString()"
                     aria-label="Toggle navigation menu"
-                    class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border-subtle bg-bg-surface text-text-primary md:hidden"
+                    class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border-subtle bg-bg-surface text-text-primary md:hidden"
                 >
                     <x-lucide-menu x-show="!mobileOpen" class="h-5 w-5" aria-hidden="true" />
                     <x-lucide-x x-show="mobileOpen" x-cloak class="h-5 w-5" aria-hidden="true" />
@@ -91,11 +91,11 @@
             class="border-t border-border-subtle bg-bg-surface px-4 py-3 md:hidden"
         >
             <div class="flex flex-col gap-1.5">
-                <a href="#estimator" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-text-primary hover:bg-brand-tint">Savings Calculator</a>
-                <a href="#drivers" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-text-primary hover:bg-brand-tint">4-Tier Price Engine</a>
-                <a href="#fleet-roi" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-text-primary hover:bg-brand-tint">Fleet ROI Calculator</a>
-                <a href="#partners" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-text-primary hover:bg-brand-tint">Station Partners &amp; Pilot</a>
-                <a href="/partner" class="rounded-md px-3 py-2 text-sm font-semibold text-brand-primary hover:bg-brand-tint">Partner Console</a>
+                <a href="#estimator" x-on:click="mobileOpen = false" class="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-text-primary hover:bg-brand-tint">Estimator</a>
+                <a href="#drivers" x-on:click="mobileOpen = false" class="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-text-primary hover:bg-brand-tint">Pricing</a>
+                <a href="#fleet-roi" x-on:click="mobileOpen = false" class="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-text-primary hover:bg-brand-tint">Fleet</a>
+                <a href="#partners" x-on:click="mobileOpen = false" class="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-text-primary hover:bg-brand-tint">Partners</a>
+                <a href="/partner" class="flex min-h-11 items-center rounded-md px-3 text-sm font-semibold text-brand-primary hover:bg-brand-tint">Partner Console</a>
                 <a href="{{ $apkDownloadUrl }}" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-status-savings px-4 py-2.5 text-sm font-semibold text-white">
                     <x-lucide-download class="h-4 w-4" aria-hidden="true" />
                     <span>Download Android App (APK)</span>
@@ -144,17 +144,17 @@
                             </a>
                         </div>
 
-                        <div class="mt-10 grid grid-cols-3 gap-6 border-t border-border-subtle pt-6 dark:border-white/10">
+                        <div class="mt-10 grid grid-cols-1 gap-4 border-t border-border-subtle pt-6 dark:border-white/10 sm:grid-cols-3 sm:gap-6">
                             <div>
-                                <p class="font-numeric text-2xl font-bold text-text-primary dark:text-white">4-Tier</p>
+                                <p class="whitespace-nowrap font-numeric text-xl font-bold text-text-primary dark:text-white sm:text-2xl">4-Tier</p>
                                 <p class="mt-1 text-xs text-text-secondary dark:text-slate-400">Verified Price Resolution</p>
                             </div>
                             <div>
-                                <p class="font-numeric text-2xl font-bold text-status-savings">₱2.50–6.00</p>
+                                <p class="whitespace-nowrap font-numeric text-xl font-bold text-status-savings sm:text-2xl">₱2.50–6.00</p>
                                 <p class="mt-1 text-xs text-text-secondary dark:text-slate-400">Metro Manila Spread / L</p>
                             </div>
                             <div>
-                                <p class="font-numeric text-2xl font-bold text-brand-primary dark:text-brand-accent">RA 10173</p>
+                                <p class="whitespace-nowrap font-numeric text-xl font-bold text-brand-primary dark:text-brand-accent sm:text-2xl">RA 10173</p>
                                 <p class="mt-1 text-xs text-text-secondary dark:text-slate-400">NPC &amp; Audit Compliant</p>
                             </div>
                         </div>
@@ -168,10 +168,10 @@
                                     <span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
                                     <span id="corridor-feed-title" class="font-numeric text-xs font-semibold uppercase tracking-wider text-white">Metro Manila Diesel Feed</span>
                                 </div>
-                                <div role="group" aria-label="Fuel grade selector" class="flex items-center gap-1">
-                                    <button type="button" data-corridor-grade="diesel" aria-pressed="true" class="cursor-pointer rounded px-2 py-1 font-numeric text-[10px] font-semibold bg-brand-primary text-white transition-colors">Diesel</button>
-                                    <button type="button" data-corridor-grade="unleaded_91" aria-pressed="false" class="cursor-pointer rounded px-2 py-1 font-numeric text-[10px] font-semibold bg-white/10 text-slate-300 transition-colors hover:text-white">91</button>
-                                    <button type="button" data-corridor-grade="premium_95" aria-pressed="false" class="cursor-pointer rounded px-2 py-1 font-numeric text-[10px] font-semibold bg-white/10 text-slate-300 transition-colors hover:text-white">95</button>
+                                <div role="group" aria-label="Fuel grade selector" class="flex items-center gap-1.5">
+                                    <button type="button" data-corridor-grade="diesel" aria-pressed="true" class="min-h-11 min-w-11 cursor-pointer rounded bg-brand-primary px-3 py-2 font-numeric text-xs font-semibold text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent md:min-h-9">Diesel</button>
+                                    <button type="button" data-corridor-grade="unleaded_91" aria-pressed="false" class="min-h-11 min-w-11 cursor-pointer rounded bg-white/10 px-3 py-2 font-numeric text-xs font-semibold text-slate-200 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent md:min-h-9">91</button>
+                                    <button type="button" data-corridor-grade="premium_95" aria-pressed="false" class="min-h-11 min-w-11 cursor-pointer rounded bg-white/10 px-3 py-2 font-numeric text-xs font-semibold text-slate-200 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent md:min-h-9">95</button>
                                 </div>
                             </div>
 
@@ -276,36 +276,8 @@
                         </ol>
                     </div>
 
-                    {{-- Live Net Savings Estimator --}}
-                    <div
-                        x-data="{
-                            litersPerRefill: 35,
-                            refillsPerWeek: 3,
-                            savingsPerLiter: 3.50,
-                            detourKm: 1.5,
-                            kmPerLiter: 10,
-                            pumpPrice: 56.50,
-                            get grossPerRefill() {
-                                return this.litersPerRefill * this.savingsPerLiter;
-                            },
-                            get detourCost() {
-                                return ((this.detourKm * 2) / Math.max(1, this.kmPerLiter)) * this.pumpPrice;
-                            },
-                            get netPerRefill() {
-                                return Math.max(0, this.grossPerRefill - this.detourCost);
-                            },
-                            get monthlyNet() {
-                                return this.netPerRefill * this.refillsPerWeek * 4.33;
-                            },
-                            get annualNet() {
-                                return this.monthlyNet * 12;
-                            },
-                            formatPhp(val) {
-                                return '₱' + Number(val).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                            }
-                        }"
-                        class="overflow-hidden rounded-lg border border-border-subtle bg-bg-canvas lg:col-span-6"
-                    >
+                    {{-- Live Net Savings Estimator (Single-source reactive JS controller in landing.js) --}}
+                    <div class="overflow-hidden rounded-lg border border-border-subtle bg-bg-canvas lg:col-span-6">
                         <div class="flex items-center justify-between border-b border-border-subtle bg-bg-surface px-5 py-4">
                             <div>
                                 <h3 class="font-display text-base font-bold text-text-primary">Live Net Savings Estimator</h3>
@@ -325,7 +297,6 @@
                                         max="300"
                                         step="1"
                                         value="35"
-                                        x-model.number="litersPerRefill"
                                         class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-surface px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
                                     >
                                 </div>
@@ -338,7 +309,6 @@
                                         max="14"
                                         step="1"
                                         value="3"
-                                        x-model.number="refillsPerWeek"
                                         class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-surface px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
                                     >
                                 </div>
@@ -354,7 +324,6 @@
                                         max="12"
                                         step="0.25"
                                         value="3.50"
-                                        x-model.number="savingsPerLiter"
                                         class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-surface px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
                                     >
                                 </div>
@@ -367,7 +336,6 @@
                                         max="20"
                                         step="0.5"
                                         value="1.5"
-                                        x-model.number="detourKm"
                                         class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-surface px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
                                     >
                                 </div>
@@ -376,26 +344,26 @@
                             <dl class="divide-y divide-border-subtle rounded-md border border-border-subtle bg-bg-surface">
                                 <div class="flex items-center justify-between px-4 py-2.5 text-xs">
                                     <dt class="text-text-secondary">Gross Pump Savings / Refill</dt>
-                                    <dd id="out-est-gross" class="font-numeric font-semibold text-text-primary" x-text="formatPhp(grossPerRefill)">₱122.50</dd>
+                                    <dd id="out-est-gross" class="font-numeric font-semibold text-text-primary">₱122.50</dd>
                                 </div>
                                 <div class="flex items-center justify-between px-4 py-2.5 text-xs">
                                     <dt class="text-text-secondary">Round-Trip Detour Fuel Burn</dt>
-                                    <dd id="out-est-detour" class="font-numeric font-semibold text-status-alert" x-text="'-' + formatPhp(detourCost)">-₱16.95</dd>
+                                    <dd id="out-est-detour" class="font-numeric font-semibold text-status-alert">-₱16.95</dd>
                                 </div>
                                 <div class="flex items-center justify-between bg-brand-tint/60 px-4 py-3 text-sm">
                                     <dt class="font-semibold text-text-primary">Net Savings / Refill</dt>
-                                    <dd id="out-est-net" class="font-numeric text-base font-bold text-status-savings" x-text="formatPhp(netPerRefill)">₱105.55</dd>
+                                    <dd id="out-est-net" class="font-numeric text-base font-bold text-status-savings">₱105.55</dd>
                                 </div>
                             </dl>
 
                             <div class="grid grid-cols-2 gap-3">
                                 <div class="rounded-md border border-border-subtle bg-bg-surface p-3.5">
                                     <p class="text-[11px] font-medium text-text-secondary">Estimated Monthly Net</p>
-                                    <p id="out-est-monthly" class="mt-1 font-numeric text-lg font-bold text-brand-primary" x-text="formatPhp(monthlyNet)">₱1,371.09</p>
+                                    <p id="out-est-monthly" class="mt-1 font-numeric text-lg font-bold text-brand-primary">₱1,371.09</p>
                                 </div>
                                 <div class="rounded-md border border-border-subtle bg-bg-surface p-3.5">
                                     <p class="text-[11px] font-medium text-text-secondary">Estimated Annual Net</p>
-                                    <p id="out-est-annual" class="mt-1 font-numeric text-lg font-bold text-status-savings" x-text="formatPhp(annualNet)">₱16,453.13</p>
+                                    <p id="out-est-annual" class="mt-1 font-numeric text-lg font-bold text-status-savings">₱16,453.13</p>
                                 </div>
                             </div>
                         </div>
@@ -433,39 +401,17 @@
                         </ul>
                     </div>
 
-                    <div
-                        x-data="{
-                            vehicles: 35,
-                            litersPerVehicleMonth: 420,
-                            savingsPerLiter: 3.00,
-                            get monthlyLiters() {
-                                return this.vehicles * this.litersPerVehicleMonth;
-                            },
-                            get monthlySavings() {
-                                return this.monthlyLiters * this.savingsPerLiter;
-                            },
-                            get annualSavings() {
-                                return this.monthlySavings * 12;
-                            },
-                            formatPhp(val) {
-                                return '₱' + Number(val).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                            },
-                            formatNum(val) {
-                                return Number(val).toLocaleString('en-PH');
-                            }
-                        }"
-                        class="overflow-hidden rounded-lg border border-border-subtle bg-bg-surface lg:col-span-7"
-                    >
+                    <div class="overflow-hidden rounded-lg border border-border-subtle bg-bg-surface lg:col-span-7">
                         <div class="bg-brand-navy px-6 py-5 text-white">
                             <p class="font-numeric text-[11px] font-semibold uppercase tracking-wider text-slate-300">Projected Annual Fleet Fuel Savings</p>
-                            <p id="out-roi-annual" class="mt-1 font-numeric text-3xl font-extrabold text-emerald-400 sm:text-4xl" x-text="formatPhp(annualSavings)">₱529,200.00</p>
+                            <p id="out-roi-annual" class="mt-1 font-numeric text-3xl font-extrabold text-emerald-400 sm:text-4xl">₱529,200.00</p>
                         </div>
 
                         <div class="space-y-6 p-6">
                             <div>
                                 <div class="flex items-center justify-between text-sm">
                                     <label for="roi-vehicles" class="font-semibold text-text-primary">Active Fleet Vehicles</label>
-                                    <span id="out-roi-vehicles" class="font-numeric text-base font-bold text-brand-primary" x-text="vehicles + ' units'">35 units</span>
+                                    <span id="out-roi-vehicles" class="font-numeric text-base font-bold text-brand-primary">35 units</span>
                                 </div>
                                 <input
                                     id="roi-vehicles"
@@ -474,7 +420,6 @@
                                     max="500"
                                     step="1"
                                     value="35"
-                                    x-model.number="vehicles"
                                     class="mt-2.5 h-2 w-full cursor-pointer accent-brand-primary"
                                 >
                                 <div class="mt-1 flex justify-between font-numeric text-[11px] text-text-secondary">
@@ -494,7 +439,6 @@
                                         max="5000"
                                         step="10"
                                         value="420"
-                                        x-model.number="litersPerVehicleMonth"
                                         class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-canvas px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
                                     >
                                 </div>
@@ -507,7 +451,6 @@
                                         max="10"
                                         step="0.25"
                                         value="3.00"
-                                        x-model.number="savingsPerLiter"
                                         class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-canvas px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
                                     >
                                 </div>
@@ -516,11 +459,11 @@
                             <dl class="grid grid-cols-1 gap-4 border-t border-border-subtle pt-5 sm:grid-cols-2">
                                 <div>
                                     <dt class="text-xs text-text-secondary">Monthly Fuel Volume</dt>
-                                    <dd id="out-roi-volume" class="mt-1 font-numeric text-lg font-bold text-text-primary" x-text="formatNum(monthlyLiters) + ' L'">14,700 L</dd>
+                                    <dd id="out-roi-volume" class="mt-1 font-numeric text-lg font-bold text-text-primary">14,700 L</dd>
                                 </div>
                                 <div>
                                     <dt class="text-xs text-text-secondary">Estimated Monthly Savings</dt>
-                                    <dd id="out-roi-monthly" class="mt-1 font-numeric text-lg font-bold text-brand-primary" x-text="formatPhp(monthlySavings)">₱44,100.00</dd>
+                                    <dd id="out-roi-monthly" class="mt-1 font-numeric text-lg font-bold text-brand-primary">₱44,100.00</dd>
                                 </div>
                             </dl>
                         </div>
@@ -532,7 +475,7 @@
         {{-- 4. Section 03 — Station Partner Program & DOTr / LGU Institutional Pilot --}}
         <section id="partners" aria-label="Station Partners and Institutional Pilots" class="border-b border-border-subtle bg-bg-surface">
             <div class="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-border-subtle lg:grid-cols-2 lg:divide-x lg:divide-y-0">
-                <article class="px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
+                <article class="flex h-full flex-col px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
                     <p class="font-numeric text-xs font-semibold uppercase tracking-[0.14em] text-brand-primary">03A / Station Partner Program</p>
                     <h2 class="mt-3 font-display text-2xl font-extrabold tracking-tight text-text-primary">
                         Publish verified Tier 1 pump prices and win recurring fleet volume.
@@ -540,7 +483,7 @@
                     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
                         Station staff publish real-time rates across all five fuel grades, launch targeted PUV cooperative rebates, and benchmark against anonymized min/avg/max neighbor prices within a 3–5 km radius.
                     </p>
-                    <div class="mt-7">
+                    <div class="mt-auto pt-7">
                         <a
                             href="/partner"
                             class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-brand-primary px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
@@ -551,7 +494,7 @@
                     </div>
                 </article>
 
-                <article id="pilot" class="px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
+                <article id="pilot" class="flex h-full flex-col px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
                     <p class="font-numeric text-xs font-semibold uppercase tracking-[0.14em] text-brand-accent">03B / DOTr &amp; LGU Institutional Pilot</p>
                     <h2 class="mt-3 font-display text-2xl font-extrabold tracking-tight text-text-primary">
                         Structured 30-, 60-, and 90-day cooperative &amp; regional evaluations.
@@ -559,7 +502,7 @@
                     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
                         Built for DOTr, LGUs, and transport cooperatives requiring auditable fuel cost relief. Includes anonymized regional price transparency heatmaps, corridor spread metrics, and full RA 10173 compliance.
                     </p>
-                    <div class="mt-7">
+                    <div class="mt-auto pt-7">
                         <a
                             href="#request-demo"
                             class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-border-subtle bg-bg-canvas px-4 py-2.5 text-sm font-semibold text-text-primary transition-colors hover:border-brand-primary hover:text-brand-primary"
@@ -622,102 +565,124 @@
                         </div>
                     @endif
 
-                    <form method="POST" action="{{ route('landing.demo-requests.store') }}" class="space-y-5">
+                    <form method="POST" action="{{ route('landing.demo-requests.store') }}" class="space-y-6">
                         @csrf
 
-                        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                            <div>
-                                <label for="full_name" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Full Name</label>
-                                <input
-                                    id="full_name"
-                                    name="full_name"
-                                    type="text"
-                                    required
-                                    value="{{ old('full_name') }}"
-                                    placeholder="Juan Dela Cruz"
-                                    class="min-h-11 w-full rounded-md border border-border-subtle bg-bg-canvas px-3.5 py-2.5 text-sm text-text-primary focus:border-brand-primary focus:outline-none"
-                                >
+                        <fieldset class="space-y-4">
+                            <legend class="mb-2 w-full border-b border-border-subtle pb-2 font-numeric text-[11px] font-semibold uppercase tracking-wider text-brand-primary">
+                                Step 1 of 2 — Contact Information
+                            </legend>
+
+                            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                                <div>
+                                    <label for="full_name" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">
+                                        Full Name <span class="text-status-danger" aria-hidden="true">*</span>
+                                    </label>
+                                    <input
+                                        id="full_name"
+                                        name="full_name"
+                                        type="text"
+                                        required
+                                        autocomplete="name"
+                                        value="{{ old('full_name') }}"
+                                        placeholder="Juan Dela Cruz"
+                                        class="min-h-11 w-full rounded-md border border-border-subtle bg-bg-canvas px-3.5 py-2.5 text-sm text-text-primary focus:border-brand-primary focus:outline-none"
+                                    >
+                                </div>
+
+                                <div>
+                                    <label for="email" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">
+                                        Work Email <span class="text-status-danger" aria-hidden="true">*</span>
+                                    </label>
+                                    <input
+                                        id="email"
+                                        name="email"
+                                        type="email"
+                                        required
+                                        autocomplete="email"
+                                        value="{{ old('email') }}"
+                                        placeholder="juan@company.ph"
+                                        class="min-h-11 w-full rounded-md border border-border-subtle bg-bg-canvas px-3.5 py-2.5 text-sm text-text-primary focus:border-brand-primary focus:outline-none"
+                                    >
+                                </div>
                             </div>
 
                             <div>
-                                <label for="email" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Work Email</label>
-                                <input
-                                    id="email"
-                                    name="email"
-                                    type="email"
-                                    required
-                                    value="{{ old('email') }}"
-                                    placeholder="juan@company.ph"
-                                    class="min-h-11 w-full rounded-md border border-border-subtle bg-bg-canvas px-3.5 py-2.5 text-sm text-text-primary focus:border-brand-primary focus:outline-none"
-                                >
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                            <div>
-                                <label for="organization" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Organization / Cooperative / Station</label>
+                                <label for="organization" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">
+                                    Organization / Cooperative / Station <span class="text-status-danger" aria-hidden="true">*</span>
+                                </label>
                                 <input
                                     id="organization"
                                     name="organization"
                                     type="text"
                                     required
+                                    autocomplete="organization"
                                     value="{{ old('organization') }}"
                                     placeholder="Metro Express Transport Coop"
                                     class="min-h-11 w-full rounded-md border border-border-subtle bg-bg-canvas px-3.5 py-2.5 text-sm text-text-primary focus:border-brand-primary focus:outline-none"
                                 >
                             </div>
+                        </fieldset>
 
-                            <div>
-                                <x-ui.searchable-select
-                                    name="inquiry_type"
-                                    id="inquiry_type"
-                                    label="Program Interest"
-                                    placeholder="Select program"
-                                    search-placeholder="Filter programs..."
-                                    :options="$inquiryTypes"
-                                    :selected="old('inquiry_type', 'fleet_operator')"
-                                />
+                        <fieldset class="space-y-4">
+                            <legend class="mb-2 w-full border-b border-border-subtle pb-2 font-numeric text-[11px] font-semibold uppercase tracking-wider text-brand-primary">
+                                Step 2 of 2 — Program &amp; Fleet Scope
+                            </legend>
+
+                            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                                <div>
+                                    <x-ui.searchable-select
+                                        name="inquiry_type"
+                                        id="inquiry_type"
+                                        label="Program Interest"
+                                        placeholder="Select program"
+                                        search-placeholder="Filter programs..."
+                                        :options="$inquiryTypes"
+                                        :selected="old('inquiry_type', 'fleet_operator')"
+                                    />
+                                </div>
+
+                                <div>
+                                    <x-ui.searchable-select
+                                        name="city"
+                                        id="city"
+                                        label="Primary City / Hub"
+                                        placeholder="Select city"
+                                        search-placeholder="Search Philippine cities..."
+                                        :options="$cities"
+                                        :selected="old('city')"
+                                    />
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                            <div>
-                                <x-ui.searchable-select
-                                    name="city"
-                                    id="city"
-                                    label="Primary City / Hub"
-                                    placeholder="Select city"
-                                    search-placeholder="Search Philippine cities..."
-                                    :options="$cities"
-                                    :selected="old('city')"
-                                />
+                            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                                <div>
+                                    <label for="fleet_size" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Fleet Size or Station Count (Optional)</label>
+                                    <input
+                                        id="fleet_size"
+                                        name="fleet_size"
+                                        type="number"
+                                        min="1"
+                                        max="50000"
+                                        value="{{ old('fleet_size') }}"
+                                        placeholder="e.g. 45"
+                                        class="min-h-11 w-full rounded-md border border-border-subtle bg-bg-canvas px-3.5 py-2.5 font-numeric text-sm text-text-primary focus:border-brand-primary focus:outline-none"
+                                    >
+                                </div>
+
+                                <div>
+                                    <label for="message" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Project Notes (Optional)</label>
+                                    <input
+                                        id="message"
+                                        name="message"
+                                        type="text"
+                                        value="{{ old('message') }}"
+                                        placeholder="Routes, station count, or pilot timeline..."
+                                        class="min-h-11 w-full rounded-md border border-border-subtle bg-bg-canvas px-3.5 py-2.5 text-sm text-text-primary focus:border-brand-primary focus:outline-none"
+                                    >
+                                </div>
                             </div>
-
-                            <div>
-                                <label for="fleet_size" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Fleet Size or Station Count (Optional)</label>
-                                <input
-                                    id="fleet_size"
-                                    name="fleet_size"
-                                    type="number"
-                                    min="1"
-                                    max="50000"
-                                    value="{{ old('fleet_size') }}"
-                                    placeholder="e.g. 45"
-                                    class="min-h-11 w-full rounded-md border border-border-subtle bg-bg-canvas px-3.5 py-2.5 font-numeric text-sm text-text-primary focus:border-brand-primary focus:outline-none"
-                                >
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="message" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Project Notes (Optional)</label>
-                            <textarea
-                                id="message"
-                                name="message"
-                                rows="3"
-                                placeholder="Routes, station count, or pilot timeline..."
-                                class="w-full rounded-md border border-border-subtle bg-bg-canvas px-3.5 py-2.5 text-sm text-text-primary focus:border-brand-primary focus:outline-none"
-                            >{{ old('message') }}</textarea>
-                        </div>
+                        </fieldset>
 
                         {{-- Explicit opt-in consent checkbox (never pre-checked, RA 10173 compliant) --}}
                         <div class="flex items-start gap-3">
@@ -753,8 +718,8 @@
         </section>
     </main>
 
-    {{-- Enterprise USIntellix Footer --}}
-    <footer class="border-t border-white/10 bg-[#050F1F] text-white">
+    {{-- Enterprise USIntellix Footer (with clearance for fixed cookie consent banner) --}}
+    <footer class="border-t border-white/10 bg-[#050F1F] pb-28 text-white sm:pb-20">
         <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 gap-8 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-4">
                 <div>

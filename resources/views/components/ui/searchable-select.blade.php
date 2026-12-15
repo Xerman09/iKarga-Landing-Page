@@ -58,7 +58,7 @@
     {{ $attributes->merge(['class' => 'relative w-full']) }}
 >
     @if ($label)
-        <label for="{{ $componentId }}" class="mb-1.5 block text-sm font-medium text-text-primary">
+        <label for="{{ $componentId }}" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-text-secondary">
             {{ $label }}
         </label>
     @endif
@@ -67,44 +67,47 @@
         <input type="hidden" name="{{ $name }}" :value="selectedValue">
     @endif
 
-    <button
-        id="{{ $componentId }}"
-        type="button"
-        x-on:click="open = !open; if (open) { $nextTick(() => $refs.searchInput.focus()); }"
-        :aria-expanded="open.toString()"
-        aria-haspopup="listbox"
-        class="flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-border-subtle bg-bg-surface px-3.5 py-2.5 text-left text-sm text-text-primary transition-colors hover:border-brand-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
-    >
-        <span
-            x-text="selectedLabel || @js($placeholder)"
-            :class="selectedLabel ? 'text-text-primary' : 'text-text-secondary'"
-            class="truncate"
-        ></span>
-        <span class="flex items-center gap-1.5 text-text-secondary">
+    <div class="relative">
+        <button
+            id="{{ $componentId }}"
+            type="button"
+            x-on:click="open = !open; if (open) { $nextTick(() => $refs.searchInput.focus()); }"
+            :aria-expanded="open.toString()"
+            aria-haspopup="listbox"
+            class="flex min-h-11 w-full items-center justify-between gap-2 rounded-md border border-border-subtle bg-bg-canvas py-2.5 pl-3.5 pr-14 text-left text-sm text-text-primary transition-colors hover:border-brand-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+        >
             <span
-                x-show="selectedValue !== ''"
-                x-cloak
-                x-on:click.stop="clear()"
-                role="button"
-                tabindex="0"
-                aria-label="Clear selection"
-                class="rounded p-0.5 hover:bg-brand-tint hover:text-text-primary"
-            >
-                <x-lucide-x class="h-3.5 w-3.5" />
-            </span>
+                x-text="selectedLabel || @js($placeholder)"
+                :class="selectedLabel ? 'text-text-primary' : 'text-text-secondary'"
+                class="truncate"
+            ></span>
+        </button>
+
+        <button
+            type="button"
+            x-show="selectedValue !== ''"
+            x-cloak
+            x-on:click="clear()"
+            aria-label="Clear selection"
+            class="absolute right-8 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded text-text-secondary hover:bg-brand-tint hover:text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+        >
+            <x-lucide-x class="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+
+        <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-text-secondary" aria-hidden="true">
             <x-lucide-chevron-down
                 class="h-4 w-4 transition-transform duration-150"
                 x-bind:class="open ? 'rotate-180' : ''"
             />
         </span>
-    </button>
+    </div>
 
     <div
         x-show="open"
         x-cloak
         x-transition
         role="listbox"
-        class="absolute z-40 mt-1.5 w-full overflow-hidden rounded-xl border border-border-subtle bg-bg-surface shadow-lg"
+        class="absolute z-50 mt-1.5 w-full overflow-hidden rounded-lg border border-border-subtle bg-bg-surface shadow-lg"
     >
         <div class="border-b border-border-subtle p-2">
             <div class="relative">

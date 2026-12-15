@@ -9,7 +9,7 @@
     aria-pressed="false"
     aria-label="{{ $label }}"
     {{ $attributes->merge([
-        'class' => 'inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-border-subtle bg-bg-surface text-text-primary transition-colors hover:bg-brand-tint focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary',
+        'class' => 'inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-border-subtle bg-bg-surface text-text-primary transition-colors hover:bg-brand-tint focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary',
     ]) }}
 >
     <span class="inline-flex items-center justify-center dark:hidden" aria-hidden="true">
