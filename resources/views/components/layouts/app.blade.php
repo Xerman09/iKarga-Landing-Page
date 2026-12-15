@@ -21,19 +21,33 @@
 
     <script>
         (function () {
-            try {
-                const stored = localStorage.getItem('ikarga-theme');
-                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                const theme = stored === 'dark' || stored === 'light' ? stored : (prefersDark ? 'dark' : 'light');
-                if (theme === 'dark') {
-                    document.documentElement.classList.add('dark');
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                } else {
-                    document.documentElement.classList.remove('dark');
-                    document.documentElement.setAttribute('data-theme', 'light');
+            function applyTheme(theme) {
+                var isDark = theme === 'dark';
+                document.documentElement.classList.toggle('dark', isDark);
+                document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+                document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+                    btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+                });
+            }
+
+            window.ikargaToggleTheme = function () {
+                var next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+                applyTheme(next);
+                try {
+                    localStorage.setItem('ikarga-theme', next);
+                } catch (e) {
+                    // Ignore storage quota or privacy mode errors
                 }
+                window.dispatchEvent(new CustomEvent('ikarga-theme-changed', { detail: { dark: next === 'dark' } }));
+            };
+
+            try {
+                var stored = localStorage.getItem('ikarga-theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var initial = stored === 'dark' || stored === 'light' ? stored : (prefersDark ? 'dark' : 'light');
+                applyTheme(initial);
             } catch (e) {
-                // Fallback to light mode if storage is unavailable
+                applyTheme('light');
             }
         })();
     </script>

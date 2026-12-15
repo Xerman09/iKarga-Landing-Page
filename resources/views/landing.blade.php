@@ -27,13 +27,13 @@
         </div>
     </div>
 
-    {{-- Sticky Enterprise Header (Seamless with Dark Navy Hero) --}}
+    {{-- Sticky Enterprise Header (Responds cleanly to Light & Dark Mode) --}}
     <header
         x-data="{ mobileOpen: false }"
-        class="sticky top-0 z-40 border-b border-white/10 bg-brand-navy/95 text-white backdrop-blur"
+        class="sticky top-0 z-40 border-b border-border-subtle bg-bg-surface/95 text-text-primary backdrop-blur"
     >
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-            <a href="/" class="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
+            <a href="/" class="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
                 <img
                     src="{{ asset('images/ikarga-mark.png') }}"
                     alt="iKarga — Powered by USIntellix logo"
@@ -42,16 +42,16 @@
                     class="h-10 w-10 object-contain"
                 >
                 <span class="flex flex-col leading-none">
-                    <span class="font-display text-lg font-extrabold tracking-tight text-white">iKarga</span>
-                    <span class="mt-0.5 text-[11px] font-medium tracking-wide text-slate-300">Powered by USIntellix</span>
+                    <span class="font-display text-lg font-extrabold tracking-tight text-text-primary">iKarga</span>
+                    <span class="mt-0.5 text-[11px] font-medium tracking-wide text-text-secondary">Powered by USIntellix</span>
                 </span>
             </a>
 
             <nav aria-label="Primary navigation" class="hidden items-center gap-7 md:flex">
-                <a href="#estimator" class="text-sm font-medium text-slate-300 transition-colors hover:text-white">Savings Calculator</a>
-                <a href="#drivers" class="text-sm font-medium text-slate-300 transition-colors hover:text-white">4-Tier Engine</a>
-                <a href="#fleet-roi" class="text-sm font-medium text-slate-300 transition-colors hover:text-white">Fleet ROI</a>
-                <a href="#partners" class="text-sm font-medium text-slate-300 transition-colors hover:text-white">Partners &amp; Pilot</a>
+                <a href="#estimator" class="text-sm font-medium text-text-secondary transition-colors hover:text-brand-primary">Savings Calculator</a>
+                <a href="#drivers" class="text-sm font-medium text-text-secondary transition-colors hover:text-brand-primary">4-Tier Engine</a>
+                <a href="#fleet-roi" class="text-sm font-medium text-text-secondary transition-colors hover:text-brand-primary">Fleet ROI</a>
+                <a href="#partners" class="text-sm font-medium text-text-secondary transition-colors hover:text-brand-primary">Partners &amp; Pilot</a>
             </nav>
 
             <div class="flex items-center gap-2.5">
@@ -59,14 +59,14 @@
 
                 <a
                     href="/partner"
-                    class="hidden min-h-10 items-center justify-center rounded-md border border-white/20 bg-white/5 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:border-brand-accent hover:bg-white/10 sm:inline-flex"
+                    class="hidden min-h-10 items-center justify-center rounded-md border border-border-subtle bg-bg-canvas px-3.5 py-2 text-sm font-semibold text-text-primary transition-colors hover:border-brand-primary hover:text-brand-primary sm:inline-flex"
                 >
                     Partner Console
                 </a>
 
                 <a
                     href="#request-demo"
-                    class="hidden min-h-10 items-center justify-center rounded-md bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-600 sm:inline-flex"
+                    class="hidden min-h-10 items-center justify-center rounded-md bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 sm:inline-flex"
                 >
                     Book Demo
                 </a>
@@ -76,7 +76,7 @@
                     x-on:click="mobileOpen = !mobileOpen"
                     :aria-expanded="mobileOpen.toString()"
                     aria-label="Toggle navigation menu"
-                    class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/20 bg-white/5 text-white md:hidden"
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border-subtle bg-bg-surface text-text-primary md:hidden"
                 >
                     <x-lucide-menu x-show="!mobileOpen" class="h-5 w-5" aria-hidden="true" />
                     <x-lucide-x x-show="mobileOpen" x-cloak class="h-5 w-5" aria-hidden="true" />
@@ -88,15 +88,15 @@
             x-show="mobileOpen"
             x-cloak
             aria-label="Mobile navigation"
-            class="border-t border-white/10 bg-[#081A33] px-4 py-3 md:hidden"
+            class="border-t border-border-subtle bg-bg-surface px-4 py-3 md:hidden"
         >
             <div class="flex flex-col gap-1.5">
-                <a href="#estimator" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10">Savings Calculator</a>
-                <a href="#drivers" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10">4-Tier Price Engine</a>
-                <a href="#fleet-roi" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10">Fleet ROI Calculator</a>
-                <a href="#partners" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10">Station Partners &amp; Pilot</a>
-                <a href="/partner" class="rounded-md px-3 py-2 text-sm font-semibold text-brand-accent hover:bg-white/10">Partner Console</a>
-                <a href="{{ $apkDownloadUrl }}" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white">
+                <a href="#estimator" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-text-primary hover:bg-brand-tint">Savings Calculator</a>
+                <a href="#drivers" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-text-primary hover:bg-brand-tint">4-Tier Price Engine</a>
+                <a href="#fleet-roi" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-text-primary hover:bg-brand-tint">Fleet ROI Calculator</a>
+                <a href="#partners" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-text-primary hover:bg-brand-tint">Station Partners &amp; Pilot</a>
+                <a href="/partner" class="rounded-md px-3 py-2 text-sm font-semibold text-brand-primary hover:bg-brand-tint">Partner Console</a>
+                <a href="{{ $apkDownloadUrl }}" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-status-savings px-4 py-2.5 text-sm font-semibold text-white">
                     <x-lucide-download class="h-4 w-4" aria-hidden="true" />
                     <span>Download Android App (APK)</span>
                 </a>
@@ -106,21 +106,21 @@
     </header>
 
     <main id="main-content" class="bg-bg-canvas text-text-primary">
-        {{-- 1. Full-Bleed USIntellix Dark Navy Architectural Hero + Live Corridor Telemetry Board --}}
-        <section aria-labelledby="hero-heading" class="bg-enterprise-grid relative overflow-hidden border-b border-white/10 bg-[#07172E] text-white">
+        {{-- 1. Full-Bleed USIntellix Architectural Hero (Adaptive Light & Dark Mode) --}}
+        <section aria-labelledby="hero-heading" class="bg-enterprise-grid relative overflow-hidden border-b border-border-subtle bg-bg-canvas text-text-primary dark:border-white/10 dark:bg-[#07172E] dark:text-white">
             <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
                 <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
                     <div class="lg:col-span-7">
-                        <p class="border-l-2 border-brand-accent pl-3 font-numeric text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">
+                        <p class="border-l-2 border-brand-primary pl-3 font-numeric text-xs font-semibold uppercase tracking-[0.16em] text-brand-primary dark:border-brand-accent dark:text-brand-accent">
                             Smarter Fuel Intelligence by USIntellix
                         </p>
 
-                        <h1 id="hero-heading" class="mt-5 font-display text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
+                        <h1 id="hero-heading" class="mt-5 font-display text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-text-primary dark:text-white sm:text-5xl lg:text-6xl">
                             Real pump prices.<br>
-                            <span class="text-brand-accent">Zero wasted detours.</span>
+                            <span class="text-brand-primary dark:text-brand-accent">Zero wasted detours.</span>
                         </h1>
 
-                        <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                        <p class="mt-6 max-w-xl text-base leading-relaxed text-text-secondary dark:text-slate-300 sm:text-lg">
                             iKarga gives Philippine drivers, PUV cooperatives, and commercial fleets verified station pricing, round-trip detour savings math, and audit-grade fuel governance—engineered by USIntellix.
                         </p>
 
@@ -129,7 +129,7 @@
                                 href="{{ $apkDownloadUrl }}"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md bg-emerald-500 px-6 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                                class="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md bg-brand-primary px-6 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
                             >
                                 <x-lucide-download class="h-4 w-4" aria-hidden="true" />
                                 <span>Download Android App (APK)</span>
@@ -137,89 +137,89 @@
 
                             <a
                                 href="#request-demo"
-                                class="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                                class="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-border-subtle bg-bg-surface px-6 py-3 text-sm font-semibold text-text-primary transition-colors hover:border-brand-primary hover:text-brand-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary dark:border-white/25 dark:bg-white/5 dark:text-white dark:hover:border-white dark:hover:bg-white/10"
                             >
                                 <span>Book a Fleet or Pilot Demo</span>
                                 <x-lucide-arrow-right class="h-4 w-4" aria-hidden="true" />
                             </a>
                         </div>
 
-                        <div class="mt-10 grid grid-cols-3 gap-6 border-t border-white/10 pt-6">
+                        <div class="mt-10 grid grid-cols-3 gap-6 border-t border-border-subtle pt-6 dark:border-white/10">
                             <div>
-                                <p class="font-numeric text-2xl font-bold text-white">4-Tier</p>
-                                <p class="mt-1 text-xs text-slate-400">Verified Price Resolution</p>
+                                <p class="font-numeric text-2xl font-bold text-text-primary dark:text-white">4-Tier</p>
+                                <p class="mt-1 text-xs text-text-secondary dark:text-slate-400">Verified Price Resolution</p>
                             </div>
                             <div>
-                                <p class="font-numeric text-2xl font-bold text-emerald-400">₱2.50–6.00</p>
-                                <p class="mt-1 text-xs text-slate-400">Metro Manila Spread / L</p>
+                                <p class="font-numeric text-2xl font-bold text-status-savings">₱2.50–6.00</p>
+                                <p class="mt-1 text-xs text-text-secondary dark:text-slate-400">Metro Manila Spread / L</p>
                             </div>
                             <div>
-                                <p class="font-numeric text-2xl font-bold text-brand-accent">RA 10173</p>
-                                <p class="mt-1 text-xs text-slate-400">NPC &amp; Audit Compliant</p>
+                                <p class="font-numeric text-2xl font-bold text-brand-primary dark:text-brand-accent">RA 10173</p>
+                                <p class="mt-1 text-xs text-text-secondary dark:text-slate-400">NPC &amp; Audit Compliant</p>
                             </div>
                         </div>
                     </div>
 
-                    {{-- Live-Style Metro Manila Corridor Telemetry Table (Authentic Product Preview) --}}
+                    {{-- Live-Style Metro Manila Corridor Telemetry Table (Adaptive Light & Dark Mode) --}}
                     <div class="lg:col-span-5">
-                        <div class="overflow-hidden rounded-lg border border-white/15 bg-[#0B1E3B] shadow-2xl">
-                            <div class="flex items-center justify-between border-b border-white/10 bg-[#061224] px-4 py-3">
+                        <div class="overflow-hidden rounded-lg border border-border-subtle bg-bg-surface shadow-lg dark:border-white/15 dark:bg-[#0B1E3B] dark:shadow-2xl">
+                            <div class="flex items-center justify-between border-b border-white/10 bg-brand-navy px-4 py-3 dark:bg-[#061224]">
                                 <div class="flex items-center gap-2">
                                     <span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
-                                    <span class="font-numeric text-xs font-semibold uppercase tracking-wider text-slate-200">Metro Manila Diesel Feed</span>
+                                    <span class="font-numeric text-xs font-semibold uppercase tracking-wider text-white">Metro Manila Diesel Feed</span>
                                 </div>
-                                <span class="font-numeric text-[11px] text-slate-400">35L Refill · 10 km/L</span>
+                                <span class="font-numeric text-[11px] text-slate-300">35L Refill · 10 km/L</span>
                             </div>
 
-                            <div class="divide-y divide-white/10 text-xs">
+                            <div class="divide-y divide-border-subtle text-xs dark:divide-white/10">
                                 <div class="flex items-center justify-between bg-emerald-500/10 px-4 py-3.5">
                                     <div>
-                                        <p class="font-display text-sm font-bold text-white">Cleanfuel C5 Pasig</p>
-                                        <p class="mt-0.5 font-numeric text-[11px] text-emerald-400">TIER 1 PARTNER · +0.6 km detour</p>
+                                        <p class="font-display text-sm font-bold text-text-primary dark:text-white">Cleanfuel C5 Pasig</p>
+                                        <p class="mt-0.5 font-numeric text-[11px] font-semibold text-status-savings">TIER 1 PARTNER · +0.6 km detour</p>
                                     </div>
                                     <div class="text-right">
-                                        <p class="font-numeric text-base font-bold text-white">₱54.10<span class="text-xs font-normal text-slate-400">/L</span></p>
-                                        <p class="font-numeric text-[11px] font-semibold text-emerald-400">Net +₱119.50</p>
+                                        <p class="font-numeric text-base font-bold text-text-primary dark:text-white">₱54.10<span class="text-xs font-normal text-text-secondary dark:text-slate-400">/L</span></p>
+                                        <p class="font-numeric text-[11px] font-semibold text-status-savings">Net +₱119.50</p>
                                     </div>
                                 </div>
 
                                 <div class="flex items-center justify-between px-4 py-3.5">
                                     <div>
-                                        <p class="font-display text-sm font-semibold text-slate-100">Unioil Commonwealth QC</p>
-                                        <p class="mt-0.5 font-numeric text-[11px] text-brand-accent">TIER 2 OCR VERIFIED · +1.1 km</p>
+                                        <p class="font-display text-sm font-semibold text-text-primary dark:text-slate-100">Unioil Commonwealth QC</p>
+                                        <p class="mt-0.5 font-numeric text-[11px] text-brand-primary dark:text-brand-accent">TIER 2 OCR VERIFIED · +1.1 km</p>
                                     </div>
                                     <div class="text-right">
-                                        <p class="font-numeric text-base font-bold text-slate-100">₱54.85<span class="text-xs font-normal text-slate-400">/L</span></p>
-                                        <p class="font-numeric text-[11px] font-semibold text-emerald-400">Net +₱86.20</p>
+                                        <p class="font-numeric text-base font-bold text-text-primary dark:text-slate-100">₱54.85<span class="text-xs font-normal text-text-secondary dark:text-slate-400">/L</span></p>
+                                        <p class="font-numeric text-[11px] font-semibold text-status-savings">Net +₱86.20</p>
                                     </div>
                                 </div>
 
                                 <div class="flex items-center justify-between px-4 py-3.5">
                                     <div>
-                                        <p class="font-display text-sm font-semibold text-slate-100">Seaoil Ortigas Ave</p>
-                                        <p class="mt-0.5 font-numeric text-[11px] text-slate-400">TIER 1 PARTNER · +0.4 km</p>
+                                        <p class="font-display text-sm font-semibold text-text-primary dark:text-slate-100">Seaoil Ortigas Ave</p>
+                                        <p class="mt-0.5 font-numeric text-[11px] text-text-secondary dark:text-slate-400">TIER 1 PARTNER · +0.4 km</p>
                                     </div>
                                     <div class="text-right">
-                                        <p class="font-numeric text-base font-bold text-slate-100">₱55.40<span class="text-xs font-normal text-slate-400">/L</span></p>
-                                        <p class="font-numeric text-[11px] font-semibold text-emerald-400">Net +₱75.80</p>
+                                        <p class="font-numeric text-base font-bold text-text-primary dark:text-slate-100">₱55.40<span class="text-xs font-normal text-text-secondary dark:text-slate-400">/L</span></p>
+                                        <p class="font-numeric text-[11px] font-semibold text-status-savings">Net +₱75.80</p>
                                     </div>
                                 </div>
 
-                                <div class="flex items-center justify-between px-4 py-3.5 opacity-80">
+                                <div class="flex items-center justify-between px-4 py-3.5 opacity-85">
                                     <div>
-                                        <p class="font-display text-sm font-semibold text-slate-200">City DOE Baseline Average</p>
-                                        <p class="mt-0.5 font-numeric text-[11px] text-amber-400">TIER 4 DOE PREVAILING</p>
+                                        <p class="font-display text-sm font-semibold text-text-secondary dark:text-slate-200">City DOE Baseline Average</p>
+                                        <p class="mt-0.5 font-numeric text-[11px] text-status-alert">TIER 4 DOE PREVAILING</p>
                                     </div>
                                     <div class="text-right">
-                                        <p class="font-numeric text-base font-bold text-slate-300">₱57.90<span class="text-xs font-normal text-slate-400">/L</span></p>
-                                        <p class="font-numeric text-[11px] text-slate-400">Benchmark</p>
+                                        <p class="font-numeric text-base font-bold text-text-secondary dark:text-slate-300">₱57.90<span class="text-xs font-normal text-text-secondary dark:text-slate-400">/L</span></p>
+                                        <p class="font-numeric text-[11px] text-text-secondary dark:text-slate-400">Benchmark</p>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="flex items-center justify-between border-t border-white/10 bg-[#061224] px-4 py-2.5 font-numeric text-[11px] text-slate-400">
+                            <div class="flex items-center justify-between border-t border-border-subtle bg-bg-canvas px-4 py-2.5 font-numeric text-[11px] text-text-secondary dark:border-white/10 dark:bg-[#061224] dark:text-slate-400">
                                 <span>PostGIS ST_DWithin · Local Cache</span>
-                                <span class="text-emerald-400">Offline Ready</span>
+                                <span class="font-semibold text-status-savings">Offline Ready</span>
                             </div>
                         </div>
                     </div>
