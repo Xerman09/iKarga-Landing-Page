@@ -1,7 +1,7 @@
 # iKarga — Web, Portals & API System Documentation (`SYSTEM_DOCS.md`)
 
 **Product:** iKarga (Powered by USIntellix)
-**Current Version:** `0.2.0`
+**Current Version:** `0.3.0`
 **Repository:** `https://github.com/Xerman09/iKarga-Landing-Page`
 
 ## 1. Architecture Overview
@@ -45,8 +45,18 @@ All core models use `App\Traits\AuditableSoftDeletes`, which automatically manag
 - `POST /api/v1/auth/logout` (`auth:sanctum`) — Revoke current access token
 - `GET /api/v1/me` (`auth:sanctum`) — Authenticated user profile
 - `PATCH /api/v1/me/preferences` (`auth:sanctum`) — Update `timezone`, `currency`, `default_fuel_type`
+- `GET /api/v1/stations/nearby` — Geospatial PostGIS (`ST_DWithin`/`ST_Distance`) nearby station search with filters (`fuel_type`, `radius_km`, `is_24_hours`, `payment_method`, `brand`, `sort=price|net_savings|distance`) and pagination
+- `GET /api/v1/stations/{station}` — Full station details, all resolved fuel grades, active promos, price source label, and human-readable freshness timestamp
 
-## 5. Quality Gates
+## 5. Hybrid Fuel Price Engine & PostGIS Verification
+
+- **Google Places Seeder:** `GooglePlacesStationService` + `php artisan ikarga:sync-stations --lat= --lng= --radius=` upserts stations and opportunistic `fuelOptions` prices (`source = 'google_places'`). Client map pans read exclusively from `LocalStationCacheService` (never Google Places).
+- **DOE Baseline & Tuesday Auto-Adjust:** `DoeBaselineService` + `php artisan ikarga:import-doe-baselines {file}` and queued `ApplyTuesdayPriceAdjustmentJob` scheduled weekly on Tuesdays at `06:00` (`Asia/Manila`).
+- **4-Tier Resolution:** `FuelPriceResolver` enforces `partner` (Tier 1) -> `ocr_verified`/`crowdsourced` (Tier 2) -> `google_places` (Tier 3) -> `estimated_tuesday_delta`/`doe_baseline` (Tier 4).
+- **Net Detour Savings:** `DetourSavingsCalculator` calculates round-trip detour distance/fuel cost, gross savings vs. area average, and net savings (`gross_savings - detour_fuel_cost`).
+- **PostGIS GIST Index Plan Check:** Run `LocalStationCacheService::postgisExplainSql()` against PostgreSQL+PostGIS to verify `Index Scan using stations_location_gist_idx` on `stations(location)`.
+
+## 6. Quality Gates
 
 ```bash
 ./vendor/bin/pint --test

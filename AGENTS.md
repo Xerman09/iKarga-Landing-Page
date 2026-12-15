@@ -180,7 +180,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Write Pest/PHPUnit tests verifying PostGIS radius queries, Tier 1–4 precedence, Tuesday cron math, and DetourSavingsCalculator edge cases. *(Commit upon completion)*
 
-* [ ] **Phase 2 Exit Gate:** All tests pass, `EXPLAIN ANALYZE` confirms `GIST` index usage, commit `v0.3.0`, and run `git push -u origin feat/phase-2-fuel-price-engine`.
+* [x] **Phase 2 Exit Gate:** All tests pass, `EXPLAIN ANALYZE` confirms `GIST` index usage, commit `v0.3.0`, and run `git push -u origin feat/phase-2-fuel-price-engine`.
 
 ### Phase 3: Public Landing Page & Station Partner Console (`v0.4.0`)
 

@@ -2,6 +2,16 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [0.3.0] - 2026-12-15
+
+### Added
+- Built `GooglePlacesStationService` and `ikarga:sync-stations` Artisan command for Google Places API (New) station and opportunistic `fuelOptions` syncing.
+- Built `LocalStationCacheService` enforcing local PostGIS (`ST_DWithin`/`ST_Distance`) reads so mobile map pans never call Google Places directly.
+- Built `DoeBaselineService`, `ikarga:import-doe-baselines` CSV import command, and queued `ApplyTuesdayPriceAdjustmentJob` scheduled weekly on Tuesdays at `06:00` (`Asia/Manila`).
+- Built `FuelPriceResolver` (4-tier precedence) and `DetourSavingsCalculator` (round-trip detour cost vs. gross/net savings).
+- Built `GET /api/v1/stations/nearby` (filters, sorting, pagination) and `GET /api/v1/stations/{station}` (all fuel grades, active promos, price source label, human-readable freshness timestamp).
+- Added Phase 2 Pest test suites covering Places sync, 4-tier resolution, Tuesday adjustment math, detour savings edge cases, and station APIs.
+
 ## [0.2.0] - 2026-12-15
 
 ### Added
