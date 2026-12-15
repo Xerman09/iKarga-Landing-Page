@@ -40,7 +40,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Set `'timezone' => 'Asia/Manila'` in `config/app.php`. *(Commit upon completion)*
 
-* [ ] Configure strict `.gitignore` (excluding `.env`, `.env.local`, `/vendor`, `/node_modules`, `/public/build`, `/public/hot`, `/storage/*.key`). *(Commit upon completion)*
+* [x] Configure strict `.gitignore` (excluding `.env`, `.env.local`, `/vendor`, `/node_modules`, `/public/build`, `/public/hot`, `/storage/*.key`). *(Commit upon completion)*
 
 * [ ] Create `.env.example` with dummy placeholders (`DB_CONNECTION=pgsql`, `REDIS_HOST`, `GOOGLE_MAPS_API_KEY`, `GEMINI_API_KEY`, `TURNSTILE_SECRET_KEY`, `SENTRY_DSN`). *(Commit upon completion)*
 

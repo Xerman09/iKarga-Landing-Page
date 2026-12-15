@@ -7,8 +7,12 @@
 /storage/pail
 /vendor
 .env
+.env.local
+.env.*.local
 .env.backup
 .env.production
+.expo/
+*.apk
 .phpactor.json
 .phpunit.result.cache
 Homestead.json
