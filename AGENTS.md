@@ -114,7 +114,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Configure **Laravel Sanctum**: `HttpOnly`, `Secure`, `SameSite=Lax` cookies for web portals; revocable personal access tokens for `iKarga-Mobile-App`. *(Commit upon completion)*
 
-* [ ] Enforce `Argon2id` password hashing in `config/hashing.php`. *(Commit upon completion)*
+* [x] Enforce `Argon2id` password hashing in `config/hashing.php`. *(Commit upon completion)*
 
 * [ ] Configure **Laravel Fortify** with mandatory Multi-Factor Authentication (MFA/2FA) for `fleet_manager`, `pilot_viewer`, and `super_admin` roles. *(Commit upon completion)*
 
