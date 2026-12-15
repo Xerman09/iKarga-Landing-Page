@@ -360,7 +360,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 7.3 End-to-End (E2E) & Visual Regression Suite (Both Repos)
 
-* [ ] Run **Playwright** E2E suite on `iKarga-Landing-Page`: Auth + MFA, partner price update, fleet allowance liquidation, and report export. *(Commit upon completion)*
+* [x] Run **Playwright** E2E suite on `iKarga-Landing-Page`: Auth + MFA, partner price update, fleet allowance liquidation, and report export. *(Commit upon completion)*
 
 * [ ] Run **Maestro** E2E suite on `iKarga-Mobile-App`: onboarding, nearby lowest-price search, route filter, photo price submission, and offline cache fallback. *(Commit upon completion)*
 
