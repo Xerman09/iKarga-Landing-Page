@@ -342,7 +342,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 7.1 Legal, Privacy & RA 10173 Compliance (Both Repos)
 
-* [ ] Publish accessible Privacy Policy, Terms of Service, Refund Policy, and Cookie Policy pages in both Web and Mobile settings. *(Commit upon completion)*
+* [x] Publish accessible Privacy Policy, Terms of Service, Refund Policy, and Cookie Policy pages in both Web and Mobile settings. *(Commit upon completion)*
 
 * [ ] Add web cookie consent banner, NPC-compliant Data Privacy notices (with DPO contact details), explicit opt-in checkboxes, and working one-click email unsubscribe links. *(Commit upon completion)*
 

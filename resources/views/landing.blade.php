@@ -636,8 +636,17 @@
             <div>
                 <p class="font-display text-base font-bold">iKarga — Powered by USIntellix</p>
                 <p class="mt-1 text-sm text-slate-300">Real-Time Fuel Price Intelligence, Detour Savings &amp; Fleet Management Platform (Philippines)</p>
+                <p class="mt-1 text-xs text-slate-300">RA 10173 Data Protection Officer: <a href="mailto:dpo@ikarga.ph" class="underline hover:text-white">dpo@ikarga.ph</a></p>
             </div>
-            <p class="text-xs text-slate-300">&copy; {{ date('Y') }} USIntellix. All rights reserved.</p>
+            <div class="flex flex-col items-start gap-2 sm:items-end">
+                <nav aria-label="Footer legal links" class="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-200">
+                    <a href="{{ route('legal.privacy') }}" class="underline-offset-4 hover:underline">Privacy Policy</a>
+                    <a href="{{ route('legal.terms') }}" class="underline-offset-4 hover:underline">Terms of Service</a>
+                    <a href="{{ route('legal.refund') }}" class="underline-offset-4 hover:underline">Refund Policy</a>
+                    <a href="{{ route('legal.cookies') }}" class="underline-offset-4 hover:underline">Cookie Policy</a>
+                </nav>
+                <p class="text-xs text-slate-300">&copy; {{ date('Y') }} USIntellix. All rights reserved.</p>
+            </div>
         </div>
     </footer>
 </x-layouts.app>

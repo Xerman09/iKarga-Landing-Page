@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ModerationController;
 use App\Http\Controllers\Fleet\FleetDashboardController;
 use App\Http\Controllers\Fleet\FleetReportExportController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\LegalController;
 use App\Http\Controllers\Partner\PartnerDashboardController;
 use App\Http\Controllers\Pilot\PilotAnalyticsController;
 use Illuminate\Support\Facades\Route;
@@ -14,6 +15,15 @@ Route::get('/', [LandingController::class, 'index'])->name('landing');
 Route::post('/demo-requests', [LandingController::class, 'storeDemoRequest'])
     ->middleware('throttle:auth')
     ->name('landing.demo-requests.store');
+
+Route::prefix('legal')
+    ->name('legal.')
+    ->group(function (): void {
+        Route::get('/privacy', [LegalController::class, 'privacy'])->name('privacy');
+        Route::get('/terms', [LegalController::class, 'terms'])->name('terms');
+        Route::get('/refund', [LegalController::class, 'refund'])->name('refund');
+        Route::get('/cookies', [LegalController::class, 'cookies'])->name('cookies');
+    });
 
 Route::middleware(['auth', 'partner.access'])
     ->prefix('partner')
