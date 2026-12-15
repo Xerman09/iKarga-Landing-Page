@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\StorePriceReportRequest;
+use App\Jobs\ProcessPriceBoardOcrJob;
 use App\Models\PriceReport;
 use App\Models\Station;
 use App\Models\User;
@@ -78,6 +79,10 @@ class PriceReportController extends Controller
                 : null,
             'reward_points_awarded' => 0,
         ]);
+
+        if ($imagePath !== null) {
+            ProcessPriceBoardOcrJob::dispatch($report->id);
+        }
 
         return ApiResponse::created([
             'id' => $report->id,

@@ -280,7 +280,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Build `POST /api/v1/stations/{station}/price-reports` with strict file validation (`image/jpeg`, `image/png`, `image/webp`, max `5 MB`), rate limiting, and server-side EXIF metadata stripping. *(Commit upon completion)*
 
-* [ ] Dispatch `ProcessPriceBoardOcrJob` to **Laravel Horizon (Redis)** with exponential retry and dead-letter failed-job logging. *(Commit upon completion)*
+* [x] Dispatch `ProcessPriceBoardOcrJob` to **Laravel Horizon (Redis)** with exponential retry and dead-letter failed-job logging. *(Commit upon completion)*
 
 * [ ] Use **Laravel 13 AI SDK (Gemini provider)** to extract structured JSON (`diesel`, `unleaded_91`, `premium_95`, `premium_97`, `kerosene`, `confidence_score`) from the uploaded image. *(Commit upon completion)*
 
