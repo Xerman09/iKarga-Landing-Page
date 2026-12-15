@@ -142,7 +142,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 1.5 Phase 1 Testing & Verification
 
-* [ ] Write Pest/PHPUnit tests covering registration, login, token revocation, MFA enforcement, RBAC/tenant isolation, soft-delete audit columns, and currency/timezone formatting. *(Commit upon completion)*
+* [x] Write Pest/PHPUnit tests covering registration, login, token revocation, MFA enforcement, RBAC/tenant isolation, soft-delete audit columns, and currency/timezone formatting. *(Commit upon completion)*
 
 * [ ] **Phase 1 Exit Gate:** All tests pass, migrations roll back and re-run cleanly, commit `v0.2.0`, and run `git push -u origin feat/phase-1-core-auth-db`.
 
