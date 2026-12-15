@@ -112,7 +112,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 1.2 Authentication, Sessions & Security Controls (`iKarga-Landing-Page`)
 
-* [ ] Configure **Laravel Sanctum**: `HttpOnly`, `Secure`, `SameSite=Lax` cookies for web portals; revocable personal access tokens for `iKarga-Mobile-App`. *(Commit upon completion)*
+* [x] Configure **Laravel Sanctum**: `HttpOnly`, `Secure`, `SameSite=Lax` cookies for web portals; revocable personal access tokens for `iKarga-Mobile-App`. *(Commit upon completion)*
 
 * [ ] Enforce `Argon2id` password hashing in `config/hashing.php`. *(Commit upon completion)*
 
