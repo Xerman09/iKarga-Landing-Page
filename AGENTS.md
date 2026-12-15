@@ -318,7 +318,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 6.3 Digital Fuel Allowances, Liquidation & Exports (`iKarga-Landing-Page`)
 
-* [ ] Build **Fuel Allowance & Receipt Liquidation** module (prepaid voucher codes or photo-receipt approval workflow). *(Commit upon completion)*
+* [x] Build **Fuel Allowance & Receipt Liquidation** module (prepaid voucher codes or photo-receipt approval workflow). *(Commit upon completion)*
 
 * [ ] Enforce mandatory `Idempotency-Key` header on all allowance disbursement and liquidation mutation endpoints. *(Commit upon completion)*
 
