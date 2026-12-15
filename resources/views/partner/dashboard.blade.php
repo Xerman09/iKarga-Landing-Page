@@ -4,9 +4,13 @@
         <aside class="w-full shrink-0 bg-brand-navy text-white lg:w-64">
             <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
                 <a href="/" class="flex items-center gap-2.5">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-primary text-white">
-                        <x-lucide-fuel class="h-5 w-5" aria-hidden="true" />
-                    </span>
+                    <img
+                        src="{{ asset('images/ikarga-logo.png') }}"
+                        alt="iKarga logo"
+                        width="36"
+                        height="36"
+                        class="h-9 w-9 rounded-md bg-white p-0.5 object-contain"
+                    >
                     <span class="flex flex-col leading-tight">
                         <span class="font-display text-base font-bold">iKarga Partner</span>
                         <span class="text-xs text-slate-300">Powered by USIntellix</span>

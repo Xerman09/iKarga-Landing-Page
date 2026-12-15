@@ -34,9 +34,13 @@
     >
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
             <a href="/" class="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
-                <span class="flex h-9 w-9 items-center justify-center rounded-md bg-brand-primary text-white">
-                    <x-lucide-fuel class="h-4 w-4" aria-hidden="true" />
-                </span>
+                <img
+                    src="{{ asset('images/ikarga-logo.png') }}"
+                    alt="iKarga — Powered by USIntellix logo"
+                    width="40"
+                    height="40"
+                    class="h-10 w-10 rounded-md bg-white p-0.5 object-contain"
+                >
                 <span class="flex flex-col leading-none">
                     <span class="font-display text-lg font-extrabold tracking-tight text-white">iKarga</span>
                     <span class="mt-0.5 text-[11px] font-medium tracking-wide text-slate-300">Powered by USIntellix</span>
@@ -743,8 +747,19 @@
         <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 gap-8 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-4">
                 <div>
-                    <p class="font-display text-base font-extrabold tracking-tight">iKarga</p>
-                    <p class="mt-1 text-xs font-medium text-slate-300">Powered by USIntellix</p>
+                    <div class="flex items-center gap-3">
+                        <img
+                            src="{{ asset('images/ikarga-logo.png') }}"
+                            alt="iKarga logo"
+                            width="44"
+                            height="44"
+                            class="h-11 w-11 rounded-md bg-white p-0.5 object-contain"
+                        >
+                        <div>
+                            <p class="font-display text-base font-extrabold tracking-tight">iKarga</p>
+                            <p class="text-xs font-medium text-slate-300">Powered by USIntellix</p>
+                        </div>
+                    </div>
                     <p class="mt-3 text-xs leading-relaxed text-slate-400">
                         Real-Time Fuel Price Intelligence, Detour Savings &amp; Fleet Management Platform for the Philippines.
                     </p>

@@ -3,9 +3,13 @@
         <header class="border-b border-border-subtle bg-brand-navy text-white">
             <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
                 <div class="flex items-center gap-3">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-primary text-white">
-                        <x-lucide-landmark class="h-5 w-5" aria-hidden="true" />
-                    </span>
+                    <img
+                        src="{{ asset('images/ikarga-logo.png') }}"
+                        alt="iKarga logo"
+                        width="36"
+                        height="36"
+                        class="h-9 w-9 rounded-md bg-white p-0.5 object-contain"
+                    >
                     <div>
                         <h1 class="font-display text-lg font-bold">iKarga Institutional Pilot Analytics</h1>
                         <p class="text-xs text-slate-300">DOTr / LGU &amp; Transport Cooperative 30-, 60-, and 90-Day Evaluation (Zero Driver PII)</p>
