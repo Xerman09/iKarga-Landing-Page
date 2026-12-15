@@ -356,7 +356,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Document and verify automated encrypted off-site backups (`RPO <= 1h`, `RTO <= 4h`) and incident response playbook (aligned with NPC 72-hour breach reporting). *(Commit upon completion)*
 
-* [ ] Run `composer audit` and `npm audit` and resolve all high/critical vulnerabilities. *(Commit upon completion)*
+* [x] Run `composer audit` and `npm audit` and resolve all high/critical vulnerabilities. *(Commit upon completion)*
 
 #### 7.3 End-to-End (E2E) & Visual Regression Suite (Both Repos)
 
