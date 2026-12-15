@@ -23,8 +23,21 @@ docker compose -f docker-compose.prod.yml exec app php artisan view:cache
 docker compose -f docker-compose.prod.yml exec app php artisan ikarga:verify-backup-readiness
 ```
 
-## 3. Uptime Kuma & Health Monitoring
+## 3. Seed Live Philippine Stations & DOE Baselines
+
+```bash
+docker compose -f docker-compose.prod.yml exec app php artisan ikarga:import-doe-baselines database/seeders/data/doe_metro_manila_baseline.csv
+docker compose -f docker-compose.prod.yml exec app php artisan ikarga:sync-stations --lat=14.5995 --lng=120.9842 --radius=15000
+docker compose -f docker-compose.prod.yml exec app php artisan ikarga:go-live-check
+```
+
+## 4. Uptime Kuma & Health Monitoring
 
 - **Health Endpoint:** `GET https://ikarga.ph/api/health`
 - **Expected Response:** HTTP `200` JSON (`{"success": true}`) verifying PostgreSQL+PostGIS, Redis cache, and queue connectivity.
 - **Recommended Interval:** Every `60 seconds` with `3` retries before alerting `security@ikarga.ph`.
+
+## 5. Mobile APK Release Verification
+
+- **GitHub Actions Build:** https://github.com/Xerman09/iKarga-Mobile-App/actions
+- **Direct Release Download (`v1.0.0`):** https://github.com/Xerman09/iKarga-Mobile-App/releases/tag/v1.0.0
