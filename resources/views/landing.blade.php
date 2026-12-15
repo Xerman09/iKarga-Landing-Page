@@ -1,53 +1,53 @@
 <x-layouts.app title="iKarga — Powered by USIntellix | Fuel Price Intelligence &amp; Fleet Operations">
     <a
         href="#main-content"
-        class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-brand-primary focus:px-4 py-2 focus:text-sm focus:font-semibold focus:text-white"
+        class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-brand-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
     >
         Skip to main content
     </a>
 
-    {{-- USIntellix Enterprise Provenance Bar --}}
-    <div class="border-b border-white/10 bg-brand-navy text-xs text-slate-300">
+    {{-- Top USIntellix Global Enterprise Bar --}}
+    <div class="border-b border-white/10 bg-[#050F1F] text-xs text-slate-300">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1.5 px-4 py-2 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-                <span class="font-semibold text-white">USIntellix</span>
-                <span class="text-slate-400">|</span>
-                <span>Chicago, IL &amp; Las Piñas City, Philippines</span>
-                <span class="hidden text-slate-400 sm:inline">|</span>
-                <a href="https://usintellix.com" target="_blank" rel="noopener noreferrer" class="hidden text-slate-200 underline-offset-4 hover:text-white hover:underline sm:inline">usintellix.com</a>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <a href="https://usintellix.com" target="_blank" rel="noopener noreferrer" class="font-display font-bold tracking-tight text-white hover:text-brand-accent">USIntellix</a>
+                <span class="text-slate-600">/</span>
+                <span class="text-slate-300">Chicago, IL &amp; Las Piñas City, Philippines</span>
+                <span class="hidden text-slate-600 sm:inline">/</span>
+                <a href="mailto:iask@usintellix.com" class="hidden text-slate-300 hover:text-white sm:inline">iask@usintellix.com</a>
             </div>
-            <div class="flex items-center gap-4 font-numeric text-[11px] text-slate-200">
-                <span class="inline-flex items-center gap-1.5">
-                    <span class="h-1.5 w-1.5 rounded-full bg-status-savings" aria-hidden="true"></span>
-                    <span>DOE Sync: Tue 06:00 PHT</span>
+            <div class="flex items-center gap-4 font-numeric text-[11px] text-slate-300">
+                <span class="inline-flex items-center gap-1.5 text-emerald-400">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                    <span>DOE AUTO-SYNC · TUE 06:00 PHT</span>
                 </span>
-                <a href="/fleet" class="hidden hover:text-white hover:underline md:inline">Fleet Portal</a>
-                <a href="/pilot" class="hidden hover:text-white hover:underline md:inline">Pilot Workspace</a>
+                <a href="/fleet" class="hidden hover:text-white md:inline">Fleet Portal</a>
+                <a href="/pilot" class="hidden hover:text-white md:inline">Pilot</a>
             </div>
         </div>
     </div>
 
-    {{-- Main Navigation Header --}}
+    {{-- Sticky Enterprise Header (Seamless with Dark Navy Hero) --}}
     <header
         x-data="{ mobileOpen: false }"
-        class="sticky top-0 z-40 border-b border-border-subtle bg-bg-surface/95 backdrop-blur"
+        class="sticky top-0 z-40 border-b border-white/10 bg-brand-navy/95 text-white backdrop-blur"
     >
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-            <a href="/" class="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
-                <span class="flex h-9 w-9 items-center justify-center rounded-md bg-brand-navy text-white">
+            <a href="/" class="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
+                <span class="flex h-9 w-9 items-center justify-center rounded-md bg-brand-primary text-white">
                     <x-lucide-fuel class="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span class="flex flex-col leading-none">
-                    <span class="font-display text-lg font-extrabold tracking-tight text-text-primary">iKarga</span>
-                    <span class="mt-0.5 text-[11px] font-medium tracking-wide text-text-secondary">Powered by USIntellix</span>
+                    <span class="font-display text-lg font-extrabold tracking-tight text-white">iKarga</span>
+                    <span class="mt-0.5 text-[11px] font-medium tracking-wide text-slate-300">Powered by USIntellix</span>
                 </span>
             </a>
 
             <nav aria-label="Primary navigation" class="hidden items-center gap-7 md:flex">
-                <a href="#drivers" class="text-sm font-medium text-text-secondary transition-colors hover:text-text-primary">Price Engine</a>
-                <a href="#fleet-roi" class="text-sm font-medium text-text-secondary transition-colors hover:text-text-primary">Fleet ROI</a>
-                <a href="#partners" class="text-sm font-medium text-text-secondary transition-colors hover:text-text-primary">Station Partners</a>
-                <a href="#pilot" class="text-sm font-medium text-text-secondary transition-colors hover:text-text-primary">DOTr &amp; LGU Pilot</a>
+                <a href="#estimator" class="text-sm font-medium text-slate-300 transition-colors hover:text-white">Savings Calculator</a>
+                <a href="#drivers" class="text-sm font-medium text-slate-300 transition-colors hover:text-white">4-Tier Engine</a>
+                <a href="#fleet-roi" class="text-sm font-medium text-slate-300 transition-colors hover:text-white">Fleet ROI</a>
+                <a href="#partners" class="text-sm font-medium text-slate-300 transition-colors hover:text-white">Partners &amp; Pilot</a>
             </nav>
 
             <div class="flex items-center gap-2.5">
@@ -55,14 +55,14 @@
 
                 <a
                     href="/partner"
-                    class="hidden min-h-10 items-center justify-center rounded-md border border-border-subtle bg-bg-canvas px-3.5 py-2 text-sm font-semibold text-text-primary transition-colors hover:border-brand-primary hover:text-brand-primary sm:inline-flex"
+                    class="hidden min-h-10 items-center justify-center rounded-md border border-white/20 bg-white/5 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:border-brand-accent hover:bg-white/10 sm:inline-flex"
                 >
                     Partner Console
                 </a>
 
                 <a
                     href="#request-demo"
-                    class="hidden min-h-10 items-center justify-center rounded-md bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 sm:inline-flex"
+                    class="hidden min-h-10 items-center justify-center rounded-md bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-600 sm:inline-flex"
                 >
                     Book Demo
                 </a>
@@ -72,7 +72,7 @@
                     x-on:click="mobileOpen = !mobileOpen"
                     :aria-expanded="mobileOpen.toString()"
                     aria-label="Toggle navigation menu"
-                    class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border-subtle bg-bg-surface text-text-primary md:hidden"
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/20 bg-white/5 text-white md:hidden"
                 >
                     <x-lucide-menu x-show="!mobileOpen" class="h-5 w-5" aria-hidden="true" />
                     <x-lucide-x x-show="mobileOpen" x-cloak class="h-5 w-5" aria-hidden="true" />
@@ -84,15 +84,15 @@
             x-show="mobileOpen"
             x-cloak
             aria-label="Mobile navigation"
-            class="border-t border-border-subtle bg-bg-surface px-4 py-3 md:hidden"
+            class="border-t border-white/10 bg-[#081A33] px-4 py-3 md:hidden"
         >
             <div class="flex flex-col gap-1.5">
-                <a href="#drivers" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-text-primary hover:bg-brand-tint">Price Engine &amp; Drivers</a>
-                <a href="#fleet-roi" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-text-primary hover:bg-brand-tint">Fleet ROI Calculator</a>
-                <a href="#partners" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-text-primary hover:bg-brand-tint">Station Partners</a>
-                <a href="#pilot" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-text-primary hover:bg-brand-tint">DOTr &amp; LGU Pilot</a>
-                <a href="/partner" class="rounded-md px-3 py-2 text-sm font-semibold text-brand-primary hover:bg-brand-tint">Partner Console</a>
-                <a href="{{ $apkDownloadUrl }}" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-brand-primary bg-brand-tint px-4 py-2.5 text-sm font-semibold text-brand-primary">
+                <a href="#estimator" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10">Savings Calculator</a>
+                <a href="#drivers" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10">4-Tier Price Engine</a>
+                <a href="#fleet-roi" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10">Fleet ROI Calculator</a>
+                <a href="#partners" x-on:click="mobileOpen = false" class="rounded-md px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10">Station Partners &amp; Pilot</a>
+                <a href="/partner" class="rounded-md px-3 py-2 text-sm font-semibold text-brand-accent hover:bg-white/10">Partner Console</a>
+                <a href="{{ $apkDownloadUrl }}" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white">
                     <x-lucide-download class="h-4 w-4" aria-hidden="true" />
                     <span>Download Android App (APK)</span>
                 </a>
@@ -102,179 +102,120 @@
     </header>
 
     <main id="main-content" class="bg-bg-canvas text-text-primary">
-        {{-- 1. Editorial Enterprise Hero + Precision Savings Instrument --}}
-        <section aria-labelledby="hero-heading" class="border-b border-border-subtle bg-bg-surface">
-            <div class="mx-auto grid max-w-7xl grid-cols-1 items-start gap-12 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-20">
-                <div class="lg:col-span-7">
-                    <p class="border-l-2 border-brand-primary pl-3 font-numeric text-xs font-semibold uppercase tracking-[0.14em] text-brand-primary">
-                        Philippine Fuel Price Intelligence &amp; Fleet Control
-                    </p>
-
-                    <h1 id="hero-heading" class="mt-5 font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-text-primary sm:text-5xl">
-                        Stop overpaying at the pump. Verify real station prices before you detour.
-                    </h1>
-
-                    <p class="mt-6 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
-                        Built by <strong class="font-semibold text-text-primary">USIntellix</strong> for Philippine routes—combining Tier 1 station-published rates, OCR-verified price boards, and Tuesday 6:00 AM DOE baselines with round-trip detour fuel math.
-                    </p>
-
-                    <div class="mt-8 flex flex-wrap items-center gap-3">
-                        <a
-                            href="{{ $apkDownloadUrl }}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-brand-primary px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
-                        >
-                            <x-lucide-download class="h-4 w-4" aria-hidden="true" />
-                            <span>Download Android App (APK)</span>
-                        </a>
-                        <a
-                            href="#request-demo"
-                            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-border-subtle bg-bg-canvas px-5 py-3 text-sm font-semibold text-text-primary transition-colors hover:border-brand-primary hover:text-brand-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
-                        >
-                            <span>Book a Fleet or Pilot Demo</span>
-                            <x-lucide-arrow-right class="h-4 w-4" aria-hidden="true" />
-                        </a>
-                    </div>
-
-                    {{-- Metro Manila Corridor Benchmark Strip (Structured Telemetry, Zero Fluff) --}}
-                    <div class="mt-10 border-t border-border-subtle pt-6">
-                        <p class="font-numeric text-[11px] font-semibold uppercase tracking-[0.12em] text-text-secondary">
-                            Typical Metro Manila Diesel Spread (EDSA · C5 · Commonwealth)
+        {{-- 1. Full-Bleed USIntellix Dark Navy Architectural Hero + Live Corridor Telemetry Board --}}
+        <section aria-labelledby="hero-heading" class="bg-enterprise-grid relative overflow-hidden border-b border-white/10 bg-[#07172E] text-white">
+            <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+                <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+                    <div class="lg:col-span-7">
+                        <p class="border-l-2 border-brand-accent pl-3 font-numeric text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent">
+                            Smarter Fuel Intelligence by USIntellix
                         </p>
-                        <dl class="mt-4 grid grid-cols-1 gap-px overflow-hidden rounded-md border border-border-subtle bg-border-subtle sm:grid-cols-3">
-                            <div class="bg-bg-canvas p-4">
-                                <dt class="text-xs font-medium text-text-secondary">Verified Lowest vs. City Avg</dt>
-                                <dd class="mt-1 font-numeric text-xl font-bold text-status-savings">₱2.50–₱6.00 / L</dd>
-                            </div>
-                            <div class="bg-bg-canvas p-4">
-                                <dt class="text-xs font-medium text-text-secondary">Price Source Precedence</dt>
-                                <dd class="mt-1 font-kpi text-xl font-bold text-text-primary">4-Tier Audited</dd>
-                            </div>
-                            <div class="bg-bg-canvas p-4">
-                                <dt class="text-xs font-medium text-text-secondary">Weekly DOE Auto-Adjust</dt>
-                                <dd class="mt-1 font-numeric text-xl font-bold text-brand-primary">Tue 06:00 PHT</dd>
-                            </div>
-                        </dl>
-                    </div>
-                </div>
 
-                {{-- Precision Live Net Savings Estimator Instrument --}}
-                <div
-                    x-data="{
-                        litersPerRefill: 35,
-                        refillsPerWeek: 3,
-                        savingsPerLiter: 3.50,
-                        detourKm: 1.5,
-                        kmPerLiter: 10,
-                        pumpPrice: 56.50,
-                        get grossPerRefill() {
-                            return this.litersPerRefill * this.savingsPerLiter;
-                        },
-                        get detourCost() {
-                            return ((this.detourKm * 2) / Math.max(1, this.kmPerLiter)) * this.pumpPrice;
-                        },
-                        get netPerRefill() {
-                            return Math.max(0, this.grossPerRefill - this.detourCost);
-                        },
-                        get monthlyNet() {
-                            return this.netPerRefill * this.refillsPerWeek * 4.33;
-                        },
-                        get annualNet() {
-                            return this.monthlyNet * 12;
-                        },
-                        formatPhp(val) {
-                            return '₱' + Number(val).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                        }
-                    }"
-                    class="overflow-hidden rounded-lg border border-border-subtle bg-bg-canvas lg:col-span-5"
-                >
-                    <div class="flex items-center justify-between border-b border-white/10 bg-brand-navy px-5 py-3.5 text-white">
-                        <div>
-                            <h2 class="font-display text-sm font-bold tracking-tight">Live Net Savings Estimator</h2>
-                            <p class="mt-0.5 text-[11px] text-slate-300">Gross pump spread minus round-trip detour burn</p>
+                        <h1 id="hero-heading" class="mt-5 font-display text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
+                            Real pump prices.<br>
+                            <span class="text-brand-accent">Zero wasted detours.</span>
+                        </h1>
+
+                        <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                            iKarga gives Philippine drivers, PUV cooperatives, and commercial fleets verified station pricing, round-trip detour savings math, and audit-grade fuel governance—engineered by USIntellix.
+                        </p>
+
+                        <div class="mt-9 flex flex-wrap items-center gap-3.5">
+                            <a
+                                href="{{ $apkDownloadUrl }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md bg-emerald-500 px-6 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                            >
+                                <x-lucide-download class="h-4 w-4" aria-hidden="true" />
+                                <span>Download Android App (APK)</span>
+                            </a>
+
+                            <a
+                                href="#request-demo"
+                                class="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                            >
+                                <span>Book a Fleet or Pilot Demo</span>
+                                <x-lucide-arrow-right class="h-4 w-4" aria-hidden="true" />
+                            </a>
                         </div>
-                        <span class="font-numeric text-[11px] font-semibold uppercase tracking-wider text-brand-accent">PHP / L</span>
+
+                        <div class="mt-10 grid grid-cols-3 gap-6 border-t border-white/10 pt-6">
+                            <div>
+                                <p class="font-numeric text-2xl font-bold text-white">4-Tier</p>
+                                <p class="mt-1 text-xs text-slate-400">Verified Price Resolution</p>
+                            </div>
+                            <div>
+                                <p class="font-numeric text-2xl font-bold text-emerald-400">₱2.50–6.00</p>
+                                <p class="mt-1 text-xs text-slate-400">Metro Manila Spread / L</p>
+                            </div>
+                            <div>
+                                <p class="font-numeric text-2xl font-bold text-brand-accent">RA 10173</p>
+                                <p class="mt-1 text-xs text-slate-400">NPC &amp; Audit Compliant</p>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="space-y-4 p-5">
-                        <div class="grid grid-cols-2 gap-4">
-                            <div>
-                                <label for="est-liters" class="block text-xs font-medium text-text-secondary">Refill Volume (L)</label>
-                                <input
-                                    id="est-liters"
-                                    type="number"
-                                    min="5"
-                                    max="300"
-                                    step="1"
-                                    x-model.number="litersPerRefill"
-                                    class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-surface px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
-                                >
+                    {{-- Live-Style Metro Manila Corridor Telemetry Table (Authentic Product Preview) --}}
+                    <div class="lg:col-span-5">
+                        <div class="overflow-hidden rounded-lg border border-white/15 bg-[#0B1E3B] shadow-2xl">
+                            <div class="flex items-center justify-between border-b border-white/10 bg-[#061224] px-4 py-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                                    <span class="font-numeric text-xs font-semibold uppercase tracking-wider text-slate-200">Metro Manila Diesel Feed</span>
+                                </div>
+                                <span class="font-numeric text-[11px] text-slate-400">35L Refill · 10 km/L</span>
                             </div>
-                            <div>
-                                <label for="est-refills" class="block text-xs font-medium text-text-secondary">Refills / Week</label>
-                                <input
-                                    id="est-refills"
-                                    type="number"
-                                    min="1"
-                                    max="14"
-                                    step="1"
-                                    x-model.number="refillsPerWeek"
-                                    class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-surface px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
-                                >
-                            </div>
-                        </div>
 
-                        <div class="grid grid-cols-2 gap-4">
-                            <div>
-                                <label for="est-spread" class="block text-xs font-medium text-text-secondary">Price Spread (₱/L)</label>
-                                <input
-                                    id="est-spread"
-                                    type="number"
-                                    min="0.5"
-                                    max="12"
-                                    step="0.25"
-                                    x-model.number="savingsPerLiter"
-                                    class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-surface px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
-                                >
-                            </div>
-                            <div>
-                                <label for="est-detour" class="block text-xs font-medium text-text-secondary">One-Way Detour (km)</label>
-                                <input
-                                    id="est-detour"
-                                    type="number"
-                                    min="0"
-                                    max="20"
-                                    step="0.5"
-                                    x-model.number="detourKm"
-                                    class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-surface px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
-                                >
-                            </div>
-                        </div>
+                            <div class="divide-y divide-white/10 text-xs">
+                                <div class="flex items-center justify-between bg-emerald-500/10 px-4 py-3.5">
+                                    <div>
+                                        <p class="font-display text-sm font-bold text-white">Cleanfuel C5 Pasig</p>
+                                        <p class="mt-0.5 font-numeric text-[11px] text-emerald-400">TIER 1 PARTNER · +0.6 km detour</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="font-numeric text-base font-bold text-white">₱54.10<span class="text-xs font-normal text-slate-400">/L</span></p>
+                                        <p class="font-numeric text-[11px] font-semibold text-emerald-400">Net +₱119.50</p>
+                                    </div>
+                                </div>
 
-                        <dl class="divide-y divide-border-subtle rounded-md border border-border-subtle bg-bg-surface">
-                            <div class="flex items-center justify-between px-4 py-2.5 text-xs">
-                                <dt class="text-text-secondary">Gross Pump Savings / Refill</dt>
-                                <dd class="font-numeric font-semibold text-text-primary" x-text="formatPhp(grossPerRefill)"></dd>
-                            </div>
-                            <div class="flex items-center justify-between px-4 py-2.5 text-xs">
-                                <dt class="text-text-secondary">Round-Trip Detour Fuel Burn</dt>
-                                <dd class="font-numeric font-semibold text-status-alert" x-text="'-' + formatPhp(detourCost)"></dd>
-                            </div>
-                            <div class="flex items-center justify-between bg-brand-tint/60 px-4 py-3 text-sm">
-                                <dt class="font-semibold text-text-primary">Net Savings / Refill</dt>
-                                <dd class="font-numeric text-base font-bold text-status-savings" x-text="formatPhp(netPerRefill)"></dd>
-                            </div>
-                        </dl>
+                                <div class="flex items-center justify-between px-4 py-3.5">
+                                    <div>
+                                        <p class="font-display text-sm font-semibold text-slate-100">Unioil Commonwealth QC</p>
+                                        <p class="mt-0.5 font-numeric text-[11px] text-brand-accent">TIER 2 OCR VERIFIED · +1.1 km</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="font-numeric text-base font-bold text-slate-100">₱54.85<span class="text-xs font-normal text-slate-400">/L</span></p>
+                                        <p class="font-numeric text-[11px] font-semibold text-emerald-400">Net +₱86.20</p>
+                                    </div>
+                                </div>
 
-                        <div class="grid grid-cols-2 gap-3 pt-1">
-                            <div class="rounded-md border border-border-subtle bg-bg-surface p-3">
-                                <p class="text-[11px] font-medium text-text-secondary">Estimated Monthly Net</p>
-                                <p class="mt-1 font-numeric text-lg font-bold text-brand-primary" x-text="formatPhp(monthlyNet)"></p>
+                                <div class="flex items-center justify-between px-4 py-3.5">
+                                    <div>
+                                        <p class="font-display text-sm font-semibold text-slate-100">Seaoil Ortigas Ave</p>
+                                        <p class="mt-0.5 font-numeric text-[11px] text-slate-400">TIER 1 PARTNER · +0.4 km</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="font-numeric text-base font-bold text-slate-100">₱55.40<span class="text-xs font-normal text-slate-400">/L</span></p>
+                                        <p class="font-numeric text-[11px] font-semibold text-emerald-400">Net +₱75.80</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between px-4 py-3.5 opacity-80">
+                                    <div>
+                                        <p class="font-display text-sm font-semibold text-slate-200">City DOE Baseline Average</p>
+                                        <p class="mt-0.5 font-numeric text-[11px] text-amber-400">TIER 4 DOE PREVAILING</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="font-numeric text-base font-bold text-slate-300">₱57.90<span class="text-xs font-normal text-slate-400">/L</span></p>
+                                        <p class="font-numeric text-[11px] text-slate-400">Benchmark</p>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="rounded-md border border-border-subtle bg-bg-surface p-3">
-                                <p class="text-[11px] font-medium text-text-secondary">Estimated Annual Net</p>
-                                <p class="mt-1 font-numeric text-lg font-bold text-status-savings" x-text="formatPhp(annualNet)"></p>
+
+                            <div class="flex items-center justify-between border-t border-white/10 bg-[#061224] px-4 py-2.5 font-numeric text-[11px] text-slate-400">
+                                <span>PostGIS ST_DWithin · Local Cache</span>
+                                <span class="text-emerald-400">Offline Ready</span>
                             </div>
                         </div>
                     </div>
@@ -282,89 +223,168 @@
             </div>
         </section>
 
-        {{-- 2. Section 01 — 4-Tier Price Engine & Driver Operations (Hairline Editorial Grid, Zero Slop Cards) --}}
-        <section id="drivers" aria-labelledby="drivers-heading" class="border-b border-border-subtle py-16 lg:py-20">
+        {{-- 2. Section 01 — Interactive Live Net Savings Estimator & 4-Tier Engine --}}
+        <section id="estimator" aria-labelledby="estimator-heading" class="border-b border-border-subtle bg-bg-surface py-16 lg:py-20">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
-                    <div class="lg:col-span-5">
-                        <p class="font-numeric text-xs font-semibold uppercase tracking-[0.14em] text-brand-primary">01 / Price Resolution Engine</p>
-                        <h2 id="drivers-heading" class="mt-3 font-display text-2xl font-extrabold tracking-tight text-text-primary sm:text-3xl">
-                            Every pump price carries a verifiable source and freshness timestamp.
+                <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+                    <div id="drivers" class="lg:col-span-6">
+                        <p class="font-numeric text-xs font-semibold uppercase tracking-[0.14em] text-brand-primary">01 / Transparent Price Resolution</p>
+                        <h2 id="estimator-heading" class="mt-3 font-display text-2xl font-extrabold tracking-tight text-text-primary sm:text-3xl">
+                            Never chase a cheap pump that costs more to reach.
                         </h2>
                         <p class="mt-4 text-sm leading-relaxed text-text-secondary">
-                            No unverified crowdsourced noise. iKarga resolves station prices through a strict 4-tier hierarchy and automatically quarantines outlier reports deviating beyond DOE city baselines.
+                            Every station listing displays its exact verification tier, freshness timestamp, and true peso savings after deducting round-trip detour fuel burn. Outlier reports deviating beyond DOE baselines are automatically quarantined.
                         </p>
 
                         <ol class="mt-8 divide-y divide-border-subtle border-y border-border-subtle">
-                            <li class="flex items-start justify-between gap-4 py-3.5">
+                            <li class="flex items-center justify-between gap-4 py-3.5">
                                 <div>
                                     <p class="font-display text-sm font-bold text-text-primary">Tier 1 — Partner Verified</p>
-                                    <p class="mt-0.5 text-xs text-text-secondary">Published directly by station staff with audit trail</p>
+                                    <p class="text-xs text-text-secondary">Direct station staff updates with hash-chained audit logs</p>
                                 </div>
-                                <span class="shrink-0 font-numeric text-xs font-semibold text-status-savings">LIVE</span>
+                                <span class="font-numeric text-xs font-semibold text-status-savings">LIVE</span>
                             </li>
-                            <li class="flex items-start justify-between gap-4 py-3.5">
+                            <li class="flex items-center justify-between gap-4 py-3.5">
                                 <div>
-                                    <p class="font-display text-sm font-bold text-text-primary">Tier 2 — OCR &amp; Driver Verified</p>
-                                    <p class="mt-0.5 text-xs text-text-secondary">Gemini vision price-board extraction with sanity guardrails</p>
+                                    <p class="font-display text-sm font-bold text-text-primary">Tier 2 — Gemini OCR &amp; Driver Verified</p>
+                                    <p class="text-xs text-text-secondary">EXIF-stripped price board capture with DOE sanity guardrails</p>
                                 </div>
-                                <span class="shrink-0 font-numeric text-xs font-semibold text-brand-primary">EXIF-STRIPPED</span>
+                                <span class="font-numeric text-xs font-semibold text-brand-primary">OCR</span>
                             </li>
-                            <li class="flex items-start justify-between gap-4 py-3.5">
+                            <li class="flex items-center justify-between gap-4 py-3.5">
                                 <div>
-                                    <p class="font-display text-sm font-bold text-text-primary">Tier 3 — Google Places Cache</p>
-                                    <p class="mt-0.5 text-xs text-text-secondary">Opportunistic station pricing served from local PostGIS</p>
+                                    <p class="font-display text-sm font-bold text-text-primary">Tier 3 — Local PostGIS Places Cache</p>
+                                    <p class="text-xs text-text-secondary">Zero client-side Google Places billing on map pans</p>
                                 </div>
-                                <span class="shrink-0 font-numeric text-xs font-semibold text-text-secondary">CACHED</span>
+                                <span class="font-numeric text-xs font-semibold text-text-secondary">CACHED</span>
                             </li>
-                            <li class="flex items-start justify-between gap-4 py-3.5">
+                            <li class="flex items-center justify-between gap-4 py-3.5">
                                 <div>
-                                    <p class="font-display text-sm font-bold text-text-primary">Tier 4 — DOE Tuesday Delta</p>
-                                    <p class="mt-0.5 text-xs text-text-secondary">Automated 6:00 AM PHT weekly oil adjustment fallback</p>
+                                    <p class="font-display text-sm font-bold text-text-primary">Tier 4 — Tuesday 6:00 AM DOE Delta</p>
+                                    <p class="text-xs text-text-secondary">Automated weekly oil hike/rollback adjustment in Asia/Manila</p>
                                 </div>
-                                <span class="shrink-0 font-numeric text-xs font-semibold text-status-alert">ESTIMATED</span>
+                                <span class="font-numeric text-xs font-semibold text-status-alert">AUTO</span>
                             </li>
                         </ol>
                     </div>
 
-                    <div class="lg:col-span-7">
-                        <div class="divide-y divide-border-subtle rounded-lg border border-border-subtle bg-bg-surface">
-                            <div class="grid grid-cols-1 gap-4 p-6 sm:grid-cols-12">
-                                <div class="sm:col-span-4">
-                                    <p class="font-numeric text-xs font-semibold text-brand-accent">DETOUR MATH</p>
-                                    <h3 class="mt-1 font-display text-base font-bold text-text-primary">Net Savings Ranking</h3>
+                    {{-- Live Net Savings Estimator --}}
+                    <div
+                        x-data="{
+                            litersPerRefill: 35,
+                            refillsPerWeek: 3,
+                            savingsPerLiter: 3.50,
+                            detourKm: 1.5,
+                            kmPerLiter: 10,
+                            pumpPrice: 56.50,
+                            get grossPerRefill() {
+                                return this.litersPerRefill * this.savingsPerLiter;
+                            },
+                            get detourCost() {
+                                return ((this.detourKm * 2) / Math.max(1, this.kmPerLiter)) * this.pumpPrice;
+                            },
+                            get netPerRefill() {
+                                return Math.max(0, this.grossPerRefill - this.detourCost);
+                            },
+                            get monthlyNet() {
+                                return this.netPerRefill * this.refillsPerWeek * 4.33;
+                            },
+                            get annualNet() {
+                                return this.monthlyNet * 12;
+                            },
+                            formatPhp(val) {
+                                return '₱' + Number(val).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                            }
+                        }"
+                        class="overflow-hidden rounded-lg border border-border-subtle bg-bg-canvas lg:col-span-6"
+                    >
+                        <div class="flex items-center justify-between border-b border-border-subtle bg-bg-surface px-5 py-4">
+                            <div>
+                                <h3 class="font-display text-base font-bold text-text-primary">Live Net Savings Estimator</h3>
+                                <p class="text-xs text-text-secondary">Test real detour math for your daily route</p>
+                            </div>
+                            <span class="font-numeric text-xs font-semibold text-brand-primary">PHP / L</span>
+                        </div>
+
+                        <div class="space-y-4 p-5">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label for="est-liters" class="block text-xs font-medium text-text-secondary">Refill Volume (L)</label>
+                                    <input
+                                        id="est-liters"
+                                        type="number"
+                                        min="5"
+                                        max="300"
+                                        step="1"
+                                        x-model.number="litersPerRefill"
+                                        class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-surface px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
+                                    >
                                 </div>
-                                <p class="text-sm leading-relaxed text-text-secondary sm:col-span-8">
-                                    Ranks nearby stations by actual peso savings after deducting round-trip fuel burn based on your tank refill volume and vehicle efficiency—preventing costly detours for marginal pump discounts.
-                                </p>
+                                <div>
+                                    <label for="est-refills" class="block text-xs font-medium text-text-secondary">Refills / Week</label>
+                                    <input
+                                        id="est-refills"
+                                        type="number"
+                                        min="1"
+                                        max="14"
+                                        step="1"
+                                        x-model.number="refillsPerWeek"
+                                        class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-surface px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
+                                    >
+                                </div>
                             </div>
 
-                            <div class="grid grid-cols-1 gap-4 p-6 sm:grid-cols-12">
-                                <div class="sm:col-span-4">
-                                    <p class="font-numeric text-xs font-semibold text-brand-accent">OFFLINE RESILIENCE</p>
-                                    <h3 class="mt-1 font-display text-base font-bold text-text-primary">Corridor Cache &amp; Sync</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label for="est-spread" class="block text-xs font-medium text-text-secondary">Price Spread (₱/L)</label>
+                                    <input
+                                        id="est-spread"
+                                        type="number"
+                                        min="0.5"
+                                        max="12"
+                                        step="0.25"
+                                        x-model.number="savingsPerLiter"
+                                        class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-surface px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
+                                    >
                                 </div>
-                                <p class="text-sm leading-relaxed text-text-secondary sm:col-span-8">
-                                    Caches regular jeepney, TNVS, and delivery routes on-device so drivers can read station prices in dead zones. Offline refuel logs and price-board photos queue locally and sync automatically with idempotency keys.
-                                </p>
+                                <div>
+                                    <label for="est-detour" class="block text-xs font-medium text-text-secondary">One-Way Detour (km)</label>
+                                    <input
+                                        id="est-detour"
+                                        type="number"
+                                        min="0"
+                                        max="20"
+                                        step="0.5"
+                                        x-model.number="detourKm"
+                                        class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-surface px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
+                                    >
+                                </div>
                             </div>
 
-                            <div class="grid grid-cols-1 gap-4 p-6 sm:grid-cols-12">
-                                <div class="sm:col-span-4">
-                                    <p class="font-numeric text-xs font-semibold text-brand-accent">PRICE ADVISORIES</p>
-                                    <h3 class="mt-1 font-display text-base font-bold text-text-primary">Tuesday 6:00 AM Alerts</h3>
+                            <dl class="divide-y divide-border-subtle rounded-md border border-border-subtle bg-bg-surface">
+                                <div class="flex items-center justify-between px-4 py-2.5 text-xs">
+                                    <dt class="text-text-secondary">Gross Pump Savings / Refill</dt>
+                                    <dd class="font-numeric font-semibold text-text-primary" x-text="formatPhp(grossPerRefill)"></dd>
                                 </div>
-                                <p class="text-sm leading-relaxed text-text-secondary sm:col-span-8">
-                                    Push notifications warn drivers ahead of weekly Philippine oil price hikes or rollbacks so full-tank refills are timed before Tuesday morning adjustments take effect.
-                                </p>
-                            </div>
+                                <div class="flex items-center justify-between px-4 py-2.5 text-xs">
+                                    <dt class="text-text-secondary">Round-Trip Detour Fuel Burn</dt>
+                                    <dd class="font-numeric font-semibold text-status-alert" x-text="'-' + formatPhp(detourCost)"></dd>
+                                </div>
+                                <div class="flex items-center justify-between bg-brand-tint/60 px-4 py-3 text-sm">
+                                    <dt class="font-semibold text-text-primary">Net Savings / Refill</dt>
+                                    <dd class="font-numeric text-base font-bold text-status-savings" x-text="formatPhp(netPerRefill)"></dd>
+                                </div>
+                            </dl>
 
-                            <div class="flex flex-wrap items-center justify-between gap-4 bg-bg-canvas px-6 py-4">
-                                <p class="text-xs font-medium text-text-secondary">Free for PUV drivers, TNVS, and delivery riders · Android `arm64-v8a` optimized</p>
-                                <a href="{{ $apkDownloadUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-primary underline-offset-4 hover:underline">
-                                    <x-lucide-download class="h-3.5 w-3.5" aria-hidden="true" />
-                                    <span>Get Android APK v1.0.0</span>
-                                </a>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="rounded-md border border-border-subtle bg-bg-surface p-3.5">
+                                    <p class="text-[11px] font-medium text-text-secondary">Estimated Monthly Net</p>
+                                    <p class="mt-1 font-numeric text-lg font-bold text-brand-primary" x-text="formatPhp(monthlyNet)"></p>
+                                </div>
+                                <div class="rounded-md border border-border-subtle bg-bg-surface p-3.5">
+                                    <p class="text-[11px] font-medium text-text-secondary">Estimated Annual Net</p>
+                                    <p class="mt-1 font-numeric text-lg font-bold text-status-savings" x-text="formatPhp(annualNet)"></p>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -372,35 +392,31 @@
             </div>
         </section>
 
-        {{-- 3. Section 02 — B2B Fleet Operator ROI Calculator (USIntellix Navy Enterprise Band) --}}
-        <section id="fleet-roi" aria-labelledby="fleet-roi-heading" class="border-b border-white/10 bg-brand-navy py-16 text-white lg:py-20">
+        {{-- 3. Section 02 — B2B Fleet Operator ROI Calculator --}}
+        <section id="fleet-roi" aria-labelledby="fleet-roi-heading" class="border-b border-border-subtle bg-bg-canvas py-16 lg:py-20">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
                     <div class="lg:col-span-5">
-                        <p class="font-numeric text-xs font-semibold uppercase tracking-[0.14em] text-brand-accent">02 / B2B Fleet Operations</p>
-                        <h2 id="fleet-roi-heading" class="mt-3 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                        <p class="font-numeric text-xs font-semibold uppercase tracking-[0.14em] text-brand-primary">02 / B2B Fleet Governance</p>
+                        <h2 id="fleet-roi-heading" class="mt-3 font-display text-2xl font-extrabold tracking-tight text-text-primary sm:text-3xl">
                             Fleet Operator ROI Calculator (1 to 500+ Vehicles)
                         </h2>
-                        <p class="mt-4 text-sm leading-relaxed text-slate-300">
-                            Control fuel leakage across logistics vans, trucks, and PUV cooperatives. Pin whitelisted corridor stations, enforce MFA + tenant isolation, disburse idempotent fuel allowances, and export weekly CSV/PDF audit trails.
+                        <p class="mt-4 text-sm leading-relaxed text-text-secondary">
+                            Eliminate off-route fuel spend and unverified receipts across vans, trucks, and PUV franchises. Built with mandatory MFA, PostgreSQL Row-Level Security, and idempotent allowance ledgers.
                         </p>
 
-                        <ul class="mt-8 space-y-3 border-t border-white/10 pt-6 text-sm text-slate-200">
-                            <li class="flex items-start gap-3">
+                        <ul class="mt-7 space-y-3 border-t border-border-subtle pt-6 text-sm text-text-secondary">
+                            <li class="flex items-start gap-2.5">
                                 <x-lucide-check class="mt-0.5 h-4 w-4 shrink-0 text-status-savings" aria-hidden="true" />
-                                <span>Route corridor station whitelisting pushed directly to driver apps</span>
+                                <span>Pin approved corridor stations straight to driver mobile apps</span>
                             </li>
-                            <li class="flex items-start gap-3">
+                            <li class="flex items-start gap-2.5">
                                 <x-lucide-check class="mt-0.5 h-4 w-4 shrink-0 text-status-savings" aria-hidden="true" />
-                                <span>Automated anomaly flags for off-route stops, rapid refuels, and km/L drops</span>
+                                <span>Automatic anomaly flags for off-route stops, rapid refuels, and km/L drops</span>
                             </li>
-                            <li class="flex items-start gap-3">
+                            <li class="flex items-start gap-2.5">
                                 <x-lucide-check class="mt-0.5 h-4 w-4 shrink-0 text-status-savings" aria-hidden="true" />
-                                <span>Idempotent allowance disbursement &amp; receipt liquidation ledgers</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <x-lucide-check class="mt-0.5 h-4 w-4 shrink-0 text-status-savings" aria-hidden="true" />
-                                <span>Constant-query multi-vehicle dashboard built for 10 to 500+ units</span>
+                                <span>Exportable weekly &amp; monthly CSV and PDF financial audit reports</span>
                             </li>
                         </ul>
                     </div>
@@ -426,13 +442,18 @@
                                 return Number(val).toLocaleString('en-PH');
                             }
                         }"
-                        class="rounded-lg border border-white/15 bg-white/5 p-6 sm:p-8 lg:col-span-7"
+                        class="overflow-hidden rounded-lg border border-border-subtle bg-bg-surface lg:col-span-7"
                     >
-                        <div class="space-y-6">
+                        <div class="bg-brand-navy px-6 py-5 text-white">
+                            <p class="font-numeric text-[11px] font-semibold uppercase tracking-wider text-slate-300">Projected Annual Fleet Fuel Savings</p>
+                            <p class="mt-1 font-numeric text-3xl font-extrabold text-emerald-400 sm:text-4xl" x-text="formatPhp(annualSavings)"></p>
+                        </div>
+
+                        <div class="space-y-6 p-6">
                             <div>
                                 <div class="flex items-center justify-between text-sm">
-                                    <label for="roi-vehicles" class="font-medium text-slate-200">Active Fleet Vehicles</label>
-                                    <span class="font-numeric text-base font-bold text-white" x-text="vehicles + ' units'"></span>
+                                    <label for="roi-vehicles" class="font-semibold text-text-primary">Active Fleet Vehicles</label>
+                                    <span class="font-numeric text-base font-bold text-brand-primary" x-text="vehicles + ' units'"></span>
                                 </div>
                                 <input
                                     id="roi-vehicles"
@@ -441,9 +462,9 @@
                                     max="500"
                                     step="1"
                                     x-model.number="vehicles"
-                                    class="mt-2.5 h-2 w-full cursor-pointer accent-brand-accent"
+                                    class="mt-2.5 h-2 w-full cursor-pointer accent-brand-primary"
                                 >
-                                <div class="mt-1 flex justify-between font-numeric text-[11px] text-slate-400">
+                                <div class="mt-1 flex justify-between font-numeric text-[11px] text-text-secondary">
                                     <span>1 unit</span>
                                     <span>250 units</span>
                                     <span>500+ units</span>
@@ -452,7 +473,7 @@
 
                             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 <div>
-                                    <label for="roi-liters" class="block text-xs font-medium text-slate-300">Avg. Liters / Vehicle / Month</label>
+                                    <label for="roi-liters" class="block text-xs font-medium text-text-secondary">Avg. Liters / Vehicle / Month</label>
                                     <input
                                         id="roi-liters"
                                         type="number"
@@ -460,11 +481,11 @@
                                         max="5000"
                                         step="10"
                                         x-model.number="litersPerVehicleMonth"
-                                        class="mt-1.5 min-h-11 w-full rounded-md border border-white/20 bg-brand-navy px-3 py-2 font-numeric text-sm font-semibold text-white focus:border-brand-accent focus:outline-none"
+                                        class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-canvas px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
                                     >
                                 </div>
                                 <div>
-                                    <label for="roi-spread" class="block text-xs font-medium text-slate-300">Target Savings (₱ / Liter)</label>
+                                    <label for="roi-spread" class="block text-xs font-medium text-text-secondary">Target Savings (₱ / Liter)</label>
                                     <input
                                         id="roi-spread"
                                         type="number"
@@ -472,23 +493,19 @@
                                         max="10"
                                         step="0.25"
                                         x-model.number="savingsPerLiter"
-                                        class="mt-1.5 min-h-11 w-full rounded-md border border-white/20 bg-brand-navy px-3 py-2 font-numeric text-sm font-semibold text-white focus:border-brand-accent focus:outline-none"
+                                        class="mt-1.5 min-h-11 w-full rounded-md border border-border-subtle bg-bg-canvas px-3 py-2 font-numeric text-sm font-semibold text-text-primary focus:border-brand-primary focus:outline-none"
                                     >
                                 </div>
                             </div>
 
-                            <dl class="grid grid-cols-1 gap-px overflow-hidden rounded-md border border-white/15 bg-white/15 sm:grid-cols-3">
-                                <div class="bg-brand-navy p-4">
-                                    <dt class="text-xs text-slate-300">Monthly Volume</dt>
-                                    <dd class="mt-1 font-numeric text-lg font-bold text-white" x-text="formatNum(monthlyLiters) + ' L'"></dd>
+                            <dl class="grid grid-cols-1 gap-4 border-t border-border-subtle pt-5 sm:grid-cols-2">
+                                <div>
+                                    <dt class="text-xs text-text-secondary">Monthly Fuel Volume</dt>
+                                    <dd class="mt-1 font-numeric text-lg font-bold text-text-primary" x-text="formatNum(monthlyLiters) + ' L'"></dd>
                                 </div>
-                                <div class="bg-brand-navy p-4">
-                                    <dt class="text-xs text-slate-300">Monthly Fleet Savings</dt>
-                                    <dd class="mt-1 font-numeric text-lg font-bold text-brand-accent" x-text="formatPhp(monthlySavings)"></dd>
-                                </div>
-                                <div class="bg-brand-navy p-4">
-                                    <dt class="text-xs text-slate-300">Annual Fleet Savings</dt>
-                                    <dd class="mt-1 font-numeric text-lg font-bold text-status-savings" x-text="formatPhp(annualSavings)"></dd>
+                                <div>
+                                    <dt class="text-xs text-text-secondary">Estimated Monthly Savings</dt>
+                                    <dd class="mt-1 font-numeric text-lg font-bold text-brand-primary" x-text="formatPhp(monthlySavings)"></dd>
                                 </div>
                             </dl>
                         </div>
@@ -497,16 +514,16 @@
             </div>
         </section>
 
-        {{-- 4. Section 03 — Station Partners & DOTr / LGU Institutional Pilot (Architectural Split) --}}
+        {{-- 4. Section 03 — Station Partner Program & DOTr / LGU Institutional Pilot --}}
         <section id="partners" aria-label="Station Partners and Institutional Pilots" class="border-b border-border-subtle bg-bg-surface">
             <div class="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-border-subtle lg:grid-cols-2 lg:divide-x lg:divide-y-0">
                 <article class="px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
                     <p class="font-numeric text-xs font-semibold uppercase tracking-[0.14em] text-brand-primary">03A / Station Partner Program</p>
                     <h2 class="mt-3 font-display text-2xl font-extrabold tracking-tight text-text-primary">
-                        Publish verified Tier 1 pump prices and attract high-volume fleets.
+                        Publish verified Tier 1 pump prices and win recurring fleet volume.
                     </h2>
                     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
-                        Fuel station operators update all five grades in real time from the Partner Console, launch targeted PUV cooperative rebates, and benchmark against anonymized min/avg/max neighbor prices within 3–5 km.
+                        Station staff publish real-time rates across all five fuel grades, launch targeted PUV cooperative rebates, and benchmark against anonymized min/avg/max neighbor prices within a 3–5 km radius.
                     </p>
                     <div class="mt-7">
                         <a
@@ -522,10 +539,10 @@
                 <article id="pilot" class="px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
                     <p class="font-numeric text-xs font-semibold uppercase tracking-[0.14em] text-brand-accent">03B / DOTr &amp; LGU Institutional Pilot</p>
                     <h2 class="mt-3 font-display text-2xl font-extrabold tracking-tight text-text-primary">
-                        Structured 30-, 60-, and 90-day transport cooperative &amp; regional pilots.
+                        Structured 30-, 60-, and 90-day cooperative &amp; regional evaluations.
                     </h2>
                     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
-                        Built for DOTr, LGUs, and transport cooperatives requiring verifiable fuel cost relief. Includes anonymized regional price transparency heatmaps, corridor spread analytics, and full RA 10173 compliance with zero driver PII exposed.
+                        Built for DOTr, LGUs, and transport cooperatives requiring auditable fuel cost relief. Includes anonymized regional price transparency heatmaps, corridor spread metrics, and full RA 10173 compliance.
                     </p>
                     <div class="mt-7">
                         <a
@@ -540,7 +557,7 @@
             </div>
         </section>
 
-        {{-- 5. Section 04 — Partner / Demo Request Form + USIntellix Direct Contact --}}
+        {{-- 5. Section 04 — Enterprise Onboarding & Demo Request --}}
         <section id="request-demo" aria-labelledby="demo-heading" class="py-16 lg:py-20">
             <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
                 <div class="lg:col-span-5">
@@ -549,7 +566,7 @@
                         Request a Fleet, Station Partner, or Institutional Pilot Demo
                     </h2>
                     <p class="mt-4 text-sm leading-relaxed text-text-secondary">
-                        Work directly with the USIntellix engineering and onboarding team to configure your fleet corridors, partner stations, or 30/60/90-day institutional pilot.
+                        Speak directly with the USIntellix engineering and onboarding team to configure your fleet corridors, partner stations, or institutional pilot workspace.
                     </p>
 
                     <dl class="mt-8 divide-y divide-border-subtle border-y border-border-subtle text-sm">
@@ -562,7 +579,7 @@
                             <dd class="mt-1 font-medium text-text-primary">Chicago, Illinois, USA</dd>
                         </div>
                         <div class="py-4">
-                            <dt class="font-numeric text-[11px] font-semibold uppercase tracking-wider text-text-secondary">Direct Inquiries &amp; DPO</dt>
+                            <dt class="font-numeric text-[11px] font-semibold uppercase tracking-wider text-text-secondary">Direct Contact &amp; DPO</dt>
                             <dd class="mt-1 space-y-1 text-text-secondary">
                                 <p>General: <a href="mailto:iask@usintellix.com" class="font-semibold text-brand-primary hover:underline">iask@usintellix.com</a></p>
                                 <p>RA 10173 DPO: <a href="mailto:dpo@ikarga.ph" class="font-semibold text-brand-primary hover:underline">dpo@ikarga.ph</a></p>
@@ -722,13 +739,13 @@
     </main>
 
     {{-- Enterprise USIntellix Footer --}}
-    <footer class="border-t border-white/10 bg-brand-navy text-white">
+    <footer class="border-t border-white/10 bg-[#050F1F] text-white">
         <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 gap-8 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-4">
                 <div>
                     <p class="font-display text-base font-extrabold tracking-tight">iKarga</p>
                     <p class="mt-1 text-xs font-medium text-slate-300">Powered by USIntellix</p>
-                    <p class="mt-3 text-xs leading-relaxed text-slate-300">
+                    <p class="mt-3 text-xs leading-relaxed text-slate-400">
                         Real-Time Fuel Price Intelligence, Detour Savings &amp; Fleet Management Platform for the Philippines.
                     </p>
                 </div>
@@ -736,7 +753,7 @@
                 <div>
                     <p class="font-numeric text-[11px] font-semibold uppercase tracking-wider text-slate-400">Platform Portals</p>
                     <ul class="mt-3 space-y-2 text-xs text-slate-200">
-                        <li><a href="{{ $apkDownloadUrl }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:underline">Download Android APK (v1.0.0)</a></li>
+                        <li><a href="{{ $apkDownloadUrl }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-emerald-400 hover:underline">Download Android APK (v1.0.0)</a></li>
                         <li><a href="/partner" class="hover:text-white hover:underline">Station Partner Console</a></li>
                         <li><a href="/fleet" class="hover:text-white hover:underline">B2B Fleet Operator Portal</a></li>
                         <li><a href="/pilot" class="hover:text-white hover:underline">Institutional Pilot Workspace</a></li>
