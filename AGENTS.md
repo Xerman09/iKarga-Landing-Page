@@ -188,7 +188,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 3.1 Public Landing Page (`iKarga-Landing-Page`)
 
-* [ ] Build responsive marketing landing page (`/`) branded **iKarga — Powered by USIntellix** using the USIntellix Blue palette (Light & Dark Mode). *(Commit upon completion)*
+* [x] Build responsive marketing landing page (`/`) branded **iKarga — Powered by USIntellix** using the USIntellix Blue palette (Light & Dark Mode). *(Commit upon completion)*
 
 * [ ] Include sections: Hero with live savings estimator widget, Driver & PUV Benefits, Fleet Operator ROI Calculator (1 to 500+ vehicles), Station Partner Program, DOTr/LGU Pilot Proposition, and Partner/Demo Request Form (protected by Cloudflare Turnstile). *(Commit upon completion)*
 
