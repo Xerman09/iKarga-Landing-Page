@@ -2,6 +2,15 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [0.6.0] - 2026-12-15
+
+### Added
+- Built `POST /api/v1/stations/{station}/price-reports` with strict MIME/size validation (`jpeg`/`png`/`webp`, max `5 MB`), `throttle:reports` rate limiting, `Idempotency-Key` deduplication, and server-side EXIF stripping (`ImageSanitizerService`).
+- Built `ProcessPriceBoardOcrJob` (queued on `ocr` with exponential retry and dead-letter logging) and `GeminiPriceBoardOcrService` extracting structured fuel grade JSON and confidence scores.
+- Built `PriceReportSanityGuard` (±PHP 9.00 city DOE baseline outlier quarantine) and `PriceReportPublisherService` (Tier 2 auto-publishing + idempotent driver reward point crediting).
+- Built MFA-protected Admin Moderation Queue (`/admin/moderation`, `EnsureSuperAdminRole` + `ModerationQueue`) to inspect quarantined photos, approve/reject reports, and ban abusive accounts.
+- Added Phase 5 Pest integration tests mocking Gemini OCR responses (valid JSON, unreadable image, outlier quarantine, invalid MIME rejection, and moderation queue actions).
+
 ## [0.4.0] - 2026-12-15
 
 ### Added

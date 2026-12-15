@@ -296,7 +296,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Write Pest integration tests mocking Gemini OCR responses (valid JSON, unreadable image, outlier price quarantine, invalid MIME rejection). *(Commit upon completion)*
 
-* [ ] **Phase 5 Exit Gate:** All backend and mobile tests pass, commit `v0.6.0`, and run `git push -u origin feat/phase-5-ocr-crowdsourcing`.
+* [x] **Phase 5 Exit Gate:** All backend and mobile tests pass, commit `v0.6.0`, and run `git push -u origin feat/phase-5-ocr-crowdsourcing`.
 
 ### Phase 6: B2B Fleet Operator Portal & Institutional Pilot Module (`v0.7.0`)
 

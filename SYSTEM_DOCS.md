@@ -1,7 +1,7 @@
 # iKarga — Web, Portals & API System Documentation (`SYSTEM_DOCS.md`)
 
 **Product:** iKarga (Powered by USIntellix)
-**Current Version:** `0.4.0`
+**Current Version:** `0.6.0`
 **Repository:** `https://github.com/Xerman09/iKarga-Landing-Page`
 
 ## 1. Architecture Overview
@@ -69,7 +69,19 @@ All core models use `App\Traits\AuditableSoftDeletes`, which automatically manag
     - `App\Livewire\Partner\PromoManager`: Fleet & PUV per-liter rebate CRUD (create, pause/resume, auditable soft-delete).
     - `App\Livewire\Partner\CompetitiveBenchmarking`: Anonymized 3–5 km min/avg/max local price benchmarking without exposing competitor names.
 
-## 7. Quality Gates
+## 7. Crowdsourcing, Gemini Vision OCR & Admin Moderation (`v0.6.0`)
+
+- **Upload Endpoint (`POST /api/v1/stations/{station}/price-reports`, `auth:sanctum`, `throttle:reports`):**
+  - Strictly validates `image/jpeg`, `image/png`, `image/webp` up to `5 MB`, enforces `Idempotency-Key`, blocks banned accounts, and strips EXIF/GPS metadata server-side via `ImageSanitizerService`.
+- **Async OCR Pipeline (`ProcessPriceBoardOcrJob` on `ocr` queue):**
+  - Dispatches with exponential retry (`[15, 60, 180, 600]`) and dead-letter logging (`ocr.job.dead_letter`).
+  - `GeminiPriceBoardOcrService` extracts structured JSON (`diesel`, `unleaded_91`, `premium_95`, `premium_97`, `kerosene`, `confidence_score`).
+- **Sanity Guardrails & Moderation (`/admin/moderation`, `auth` + `admin.access` + `mfa.required`):**
+  - `PriceReportSanityGuard` quarantines any price deviating beyond `±PHP 9.00` from the active city DOE baseline.
+  - `PriceReportPublisherService` auto-publishes valid Tier 2 (`ocr_verified`/`crowdsourced`) prices and credits driver reward points idempotently.
+  - `App\Livewire\Admin\ModerationQueue` lets MFA-verified `super_admin` moderators inspect quarantined photos, approve/reject reports, and ban abusive accounts (revoking API tokens).
+
+## 8. Quality Gates
 
 ```bash
 ./vendor/bin/pint --test
