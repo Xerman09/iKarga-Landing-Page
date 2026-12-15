@@ -50,4 +50,20 @@ class Station extends Model
     {
         return $this->hasMany(User::class);
     }
+
+    /**
+     * @return HasMany<FuelPrice, $this>
+     */
+    public function fuelPrices(): HasMany
+    {
+        return $this->hasMany(FuelPrice::class);
+    }
+
+    /**
+     * @return HasMany<StationPromo, $this>
+     */
+    public function promos(): HasMany
+    {
+        return $this->hasMany(StationPromo::class);
+    }
 }
