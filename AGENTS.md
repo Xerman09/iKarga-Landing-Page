@@ -170,7 +170,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Build `FuelPriceResolver` enforcing strict precedence (`partner` -> `ocr_verified`/`crowdsourced` -> `google_places` -> `estimated_tuesday_delta`/`doe_baseline`). *(Commit upon completion)*
 
-* [ ] Build `DetourSavingsCalculator`: given driver GPS, station GPS, tank refill liters (default `30L`), and vehicle efficiency (default `10 km/L`), calculate round-trip detour distance/fuel cost, gross savings vs. area average, and **Net Savings** (`gross_savings - detour_fuel_cost`). *(Commit upon completion)*
+* [x] Build `DetourSavingsCalculator`: given driver GPS, station GPS, tank refill liters (default `30L`), and vehicle efficiency (default `10 km/L`), calculate round-trip detour distance/fuel cost, gross savings vs. area average, and **Net Savings** (`gross_savings - detour_fuel_cost`). *(Commit upon completion)*
 
 #### 2.4 Geospatial Nearby Stations API & Tests (`iKarga-Landing-Page`)
 
