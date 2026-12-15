@@ -124,13 +124,13 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Install and seed **Spatie Laravel Permission** roles: `driver`, `station_staff`, `fleet_manager`, `pilot_viewer`, `super_admin`. *(Commit upon completion)*
 
-* [ ] Write Laravel Policies enforcing strict record ownership:
+* [x] Write Laravel Policies enforcing strict record ownership:
 
   * [x] Drivers can only view/edit their own `refuel_logs` and `price_reports`. *(Commit upon completion)*
 
   * [x] `station_staff` can only manage their assigned `station_id`. *(Commit upon completion)*
 
-  * [ ] `fleet_manager` can only access resources scoped to their `fleet_id`. *(Commit upon completion)*
+  * [x] `fleet_manager` can only access resources scoped to their `fleet_id`. *(Commit upon completion)*
 
 #### 1.4 Standardized API Contract & Localization Helpers (`iKarga-Landing-Page`)
 
