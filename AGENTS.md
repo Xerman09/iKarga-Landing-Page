@@ -134,7 +134,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 1.4 Standardized API Contract & Localization Helpers (`iKarga-Landing-Page`)
 
-* [ ] Build `App\Support\ApiResponse` returning `{ success, data, meta, error }` with consistent HTTP status codes and cursor/offset pagination metadata. *(Commit upon completion)*
+* [x] Build `App\Support\ApiResponse` returning `{ success, data, meta, error }` with consistent HTTP status codes and cursor/offset pagination metadata. *(Commit upon completion)*
 
 * [ ] Build `CurrencyFormatter` (`PHP` -> `₱1,250.00`, `USD` -> `$1,250.00`) and `DateFormatter` (converting UTC `TIMESTAMPTZ` to user's selected timezone, e.g., `Dec 15, 2026 • 6:00 AM`). *(Commit upon completion)*
 
