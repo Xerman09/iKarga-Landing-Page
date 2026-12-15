@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsurePartnerRole;
 use App\Http\Middleware\EnsurePrivilegedMfaEnabled;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -16,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->statefulApi();
         $middleware->alias([
             'mfa.required' => EnsurePrivilegedMfaEnabled::class,
+            'partner.access' => EnsurePartnerRole::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
