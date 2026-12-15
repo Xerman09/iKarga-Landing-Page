@@ -192,7 +192,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Include sections: Hero with live savings estimator widget, Driver & PUV Benefits, Fleet Operator ROI Calculator (1 to 500+ vehicles), Station Partner Program, DOTr/LGU Pilot Proposition, and Partner/Demo Request Form (protected by Cloudflare Turnstile). *(Commit upon completion)*
 
-* [ ] Verify WCAG AA color contrast, semantic HTML, descriptive `alt` text, and keyboard navigation. *(Commit upon completion)*
+* [x] Verify WCAG AA color contrast, semantic HTML, descriptive `alt` text, and keyboard navigation. *(Commit upon completion)*
 
 #### 3.2 Station Partner Console — Live Pricing (`iKarga-Landing-Page`)
 

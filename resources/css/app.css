@@ -76,6 +76,15 @@
         font-family: var(--font-display);
         letter-spacing: -0.02em;
     }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+        outline: 2px solid var(--brand-primary);
+        outline-offset: 2px;
+    }
 }
 
 @layer utilities {
