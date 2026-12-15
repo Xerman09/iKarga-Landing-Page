@@ -58,7 +58,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
   * [x] Searchable dropdown/select component (embedded filter input). *(Commit upon completion)*
 
-  * [ ] Standard UI state components: Skeleton Loader, Empty State (with CTA), and Error State (with Retry button). *(Commit upon completion)*
+  * [x] Standard UI state components: Skeleton Loader, Empty State (with CTA), and Error State (with Retry button). *(Commit upon completion)*
 
 #### 0.3 Expo Mobile App Bootstrap (`iKarga-Mobile-App`)
 
