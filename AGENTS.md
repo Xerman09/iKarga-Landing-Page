@@ -198,7 +198,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Build authenticated `/partner` portal (restricted to `station_staff` & `super_admin`). *(Commit upon completion)*
 
-* [ ] Implement **Instant Price Publishing** form (Livewire): update per-liter prices for all fuel grades in real time, immediately promoting the station to Tier 1 (`source = 'partner'`, `is_partner_verified = true`) and logging an `audit_logs` entry. *(Commit upon completion)*
+* [x] Implement **Instant Price Publishing** form (Livewire): update per-liter prices for all fuel grades in real time, immediately promoting the station to Tier 1 (`source = 'partner'`, `is_partner_verified = true`) and logging an `audit_logs` entry. *(Commit upon completion)*
 
 * [ ] Display historical price change log with human-readable timestamps in the partner's selected timezone. *(Commit upon completion)*
 

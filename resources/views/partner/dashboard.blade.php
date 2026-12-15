@@ -93,9 +93,7 @@
                         cta-href="/"
                     />
                 @else
-                    <section id="live-pricing" aria-label="Live pump pricing">
-                        <p class="text-sm text-text-secondary">Station ID #{{ $station->id }} ready for Tier 1 live pricing.</p>
-                    </section>
+                    <livewire:partner.live-price-publisher :station-id="$station->id" />
                 @endif
             </div>
         </main>
