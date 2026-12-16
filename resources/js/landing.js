@@ -67,10 +67,10 @@ function initCorridorTabs() {
         buttons.forEach((btn) => {
             const active = btn.getAttribute('data-corridor-grade') === grade;
             btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-            btn.classList.toggle('bg-brand-primary', active);
+            btn.classList.toggle('bg-[#0044E9]', active);
             btn.classList.toggle('text-white', active);
             btn.classList.toggle('bg-white/10', !active);
-            btn.classList.toggle('text-slate-300', !active);
+            btn.classList.toggle('text-slate-200', !active);
         });
 
         container.innerHTML = feed.rows
@@ -89,14 +89,14 @@ function initCorridorTabs() {
                     ? 'text-slate-400'
                     : 'font-semibold text-emerald-400';
                 return `
-                    <div class="flex items-center justify-between gap-3 px-5 py-3.5 ${rowBg}">
-                        <div class="min-w-0">
-                            <p class="truncate font-display text-sm ${row.highlight ? 'font-bold' : 'font-semibold'} text-white">${row.name}</p>
-                            <p class="mt-0.5 truncate font-numeric text-[11px] ${metaColor}">${row.meta}</p>
+                    <div class="flex items-center justify-between gap-2.5 px-3.5 py-3 sm:gap-3 sm:px-5 sm:py-3.5 ${rowBg}">
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate font-display text-[13px] sm:text-sm ${row.highlight ? 'font-bold' : 'font-semibold'} text-white">${row.name}</p>
+                            <p class="mt-0.5 truncate font-numeric text-[10px] sm:text-[11px] ${metaColor}">${row.meta}</p>
                         </div>
                         <div class="shrink-0 text-right">
-                            <p class="font-numeric text-base font-bold text-white">${row.price}<span class="text-xs font-normal text-slate-400">/L</span></p>
-                            <p class="font-numeric text-[11px] ${netColor}">${row.net}</p>
+                            <p class="font-numeric text-sm font-bold text-white sm:text-base">${row.price}<span class="text-[11px] font-normal text-slate-400 sm:text-xs">/L</span></p>
+                            <p class="font-numeric text-[10px] sm:text-[11px] ${netColor}">${row.net}</p>
                         </div>
                     </div>
                 `;

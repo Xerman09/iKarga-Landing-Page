@@ -62,12 +62,14 @@
     html {
         background-color: var(--bg-canvas);
         color: var(--text-primary);
+        overflow-x: clip;
     }
 
     body {
         font-family: var(--font-sans);
         background-color: var(--bg-canvas);
         color: var(--text-primary);
+        overflow-x: clip;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
     }
@@ -109,13 +111,19 @@
         background-size: 40px 40px;
     }
 
-    /* Signature USIntellix 45-degree chamfered corners */
+    /* Signature USIntellix 45-degree chamfered corners (compact on phones to prevent clipping) */
     .usx-chamfer {
-        clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%);
+        clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+    }
+
+    @media (min-width: 640px) {
+        .usx-chamfer {
+            clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%);
+        }
     }
 
     .usx-chamfer-sm {
-        clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+        clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
     }
 
     .usx-navy-grid {

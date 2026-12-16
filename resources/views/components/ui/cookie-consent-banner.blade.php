@@ -2,10 +2,10 @@
     id="ikarga-cookie-banner"
     role="region"
     aria-label="Cookie and Data Privacy Consent"
-    class="fixed inset-x-0 bottom-0 z-50 border-t border-border-subtle bg-bg-surface/95 px-4 py-4 shadow-lg backdrop-blur"
+    class="fixed inset-x-0 bottom-0 z-50 border-t border-border-subtle bg-bg-surface/95 px-4 py-3 shadow-lg backdrop-blur sm:py-4"
     data-cookie-banner
 >
-    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
         <div class="text-xs leading-relaxed text-text-secondary">
             <p class="font-semibold text-text-primary">
                 Cookie &amp; RA 10173 Data Privacy Notice
@@ -21,18 +21,18 @@
             </p>
         </div>
 
-        <div class="flex shrink-0 flex-wrap items-center gap-2">
+        <div class="flex w-full items-center gap-2 sm:w-auto sm:shrink-0">
             <button
                 type="button"
                 data-cookie-choice="essential"
-                class="min-h-11 rounded-lg border border-border-subtle bg-bg-canvas px-4 py-2 text-xs font-semibold text-text-primary transition hover:bg-brand-tint focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                class="min-h-11 flex-1 rounded-lg border border-border-subtle bg-bg-canvas px-3 py-2 text-center text-xs font-semibold text-text-primary transition hover:bg-brand-tint focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary sm:flex-none sm:px-4"
             >
                 Essential Only
             </button>
             <button
                 type="button"
                 data-cookie-choice="all"
-                class="min-h-11 rounded-lg bg-brand-primary px-4 py-2 text-xs font-semibold text-white transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                class="min-h-11 flex-1 rounded-lg bg-brand-primary px-3 py-2 text-center text-xs font-semibold leading-tight text-white transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary sm:flex-none sm:px-4"
             >
                 Accept Optional Analytics
             </button>
