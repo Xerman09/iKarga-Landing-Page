@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.37] - 2026-12-19
+
+### Fixed
+- Landing footer: removed the permanent bottom padding under the copyright strip that left a large empty band after the cookie banner was dismissed. The banner now reserves its own height on the page only while it is visible.
+
 ## [1.0.36] - 2026-12-19
 
 ### Security

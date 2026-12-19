@@ -818,8 +818,8 @@
             </div>
         </div>
 
-        {{-- USIntellix Bottom White Copyright Strip (with clearance for fixed cookie banner) --}}
-        <div class="bg-white pb-44 text-[#040A47] dark:bg-[#050C42] dark:text-slate-200 sm:pb-20">
+        {{-- USIntellix Bottom White Copyright Strip. Clearance for the fixed cookie banner is added by the banner itself, only while it is visible. --}}
+        <div class="bg-white text-[#040A47] dark:bg-[#050C42] dark:text-slate-200">
             <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-2 px-4 py-4 text-xs font-medium sm:flex-row sm:items-center sm:px-6 lg:px-8">
                 <p>Copyright &copy; {{ date('Y') }} USIntellix &middot; iKarga Philippines. All Rights Reserved.</p>
                 <nav aria-label="Footer legal links" class="flex flex-wrap items-center gap-4">

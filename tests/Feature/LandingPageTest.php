@@ -86,3 +86,12 @@ it('rejects demo request when Cloudflare Turnstile verification fails', function
 
     expect(DemoRequest::query()->where('email', 'bot@example.com')->exists())->toBeFalse();
 });
+
+it('reserves cookie-banner clearance only while the banner is shown, not as permanent footer padding', function (): void {
+    $html = $this->get('/')->assertOk()->getContent();
+
+    expect($html)->toContain('USIntellix &middot; iKarga Philippines')
+        ->and($html)->not->toContain('bg-white pb-44')
+        ->and($html)->toContain("document.body.style.paddingBottom = banner.offsetHeight + 'px'")
+        ->and($html)->toContain("document.body.style.paddingBottom = ''");
+});

@@ -49,11 +49,20 @@
                     banner.style.display = 'none';
                     return;
                 }
+                // Reserve room at the end of the page only while the fixed banner is
+                // showing, so it never covers the footer and leaves no gap once dismissed.
+                const reserveSpace = function () {
+                    document.body.style.paddingBottom = banner.offsetHeight + 'px';
+                };
+                reserveSpace();
+                window.addEventListener('resize', reserveSpace);
                 banner.querySelectorAll('[data-cookie-choice]').forEach(function (btn) {
                     btn.addEventListener('click', function () {
                         const choice = btn.getAttribute('data-cookie-choice') || 'essential';
                         localStorage.setItem('ikarga-cookie-consent', choice);
                         banner.style.display = 'none';
+                        window.removeEventListener('resize', reserveSpace);
+                        document.body.style.paddingBottom = '';
                     });
                 });
             } catch (e) {
