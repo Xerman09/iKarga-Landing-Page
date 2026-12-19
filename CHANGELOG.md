@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.36] - 2026-12-19
+
+### Security
+- VULN-039: Session payload encryption is now on by default (config default and .env.example SESSION_ENCRYPT=true). Deployed environments that set SESSION_ENCRYPT=false must flip it; existing sessions are reset once. (VULN-039)
+
 ## [1.0.35] - 2026-12-19
 
 ### Security
