@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.28] - 2026-12-19
+
+### Security
+- VULN-027: Upgraded symfony/mailer from 7.4.26 to 7.4.27, closing the SMTP bare LF smuggling advisories. (VULN-027)
+
 ## [1.0.27] - 2026-12-19
 
 ### Security
