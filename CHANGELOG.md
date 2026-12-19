@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.26] - 2026-12-19
+
+### Security
+- VULN-026: Upgraded symfony/serializer from 7.4.26 to 7.4.27, closing the denormalization memory exhaustion advisories. (VULN-026)
+
 ## [1.0.25] - 2026-12-19
 
 ### Security
