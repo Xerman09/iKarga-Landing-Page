@@ -19,8 +19,10 @@ class CorrelationIdMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $incoming = trim((string) $request->header('X-Correlation-ID', ''));
-        $correlationId = $incoming !== '' && strlen($incoming) <= 64
+        // Only a strict token shape is reused, so a client cannot inject newlines,
+        // control characters or log-forging text into the shared log context.
+        $incoming = (string) $request->header('X-Correlation-ID', '');
+        $correlationId = preg_match('/\A[A-Za-z0-9._-]{8,64}\z/', $incoming) === 1
             ? $incoming
             : (string) Str::uuid();
 

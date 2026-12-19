@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.19] - 2026-12-19
+
+### Security
+- VULN-018: CorrelationIdMiddleware now reuses a client X-Correlation-ID only when it matches 8-64 characters of letters, digits, dot, underscore or hyphen; anything else is replaced by a server UUID so clients cannot forge log lines. (VULN-018)
+
 ## [1.0.18] - 2026-12-19
 
 ### Security
