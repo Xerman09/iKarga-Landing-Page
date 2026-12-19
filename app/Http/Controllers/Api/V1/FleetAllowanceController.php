@@ -72,6 +72,20 @@ class FleetAllowanceController extends Controller
         $validated = $request->validated();
         $idempotencyKey = trim((string) $request->header('Idempotency-Key'));
 
+        // Fail fast before storing the receipt; the service re-checks under the row lock.
+        // State errors (409) take precedence and are raised by the service.
+        if (
+            in_array($allowance->status, FuelAllowance::LIQUIDATABLE_STATUSES, true)
+            && FuelAllowanceService::exceedsAllowance((float) $validated['liquidated_amount'], (string) $allowance->amount)
+        ) {
+            return ApiResponse::error(
+                'LIQUIDATION_EXCEEDS_ALLOWANCE',
+                'The liquidated amount cannot exceed the allowance amount.',
+                422,
+                ['allowance_amount' => (float) $allowance->amount]
+            );
+        }
+
         $receiptFile = $request->file('receipt');
         $receiptPath = $receiptFile instanceof UploadedFile
             ? $this->imageSanitizer->stripExifAndStore($receiptFile, 'allowance-receipts')

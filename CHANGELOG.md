@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.11] - 2026-12-19
+
+### Security
+- VULN-010: A liquidation can no longer exceed the allowance amount: the controller rejects it before storing the receipt (`422 LIQUIDATION_EXCEEDS_ALLOWANCE`) and `FuelAllowanceService` re-checks under the row lock (compared in centavos).
+
 ## [1.0.10] - 2026-12-19
 
 ### Security

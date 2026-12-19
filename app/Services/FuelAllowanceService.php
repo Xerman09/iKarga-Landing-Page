@@ -10,6 +10,7 @@ use App\Models\Fleet;
 use App\Models\FuelAllowance;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class FuelAllowanceService
 {
@@ -101,6 +102,12 @@ class FuelAllowanceService
                 );
             }
 
+            if (self::exceedsAllowance($liquidatedAmount, (string) $locked->amount)) {
+                throw ValidationException::withMessages([
+                    'liquidated_amount' => 'The liquidated amount cannot exceed the allowance amount.',
+                ]);
+            }
+
             $locked->fill([
                 'liquidated_amount' => number_format($liquidatedAmount, 2, '.', ''),
                 'receipt_path' => $receiptPath ?? $locked->receipt_path,
@@ -122,6 +129,14 @@ class FuelAllowanceService
 
             return ['allowance' => $locked, 'replayed' => false];
         });
+    }
+
+    /**
+     * Compare in centavos to avoid float rounding on NUMERIC(10,2) values.
+     */
+    public static function exceedsAllowance(float $liquidatedAmount, string $allowanceAmount): bool
+    {
+        return (int) round($liquidatedAmount * 100) > (int) round((float) $allowanceAmount * 100);
     }
 
     public function approveLiquidation(FuelAllowance $allowance, int $approverId): FuelAllowance
