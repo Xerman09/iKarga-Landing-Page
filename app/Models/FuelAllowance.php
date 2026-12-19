@@ -20,6 +20,17 @@ class FuelAllowance extends Model
 
     public const STATUS_REJECTED = 'rejected';
 
+    /**
+     * Statuses from which a driver may (re)submit a liquidation.
+     * Approved allowances are final; submitted ones are locked while under review.
+     *
+     * @var list<string>
+     */
+    public const LIQUIDATABLE_STATUSES = [
+        self::STATUS_ISSUED,
+        self::STATUS_REJECTED,
+    ];
+
     protected $fillable = [
         'fleet_id',
         'vehicle_id',

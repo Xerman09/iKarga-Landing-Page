@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Exceptions\AllowanceStateException;
 use App\Models\AuditLog;
 use App\Models\Fleet;
 use App\Models\FuelAllowance;
@@ -92,6 +93,13 @@ class FuelAllowanceService
 
             /** @var FuelAllowance $locked */
             $locked = FuelAllowance::query()->lockForUpdate()->findOrFail($allowance->id);
+
+            if (! in_array($locked->status, FuelAllowance::LIQUIDATABLE_STATUSES, true)) {
+                throw new AllowanceStateException(
+                    (string) $locked->status,
+                    'This allowance can no longer be liquidated.'
+                );
+            }
 
             $locked->fill([
                 'liquidated_amount' => number_format($liquidatedAmount, 2, '.', ''),

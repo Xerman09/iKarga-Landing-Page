@@ -22,6 +22,8 @@ class LoginRequest extends FormRequest
             'email' => ['required', 'string', 'email:rfc'],
             'password' => ['required', 'string'],
             'device_name' => ['sometimes', 'string', 'max:100'],
+            'mfa_code' => ['sometimes', 'nullable', 'string', 'regex:/^[0-9]{6}$/'],
+            'recovery_code' => ['sometimes', 'nullable', 'string', 'max:64'],
         ];
     }
 }

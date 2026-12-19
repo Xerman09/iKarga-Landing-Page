@@ -2,6 +2,15 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.3] - 2026-12-19
+
+### Security
+- VULN-001 (High): `POST /api/v1/auth/login` no longer issues a bearer token to MFA-enrolled users on password alone. Users with confirmed 2FA must send a 6-digit `mfa_code` (TOTP) or a single-use `recovery_code`; otherwise the API returns `401 MFA_CODE_REQUIRED` or `401 INVALID_MFA_CODE` with `error.details.mfa_required = true`. Recovery codes are consumed on use.
+- VULN-002 (High): fuel allowance liquidation is now only accepted from `issued` or `rejected` status (`FuelAllowance::LIQUIDATABLE_STATUSES`), checked under the row lock. Approved or under-review allowances return `409 ALLOWANCE_NOT_LIQUIDATABLE`, so an approved amount can no longer be overwritten. Idempotent replays of the original key still return the stored result.
+
+### Added
+- `tests/Feature/HighSeverityRemediationTest.php` covering both fixes.
+
 ## [1.0.2] - 2026-12-19
 
 ### Changed

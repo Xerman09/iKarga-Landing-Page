@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Exceptions\AllowanceStateException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\DisburseAllowanceRequest;
 use App\Http\Requests\Api\V1\LiquidateAllowanceRequest;
@@ -76,13 +77,22 @@ class FleetAllowanceController extends Controller
             ? $this->imageSanitizer->stripExifAndStore($receiptFile, 'allowance-receipts')
             : null;
 
-        $result = $this->allowanceService->submitLiquidation(
-            allowance: $allowance,
-            liquidatedAmount: (float) $validated['liquidated_amount'],
-            receiptPath: $receiptPath,
-            idempotencyKey: $idempotencyKey,
-            actorId: (int) $user->id
-        );
+        try {
+            $result = $this->allowanceService->submitLiquidation(
+                allowance: $allowance,
+                liquidatedAmount: (float) $validated['liquidated_amount'],
+                receiptPath: $receiptPath,
+                idempotencyKey: $idempotencyKey,
+                actorId: (int) $user->id
+            );
+        } catch (AllowanceStateException $exception) {
+            return ApiResponse::error(
+                'ALLOWANCE_NOT_LIQUIDATABLE',
+                $exception->getMessage(),
+                409,
+                ['status' => $exception->currentStatus]
+            );
+        }
 
         $updated = $result['allowance'];
 
