@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.23] - 2026-12-19
+
+### Security
+- VULN-022: Allowance disbursement and liquidation idempotent replay is now scoped: a key used by another fleet, or for a different allowance, returns 409 IDEMPOTENCY_KEY_CONFLICT instead of replaying that record and its voucher_code. (VULN-022)
+
 ## [1.0.22] - 2026-12-19
 
 ### Security

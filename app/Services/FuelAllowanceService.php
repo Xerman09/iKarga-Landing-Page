@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Exceptions\AllowanceStateException;
+use App\Exceptions\IdempotencyKeyConflictException;
 use App\Models\AuditLog;
 use App\Models\Fleet;
 use App\Models\FuelAllowance;
@@ -32,6 +33,11 @@ class FuelAllowanceService
             $existing = FuelAllowance::query()
                 ->where('idempotency_key', $idempotencyKey)
                 ->first();
+
+            // Keys are globally unique: never replay another fleet's allowance.
+            if ($existing !== null && (int) $existing->fleet_id !== (int) $fleet->id) {
+                throw new IdempotencyKeyConflictException;
+            }
 
             if ($existing !== null) {
                 return ['allowance' => $existing, 'replayed' => true];
@@ -87,6 +93,11 @@ class FuelAllowanceService
             $existing = FuelAllowance::query()
                 ->where('liquidation_idempotency_key', $idempotencyKey)
                 ->first();
+
+            // A key used for a different allowance must not replay that allowance.
+            if ($existing !== null && (int) $existing->id !== (int) $allowance->id) {
+                throw new IdempotencyKeyConflictException;
+            }
 
             if ($existing !== null) {
                 return ['allowance' => $existing, 'replayed' => true];

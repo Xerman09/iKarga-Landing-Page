@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1;
 
 use App\Exceptions\AllowanceStateException;
+use App\Exceptions\IdempotencyKeyConflictException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\DisburseAllowanceRequest;
 use App\Http\Requests\Api\V1\LiquidateAllowanceRequest;
@@ -41,15 +42,19 @@ class FleetAllowanceController extends Controller
         $validated = $request->validated();
         $idempotencyKey = trim((string) $request->header('Idempotency-Key'));
 
-        $result = $this->allowanceService->disburse(
-            fleet: $fleet,
-            driverId: (int) $validated['driver_id'],
-            vehicleId: isset($validated['vehicle_id']) ? (int) $validated['vehicle_id'] : null,
-            amount: (float) $validated['amount'],
-            idempotencyKey: $idempotencyKey,
-            actorId: (int) $user->id,
-            notes: isset($validated['notes']) ? (string) $validated['notes'] : null
-        );
+        try {
+            $result = $this->allowanceService->disburse(
+                fleet: $fleet,
+                driverId: (int) $validated['driver_id'],
+                vehicleId: isset($validated['vehicle_id']) ? (int) $validated['vehicle_id'] : null,
+                amount: (float) $validated['amount'],
+                idempotencyKey: $idempotencyKey,
+                actorId: (int) $user->id,
+                notes: isset($validated['notes']) ? (string) $validated['notes'] : null
+            );
+        } catch (IdempotencyKeyConflictException $exception) {
+            return ApiResponse::error('IDEMPOTENCY_KEY_CONFLICT', $exception->getMessage(), 409);
+        }
 
         $allowance = $result['allowance'];
         $status = $result['replayed'] ? 200 : 201;
@@ -99,6 +104,8 @@ class FleetAllowanceController extends Controller
                 idempotencyKey: $idempotencyKey,
                 actorId: (int) $user->id
             );
+        } catch (IdempotencyKeyConflictException $exception) {
+            return ApiResponse::error('IDEMPOTENCY_KEY_CONFLICT', $exception->getMessage(), 409);
         } catch (AllowanceStateException $exception) {
             return ApiResponse::error(
                 'ALLOWANCE_NOT_LIQUIDATABLE',
