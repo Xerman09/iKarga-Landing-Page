@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.29] - 2026-12-19
+
+### Security
+- VULN-028: Upgraded symfony/routing from 7.4.26 to 7.4.27, closing the locale and optional-segment matching advisories. (VULN-028)
+
 ## [1.0.28] - 2026-12-19
 
 ### Security
