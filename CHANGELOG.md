@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.22] - 2026-12-19
+
+### Security
+- VULN-021: The Bluehost deploy job now runs in the production GitHub environment (configure required reviewers there to approve each deploy and its migrate --force), is serialized with a concurrency group, and pulls with --ff-only. (VULN-021)
+
 ## [1.0.21] - 2026-12-19
 
 ### Security

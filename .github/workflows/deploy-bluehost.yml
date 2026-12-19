@@ -4,10 +4,22 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+# Never run two deploys (and two migration runs) against production at once.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # The production environment must have required reviewers configured in
+    # GitHub (Settings > Environments > production) so every deploy, and the
+    # `migrate --force` it runs, waits for a human approval.
+    environment:
+      name: production
+      url: https://ikarga.usintellix.com
     steps:
       - name: Deploy via SSH
         uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
@@ -18,7 +30,7 @@ jobs:
           port: 22
           script: |
             cd ~/ikarga.usintellix.com
-            git pull origin main
+            git pull --ff-only origin main
             php composer.phar install --no-dev --optimize-autoloader
             php artisan migrate --force
             php artisan optimize:clear
