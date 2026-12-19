@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.27] - 2026-12-19
+
+### Security
+- VULN-024: Upgraded symfony/http-kernel from 7.4.26 to 7.4.27, closing the HttpCache ESI and cache poisoning advisories. (VULN-024)
+
 ## [1.0.26] - 2026-12-19
 
 ### Security
