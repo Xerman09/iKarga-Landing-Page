@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.20] - 2026-12-19
+
+### Security
+- VULN-019: Price report idempotent replay now only returns reports owned by the caller; a key already used by another user returns 409 IDEMPOTENCY_KEY_CONFLICT without disclosing the report. (VULN-019)
+
 ## [1.0.19] - 2026-12-19
 
 ### Security

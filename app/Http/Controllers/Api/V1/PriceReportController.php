@@ -46,6 +46,16 @@ class PriceReportController extends Controller
                 ->where('idempotency_key', trim($idempotencyKey))
                 ->first();
 
+            // Keys are globally unique, so a key owned by someone else is a conflict.
+            // Never replay another user's report.
+            if ($existing !== null && ! $user->owns($existing->user_id)) {
+                return ApiResponse::error(
+                    'IDEMPOTENCY_KEY_CONFLICT',
+                    'This Idempotency-Key has already been used. Send a new key.',
+                    409
+                );
+            }
+
             if ($existing !== null) {
                 return ApiResponse::success([
                     'id' => $existing->id,
