@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.4] - 2026-12-19
+
+### Security
+- VULN-003: Liquidation approval now requires the allowance to be in `submitted` status (checked under the row lock). Approving an unsubmitted or already-approved allowance returns `409 ALLOWANCE_NOT_APPROVABLE`.
+
 ## [1.0.3] - 2026-12-19
 
 ### Security

@@ -110,7 +110,16 @@ class FleetAllowanceController extends Controller
         $user = $request->user();
         Gate::forUser($user)->authorize('approve', $allowance);
 
-        $approved = $this->allowanceService->approveLiquidation($allowance, (int) $user->id);
+        try {
+            $approved = $this->allowanceService->approveLiquidation($allowance, (int) $user->id);
+        } catch (AllowanceStateException $exception) {
+            return ApiResponse::error(
+                'ALLOWANCE_NOT_APPROVABLE',
+                $exception->getMessage(),
+                409,
+                ['status' => $exception->currentStatus]
+            );
+        }
 
         return ApiResponse::success([
             'id' => $approved->id,

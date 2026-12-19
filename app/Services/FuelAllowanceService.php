@@ -130,6 +130,13 @@ class FuelAllowanceService
             /** @var FuelAllowance $locked */
             $locked = FuelAllowance::query()->lockForUpdate()->findOrFail($allowance->id);
 
+            if ($locked->status !== FuelAllowance::STATUS_SUBMITTED) {
+                throw new AllowanceStateException(
+                    (string) $locked->status,
+                    'Only a submitted liquidation can be approved.'
+                );
+            }
+
             $locked->fill([
                 'status' => FuelAllowance::STATUS_APPROVED,
                 'approved_by' => $approverId,
