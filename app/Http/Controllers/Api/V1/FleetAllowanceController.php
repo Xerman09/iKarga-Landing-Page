@@ -93,7 +93,7 @@ class FleetAllowanceController extends Controller
 
         $receiptFile = $request->file('receipt');
         $receiptPath = $receiptFile instanceof UploadedFile
-            ? $this->imageSanitizer->stripExifAndStore($receiptFile, 'allowance-receipts')
+            ? $this->imageSanitizer->stripExifAndStore($receiptFile, 'allowance-receipts', 'receipt')
             : null;
 
         try {

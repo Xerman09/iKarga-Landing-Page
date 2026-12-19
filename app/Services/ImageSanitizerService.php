@@ -7,14 +7,21 @@ namespace App\Services;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class ImageSanitizerService
 {
     /**
-     * Strip EXIF/GPS metadata by re-encoding the image through GD when available,
-     * and store it securely in private local storage.
+     * Strip EXIF/GPS metadata by re-encoding the image through GD and store it in
+     * private local storage.
+     *
+     * Fails closed: if the image cannot be decoded and re-encoded, nothing is stored
+     * and a validation error is raised for $field, so original bytes (with GPS EXIF)
+     * are never kept.
+     *
+     * @throws ValidationException
      */
-    public function stripExifAndStore(UploadedFile $file, string $directory = 'price-reports'): string
+    public function stripExifAndStore(UploadedFile $file, string $directory = 'price-reports', string $field = 'image'): string
     {
         $mime = (string) $file->getMimeType();
         $extension = match ($mime) {
@@ -46,8 +53,8 @@ class ImageSanitizerService
             }
         }
 
-        Storage::disk('local')->put($filename, $rawBytes);
-
-        return $filename;
+        throw ValidationException::withMessages([
+            $field => 'The image could not be processed. Upload a clear JPEG, PNG or WebP photo.',
+        ]);
     }
 }

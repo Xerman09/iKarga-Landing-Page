@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.33] - 2026-12-19
+
+### Security
+- VULN-034: ImageSanitizerService now fails closed: when GD cannot decode and re-encode an upload it raises a 422 validation error (image or receipt) instead of storing the original bytes with EXIF/GPS intact. (VULN-034)
+
 ## [1.0.32] - 2026-12-19
 
 ### Security
