@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.25] - 2026-12-19
+
+### Security
+- VULN-025: Upgraded symfony/mime from 7.4.26 to 7.4.27, closing the header parsing DoS and address handling advisories. (VULN-025)
+
 ## [1.0.24] - 2026-12-19
 
 ### Security
