@@ -4,18 +4,19 @@ declare(strict_types=1);
 
 namespace App\Livewire\Fleet;
 
+use App\Livewire\Concerns\AuthorizesTenantRecords;
 use App\Models\AuditLog;
 use App\Models\Fleet;
 use App\Models\FleetWhitelistedStation;
 use App\Models\Station;
-use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Gate;
 use Livewire\Component;
 
 class CorridorWhitelistManager extends Component
 {
+    use AuthorizesTenantRecords;
+
     public int $fleetId;
 
     public string $corridorName = '';
@@ -111,18 +112,6 @@ class CorridorWhitelistManager extends Component
 
     private function resolveAuthorizedFleet(): Fleet
     {
-        /** @var User|null $user */
-        $user = Auth::user();
-        if (! $user instanceof User) {
-            abort(403);
-        }
-
-        $fleet = Fleet::query()
-            ->where('is_deleted', false)
-            ->findOrFail($this->fleetId);
-
-        Gate::forUser($user)->authorize('update', $fleet);
-
-        return $fleet;
+        return $this->authorizedFleet($this->fleetId, 'update');
     }
 }

@@ -31,6 +31,7 @@ All core models use `App\Traits\AuditableSoftDeletes`, which automatically manag
 - **Rate Limiting:** Named `throttle:auth` limiter (5 requests/min per normalized email + IP) applied to auth and OTP endpoints
 - **RBAC Roles (`RoleSeeder`):** `driver`, `station_staff`, `fleet_manager`, `pilot_viewer`, `super_admin`
 - **Tenant & Ownership Policies:** `RefuelLogPolicy`, `PriceReportPolicy`, `StationPolicy`, `FuelPricePolicy`, `StationPromoPolicy`, `FleetPolicy`, `VehiclePolicy`
+- **Tenant Scope Source of Truth:** all policies delegate to `User::isSuperAdmin()`, `User::managesFleet()`, `User::managesStation()` and `User::owns()`. Livewire portals load and authorize Fleet/Station records through the `AuthorizesTenantRecords` trait (`authorizedFleet()` / `authorizedStation()`), which routes through these policies. Change tenant rules only in `User`.
 
 ## 4. Standardized API Contract & Localization
 

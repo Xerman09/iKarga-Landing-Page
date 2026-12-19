@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Livewire\Partner;
 
+use App\Livewire\Concerns\AuthorizesTenantRecords;
 use App\Models\FuelPrice;
 use App\Models\Station;
 use App\Models\User;
@@ -14,12 +15,13 @@ use App\Support\CurrencyFormatter;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 class CompetitiveBenchmarking extends Component
 {
+    use AuthorizesTenantRecords;
+
     public int $stationId;
 
     public int $radiusKm = 5;
@@ -129,18 +131,6 @@ class CompetitiveBenchmarking extends Component
 
     private function resolveAuthorizedStation(): Station
     {
-        /** @var User|null $user */
-        $user = Auth::user();
-        if (! $user instanceof User) {
-            abort(403);
-        }
-
-        $station = Station::query()
-            ->where('is_deleted', false)
-            ->findOrFail($this->stationId);
-
-        Gate::forUser($user)->authorize('managePrices', $station);
-
-        return $station;
+        return $this->authorizedStation($this->stationId, 'managePrices');
     }
 }

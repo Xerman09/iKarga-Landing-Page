@@ -16,7 +16,7 @@ class VehiclePolicy
 
     public function view(User $user, Vehicle $vehicle): bool
     {
-        return $this->managesFleet($user, (int) $vehicle->fleet_id);
+        return $user->managesFleet($vehicle->fleet_id);
     }
 
     public function create(User $user): bool
@@ -26,22 +26,11 @@ class VehiclePolicy
 
     public function update(User $user, Vehicle $vehicle): bool
     {
-        return $this->managesFleet($user, (int) $vehicle->fleet_id);
+        return $user->managesFleet($vehicle->fleet_id);
     }
 
     public function delete(User $user, Vehicle $vehicle): bool
     {
-        return $this->managesFleet($user, (int) $vehicle->fleet_id);
-    }
-
-    private function managesFleet(User $user, int $fleetId): bool
-    {
-        if ($user->hasRole('super_admin')) {
-            return true;
-        }
-
-        return $user->hasRole('fleet_manager')
-            && $user->fleet_id !== null
-            && (int) $user->fleet_id === $fleetId;
+        return $user->managesFleet($vehicle->fleet_id);
     }
 }

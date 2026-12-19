@@ -11,38 +11,29 @@ class FuelAllowancePolicy
 {
     public function view(User $user, FuelAllowance $allowance): bool
     {
-        if ($user->hasRole('super_admin')) {
-            return true;
-        }
-
-        if ($user->hasRole('fleet_manager')) {
-            return $user->fleet_id !== null && (int) $user->fleet_id === (int) $allowance->fleet_id;
-        }
-
-        return (int) $user->id === (int) $allowance->driver_id;
+        return $this->fleetManagerOrAssignedDriver($user, $allowance);
     }
 
     public function liquidate(User $user, FuelAllowance $allowance): bool
     {
-        if ($user->hasRole('super_admin')) {
-            return true;
-        }
-
-        if ($user->hasRole('fleet_manager')) {
-            return $user->fleet_id !== null && (int) $user->fleet_id === (int) $allowance->fleet_id;
-        }
-
-        return (int) $user->id === (int) $allowance->driver_id;
+        return $this->fleetManagerOrAssignedDriver($user, $allowance);
     }
 
     public function approve(User $user, FuelAllowance $allowance): bool
     {
-        if ($user->hasRole('super_admin')) {
-            return true;
+        return $user->managesFleet($allowance->fleet_id);
+    }
+
+    /**
+     * Fleet managers are scoped to their fleet (no driver fallback);
+     * everyone else must be the allowance's assigned driver.
+     */
+    private function fleetManagerOrAssignedDriver(User $user, FuelAllowance $allowance): bool
+    {
+        if ($user->isSuperAdmin() || $user->hasRole('fleet_manager')) {
+            return $user->managesFleet($allowance->fleet_id);
         }
 
-        return $user->hasRole('fleet_manager')
-            && $user->fleet_id !== null
-            && (int) $user->fleet_id === (int) $allowance->fleet_id;
+        return $user->owns($allowance->driver_id);
     }
 }

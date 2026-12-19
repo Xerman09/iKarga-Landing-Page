@@ -4,21 +4,22 @@ declare(strict_types=1);
 
 namespace App\Livewire\Partner;
 
+use App\Livewire\Concerns\AuthorizesTenantRecords;
 use App\Models\AuditLog;
 use App\Models\FuelPrice;
 use App\Models\Station;
-use App\Models\User;
 use App\Services\DoeBaselineService;
 use App\Services\FuelPriceResolver;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Gate;
 use Livewire\Component;
 use Throwable;
 
 class LivePricePublisher extends Component
 {
+    use AuthorizesTenantRecords;
+
     public int $stationId;
 
     /**
@@ -147,18 +148,6 @@ class LivePricePublisher extends Component
 
     private function resolveAuthorizedStation(): Station
     {
-        /** @var User|null $user */
-        $user = Auth::user();
-        if (! $user instanceof User) {
-            abort(403);
-        }
-
-        $station = Station::query()
-            ->where('is_deleted', false)
-            ->findOrFail($this->stationId);
-
-        Gate::forUser($user)->authorize('managePrices', $station);
-
-        return $station;
+        return $this->authorizedStation($this->stationId, 'managePrices');
     }
 }

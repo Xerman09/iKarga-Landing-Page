@@ -21,27 +21,16 @@ class StationPolicy
 
     public function update(User $user, Station $station): bool
     {
-        return $this->managesStation($user, (int) $station->id);
+        return $user->managesStation($station->id);
     }
 
     public function managePrices(User $user, Station $station): bool
     {
-        return $this->managesStation($user, (int) $station->id);
+        return $user->managesStation($station->id);
     }
 
     public function managePromos(User $user, Station $station): bool
     {
-        return $this->managesStation($user, (int) $station->id);
-    }
-
-    private function managesStation(User $user, int $stationId): bool
-    {
-        if ($user->hasRole('super_admin')) {
-            return true;
-        }
-
-        return $user->hasRole('station_staff')
-            && $user->station_id !== null
-            && (int) $user->station_id === $stationId;
+        return $user->managesStation($station->id);
     }
 }

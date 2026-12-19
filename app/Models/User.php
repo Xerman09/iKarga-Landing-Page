@@ -95,4 +95,53 @@ class User extends Authenticatable
     {
         return $this->two_factor_secret !== null && $this->two_factor_confirmed_at !== null;
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Tenant scope (single source of truth for policies and portals)
+    |--------------------------------------------------------------------------
+    */
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->hasRole('super_admin');
+    }
+
+    /**
+     * True for super_admin, or a fleet_manager assigned to the given fleet.
+     */
+    public function managesFleet(int|string|null $fleetId): bool
+    {
+        if ($this->isSuperAdmin()) {
+            return true;
+        }
+
+        return $fleetId !== null
+            && $this->fleet_id !== null
+            && $this->hasRole('fleet_manager')
+            && (int) $this->fleet_id === (int) $fleetId;
+    }
+
+    /**
+     * True for super_admin, or station_staff assigned to the given station.
+     */
+    public function managesStation(int|string|null $stationId): bool
+    {
+        if ($this->isSuperAdmin()) {
+            return true;
+        }
+
+        return $stationId !== null
+            && $this->station_id !== null
+            && $this->hasRole('station_staff')
+            && (int) $this->station_id === (int) $stationId;
+    }
+
+    /**
+     * True when the given owner/user id refers to this user.
+     */
+    public function owns(int|string|null $ownerId): bool
+    {
+        return $ownerId !== null && (int) $ownerId === (int) $this->id;
+    }
 }

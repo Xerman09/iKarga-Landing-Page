@@ -4,18 +4,20 @@ declare(strict_types=1);
 
 namespace App\Livewire\Fleet;
 
+use App\Livewire\Concerns\AuthorizesTenantRecords;
 use App\Models\Fleet;
 use App\Models\User;
 use App\Services\FleetSavingsAggregator;
 use App\Support\CurrencyFormatter;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 class SavingsDashboard extends Component
 {
+    use AuthorizesTenantRecords;
+
     public int $fleetId;
 
     public int $periodDays = 30;
@@ -59,18 +61,6 @@ class SavingsDashboard extends Component
 
     private function resolveAuthorizedFleet(): Fleet
     {
-        /** @var User|null $user */
-        $user = Auth::user();
-        if (! $user instanceof User) {
-            abort(403);
-        }
-
-        $fleet = Fleet::query()
-            ->where('is_deleted', false)
-            ->findOrFail($this->fleetId);
-
-        Gate::forUser($user)->authorize('view', $fleet);
-
-        return $fleet;
+        return $this->authorizedFleet($this->fleetId, 'view');
     }
 }

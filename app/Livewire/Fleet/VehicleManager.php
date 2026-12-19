@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Livewire\Fleet;
 
+use App\Livewire\Concerns\AuthorizesTenantRecords;
 use App\Livewire\Partner\LivePricePublisher;
 use App\Models\AuditLog;
 use App\Models\Fleet;
@@ -18,6 +19,8 @@ use Livewire\Component;
 
 class VehicleManager extends Component
 {
+    use AuthorizesTenantRecords;
+
     public int $fleetId;
 
     public ?int $editingVehicleId = null;
@@ -237,18 +240,6 @@ class VehicleManager extends Component
 
     private function resolveAuthorizedFleet(): Fleet
     {
-        /** @var User|null $user */
-        $user = Auth::user();
-        if (! $user instanceof User) {
-            abort(403);
-        }
-
-        $fleet = Fleet::query()
-            ->where('is_deleted', false)
-            ->findOrFail($this->fleetId);
-
-        Gate::forUser($user)->authorize('manageVehicles', $fleet);
-
-        return $fleet;
+        return $this->authorizedFleet($this->fleetId, 'manageVehicles');
     }
 }

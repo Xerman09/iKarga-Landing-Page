@@ -16,11 +16,7 @@ class PriceReportPolicy
 
     public function view(User $user, PriceReport $priceReport): bool
     {
-        if ($user->hasRole('super_admin')) {
-            return true;
-        }
-
-        return (int) $priceReport->user_id === (int) $user->id;
+        return $user->isSuperAdmin() || $user->owns($priceReport->user_id);
     }
 
     public function create(User $user): bool
@@ -30,24 +26,16 @@ class PriceReportPolicy
 
     public function update(User $user, PriceReport $priceReport): bool
     {
-        if ($user->hasRole('super_admin')) {
-            return true;
-        }
-
-        return (int) $priceReport->user_id === (int) $user->id;
+        return $user->isSuperAdmin() || $user->owns($priceReport->user_id);
     }
 
     public function delete(User $user, PriceReport $priceReport): bool
     {
-        if ($user->hasRole('super_admin')) {
-            return true;
-        }
-
-        return (int) $priceReport->user_id === (int) $user->id;
+        return $user->isSuperAdmin() || $user->owns($priceReport->user_id);
     }
 
     public function moderate(User $user): bool
     {
-        return $user->hasRole('super_admin');
+        return $user->isSuperAdmin();
     }
 }

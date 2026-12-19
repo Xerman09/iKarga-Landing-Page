@@ -16,17 +16,11 @@ class RefuelLogPolicy
 
     public function view(User $user, RefuelLog $refuelLog): bool
     {
-        if ($user->hasRole('super_admin')) {
-            return true;
+        if ($user->isSuperAdmin() || $user->hasRole('fleet_manager')) {
+            return $user->managesFleet($refuelLog->fleet_id);
         }
 
-        if ($user->hasRole('fleet_manager')) {
-            return $user->fleet_id !== null
-                && $refuelLog->fleet_id !== null
-                && (int) $user->fleet_id === (int) $refuelLog->fleet_id;
-        }
-
-        return (int) $refuelLog->user_id === (int) $user->id;
+        return $user->owns($refuelLog->user_id);
     }
 
     public function create(User $user): bool
@@ -36,19 +30,11 @@ class RefuelLogPolicy
 
     public function update(User $user, RefuelLog $refuelLog): bool
     {
-        if ($user->hasRole('super_admin')) {
-            return true;
-        }
-
-        return (int) $refuelLog->user_id === (int) $user->id;
+        return $user->isSuperAdmin() || $user->owns($refuelLog->user_id);
     }
 
     public function delete(User $user, RefuelLog $refuelLog): bool
     {
-        if ($user->hasRole('super_admin')) {
-            return true;
-        }
-
-        return (int) $refuelLog->user_id === (int) $user->id;
+        return $user->isSuperAdmin() || $user->owns($refuelLog->user_id);
     }
 }

@@ -2,6 +2,16 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.2] - 2026-12-19
+
+### Changed
+- Centralized tenant scoping on the `User` model: `isSuperAdmin()`, `managesFleet()`, `managesStation()` and `owns()` are now the single source of truth for fleet/station/ownership checks.
+- `FleetPolicy`, `VehiclePolicy`, `StationPolicy`, `FuelPricePolicy`, `StationPromoPolicy`, `FuelAllowancePolicy`, `RefuelLogPolicy` and `PriceReportPolicy` delegate to these methods instead of five duplicated private helpers. Authorization behavior is unchanged.
+- Added `App\Livewire\Concerns\AuthorizesTenantRecords` (`authorizedFleet()` / `authorizedStation()`), replacing the copy-pasted resolver boilerplate in 7 fleet and partner Livewire components.
+
+### Added
+- `tests/Feature/UserTenantScopeTest.php` covering super_admin bypass, role-plus-assignment requirements, null/string ids, and the fleet-manager no-driver-fallback rule.
+
 ## [1.0.1] - 2026-12-15
 
 ### Added

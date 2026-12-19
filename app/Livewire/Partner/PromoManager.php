@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Livewire\Partner;
 
+use App\Livewire\Concerns\AuthorizesTenantRecords;
 use App\Models\AuditLog;
 use App\Models\Station;
 use App\Models\StationPromo;
@@ -19,6 +20,8 @@ use Livewire\Component;
 
 class PromoManager extends Component
 {
+    use AuthorizesTenantRecords;
+
     public int $stationId;
 
     public string $title = '';
@@ -197,18 +200,6 @@ class PromoManager extends Component
 
     private function resolveAuthorizedStation(): Station
     {
-        /** @var User|null $user */
-        $user = Auth::user();
-        if (! $user instanceof User) {
-            abort(403);
-        }
-
-        $station = Station::query()
-            ->where('is_deleted', false)
-            ->findOrFail($this->stationId);
-
-        Gate::forUser($user)->authorize('managePromos', $station);
-
-        return $station;
+        return $this->authorizedStation($this->stationId, 'managePromos');
     }
 }
