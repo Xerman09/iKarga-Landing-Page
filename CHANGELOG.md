@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.5] - 2026-12-19
+
+### Security
+- VULN-004: Sanctum personal access tokens now expire after 30 days (`SANCTUM_EXPIRATION`, minutes). Expired tokens are pruned daily via `sanctum:prune-expired`.
+
 ## [1.0.4] - 2026-12-19
 
 ### Security

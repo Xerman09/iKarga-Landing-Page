@@ -50,7 +50,8 @@ return [
     |
     */
 
-    'expiration' => null,
+    // Personal access tokens (mobile app) expire after 30 days by default.
+    'expiration' => (int) env('SANCTUM_EXPIRATION', 60 * 24 * 30),
 
     /*
     |--------------------------------------------------------------------------

@@ -16,3 +16,8 @@ Schedule::job(new ApplyTuesdayPriceAdjustmentJob)
     ->timezone('Asia/Manila')
     ->name('ikarga:tuesday-price-adjustment')
     ->withoutOverlapping();
+
+Schedule::command('sanctum:prune-expired --hours=24')
+    ->daily()
+    ->timezone('Asia/Manila')
+    ->name('ikarga:prune-expired-tokens');
