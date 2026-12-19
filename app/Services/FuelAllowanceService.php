@@ -113,6 +113,7 @@ class FuelAllowanceService
                 'receipt_path' => $receiptPath ?? $locked->receipt_path,
                 'status' => FuelAllowance::STATUS_SUBMITTED,
                 'liquidation_idempotency_key' => $idempotencyKey,
+                'liquidated_by' => $actorId,
             ]);
             $locked->save();
 

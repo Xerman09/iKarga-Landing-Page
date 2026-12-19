@@ -38,6 +38,7 @@ class FuelAllowance extends Model
         'voucher_code',
         'amount',
         'liquidated_amount',
+        'liquidated_by',
         'receipt_path',
         'status',
         'idempotency_key',

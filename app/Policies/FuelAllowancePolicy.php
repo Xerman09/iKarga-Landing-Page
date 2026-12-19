@@ -21,6 +21,12 @@ class FuelAllowancePolicy
 
     public function approve(User $user, FuelAllowance $allowance): bool
     {
+        // Segregation of duties: nobody approves a liquidation they submitted
+        // or an allowance issued to themselves.
+        if ($user->owns($allowance->liquidated_by) || $user->owns($allowance->driver_id)) {
+            return false;
+        }
+
         return $user->managesFleet($allowance->fleet_id);
     }
 

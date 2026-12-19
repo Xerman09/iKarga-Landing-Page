@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.14] - 2026-12-19
+
+### Security
+- VULN-013: Segregation of duties on fuel allowances: a new `fuel_allowances.liquidated_by` column records the submitter, and `FuelAllowancePolicy::approve` refuses approval by the submitter or by the allowance's own driver.
+
 ## [1.0.13] - 2026-12-19
 
 ### Security
