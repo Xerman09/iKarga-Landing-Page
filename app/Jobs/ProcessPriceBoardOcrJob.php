@@ -6,6 +6,8 @@ namespace App\Jobs;
 
 use App\Models\AuditLog;
 use App\Models\PriceReport;
+use App\Models\Station;
+use App\Services\DoeBaselineService;
 use App\Services\GeminiPriceBoardOcrService;
 use App\Services\PriceReportPublisherService;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -36,8 +38,11 @@ class ProcessPriceBoardOcrJob implements ShouldQueue
 
     public function handle(
         GeminiPriceBoardOcrService $ocrService,
-        PriceReportPublisherService $publisher
+        PriceReportPublisherService $publisher,
+        ?DoeBaselineService $baselines = null
     ): void {
+        $baselines ??= app(DoeBaselineService::class);
+
         $report = PriceReport::query()
             ->with(['station', 'user'])
             ->where('is_deleted', false)
@@ -71,6 +76,17 @@ class ProcessPriceBoardOcrJob implements ShouldQueue
             return;
         }
 
+        // The model's confidence is self-reported and can be steered by text in the
+        // image, so OCR only auto-publishes grades the DOE outlier guard can check.
+        $unchecked = $this->gradesWithoutBaseline($report->station, array_keys($prices), $baselines);
+        if ($unchecked !== []) {
+            $report->status = PriceReport::STATUS_QUARANTINED;
+            $report->moderation_notes = 'No active DOE baseline to verify OCR grades ('.implode(', ', $unchecked).'); queued for moderator review.';
+            $report->save();
+
+            return;
+        }
+
         $report->save();
 
         $publisher->evaluateAndPublish(
@@ -79,6 +95,22 @@ class ProcessPriceBoardOcrJob implements ShouldQueue
             'ocr_verified',
             PriceReportPublisherService::POINTS_OCR
         );
+    }
+
+    /**
+     * @param  list<string>  $grades
+     * @return list<string>
+     */
+    private function gradesWithoutBaseline(?Station $station, array $grades, DoeBaselineService $baselines): array
+    {
+        if ($station === null) {
+            return $grades;
+        }
+
+        return array_values(array_filter(
+            $grades,
+            fn (string $grade): bool => $baselines->getActiveBaseline((string) $station->city, $grade, $station->brand) === null
+        ));
     }
 
     /**

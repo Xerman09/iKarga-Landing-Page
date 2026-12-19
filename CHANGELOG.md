@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.32] - 2026-12-19
+
+### Security
+- VULN-033: OCR now sends a Gemini system instruction that treats image text as data plus a strict responseSchema, and ProcessPriceBoardOcrJob only auto-publishes grades that have an active DOE baseline for the outlier guard; others are quarantined regardless of model-reported confidence. (VULN-033)
+
 ## [1.0.31] - 2026-12-19
 
 ### Security
