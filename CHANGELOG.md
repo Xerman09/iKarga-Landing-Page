@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.17] - 2026-12-19
+
+### Security
+- VULN-016: Fleet audit CSV exports escape user-controlled text cells (fleet name/code, plate, vehicle type, fuel grade, driver) that start with `=`, `+`, `-`, `@`, tab or CR by prefixing a single quote. Numeric cells are unchanged.
+
 ## [1.0.16] - 2026-12-19
 
 ### Security

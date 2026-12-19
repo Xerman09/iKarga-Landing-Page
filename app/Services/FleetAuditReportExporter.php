@@ -40,13 +40,13 @@ class FleetAuditReportExporter
 
         foreach ($summary['per_unit'] as $unit) {
             fputcsv($stream, [
-                $fleet->name,
-                $fleet->code,
+                self::csvSafe($fleet->name),
+                self::csvSafe($fleet->code),
                 $periodDays,
-                $unit['plate_number'],
-                $unit['vehicle_type'],
-                $unit['fuel_type'],
-                $unit['driver_name'] ?? 'Unassigned',
+                self::csvSafe($unit['plate_number']),
+                self::csvSafe($unit['vehicle_type']),
+                self::csvSafe($unit['fuel_type']),
+                self::csvSafe($unit['driver_name'] ?? 'Unassigned'),
                 $unit['refuel_count'],
                 number_format($unit['liters'], 2, '.', ''),
                 number_format($unit['actual_spend'], 2, '.', ''),
@@ -56,8 +56,8 @@ class FleetAuditReportExporter
         }
 
         fputcsv($stream, [
-            $fleet->name,
-            $fleet->code,
+            self::csvSafe($fleet->name),
+            self::csvSafe($fleet->code),
             $periodDays,
             'FLEET TOTAL',
             '',
@@ -75,6 +75,22 @@ class FleetAuditReportExporter
         fclose($stream);
 
         return $csv;
+    }
+
+    /**
+     * Neutralize spreadsheet formula injection (CWE-1236): a user-controlled text
+     * cell starting with =, +, -, @, tab or carriage return is prefixed with a
+     * single quote so Excel/Sheets treat it as text. Numeric values pass through.
+     */
+    public static function csvSafe(mixed $value): string
+    {
+        $text = (string) ($value ?? '');
+
+        if ($text === '' || is_numeric($text)) {
+            return $text;
+        }
+
+        return in_array($text[0], ['=', '+', '-', '@', "\t", "\r"], true) ? "'".$text : $text;
     }
 
     /**
