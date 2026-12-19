@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.21] - 2026-12-19
+
+### Security
+- VULN-020: Upgraded symfony/http-foundation from 7.4.26 to 7.4.27, closing the multipart FileBag and signed-URL parsing advisories. (VULN-020)
+
 ## [1.0.20] - 2026-12-19
 
 ### Security
