@@ -58,7 +58,7 @@ it('performs self-serve RA 10173 account erasure with PII anonymization and toke
     // Must require explicit DELETE confirmation
     $this->deleteJson('/api/v1/me', ['confirmation' => 'NO'])->assertUnprocessable();
 
-    $this->deleteJson('/api/v1/me', ['confirmation' => 'DELETE'])
+    $this->deleteJson('/api/v1/me', ['confirmation' => 'DELETE', 'password' => 'password'])
         ->assertOk()
         ->assertJsonPath('data.erased', true);
 

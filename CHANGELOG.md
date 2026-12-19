@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.8] - 2026-12-19
+
+### Security
+- VULN-007: Account erasure now requires re-authentication. `DELETE /api/v1/me` needs the current `password` (`422 INVALID_PASSWORD` otherwise) and is throttled by `throttle:auth`; `POST /account/delete` validates `current_password:web`. Requires iKarga-Mobile-App 1.0.8+ for in-app deletion.
+
 ## [1.0.7] - 2026-12-19
 
 ### Security

@@ -20,6 +20,7 @@ class AccountDeletionWebController extends Controller
     {
         $request->validate([
             'confirmation' => ['required', 'string', 'in:DELETE'],
+            'password' => ['required', 'string', 'current_password:web'],
         ]);
 
         /** @var User $user */

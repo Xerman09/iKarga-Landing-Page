@@ -52,6 +52,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::patch('/me/preferences', [ProfileController::class, 'updatePreferences'])
             ->name('me.preferences.update');
         Route::delete('/me', [AccountDeletionController::class, 'destroy'])
+            ->middleware('throttle:auth')
             ->name('me.destroy');
 
         Route::post('/stations/{station}/price-reports', [PriceReportController::class, 'store'])
