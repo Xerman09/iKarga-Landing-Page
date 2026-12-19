@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.30] - 2026-12-19
+
+### Security
+- VULN-029: Upgraded symfony/error-handler from 7.4.26 to 7.4.27, closing the exception placeholder in messages advisories. (VULN-029)
+
 ## [1.0.29] - 2026-12-19
 
 ### Security
