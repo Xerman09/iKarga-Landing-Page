@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.34] - 2026-12-19
+
+### Security
+- VULN-035: RegionalPriceHeatmap now re-checks pilot_viewer/super_admin role and confirmed MFA in mount() and on every render, since Livewire update requests bypass the /pilot route middleware. (VULN-035)
+
 ## [1.0.33] - 2026-12-19
 
 ### Security

@@ -18,11 +18,17 @@ class RegionalPriceHeatmap extends Component
 
     public string $citySearch = '';
 
+    public function mount(): void
+    {
+        $this->authorizedUser();
+    }
+
     public function render(RegionalPriceHeatmapService $service): View
     {
-        /** @var User|null $user */
-        $user = Auth::user();
-        $currency = $user instanceof User ? ($user->currency ?: 'PHP') : 'PHP';
+        // Re-checked on every Livewire update request, which does not pass through
+        // the /pilot route middleware.
+        $user = $this->authorizedUser();
+        $currency = $user->currency ?: 'PHP';
 
         $cells = $service->buildCitySpreads($this->fuelType, $this->citySearch);
 
@@ -39,5 +45,23 @@ class RegionalPriceHeatmap extends Component
             'cells' => $formattedCells,
             'gradeOptions' => LivePricePublisher::GRADE_LABELS,
         ]);
+    }
+
+    /**
+     * Mirror the /pilot route guard: pilot_viewer or super_admin with confirmed MFA.
+     */
+    private function authorizedUser(): User
+    {
+        $user = Auth::user();
+
+        abort_unless(
+            $user instanceof User
+                && $user->hasAnyRole(['pilot_viewer', 'super_admin'])
+                && (! $user->requiresMandatoryMfa() || $user->hasConfirmedMfa()),
+            403,
+            'Access restricted to authorized Institutional Pilot Viewers and Super Admins.'
+        );
+
+        return $user;
     }
 }
