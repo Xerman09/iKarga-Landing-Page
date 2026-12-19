@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.15] - 2026-12-19
+
+### Security
+- VULN-014: `DisburseAllowanceRequest` now requires `driver_id` and `vehicle_id` to belong to the caller's own fleet (and not be soft-deleted), blocking cross-fleet allowance references.
+
 ## [1.0.14] - 2026-12-19
 
 ### Security
