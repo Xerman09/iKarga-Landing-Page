@@ -63,6 +63,14 @@ class AuthController extends Controller
             );
         }
 
+        if ($user->is_banned) {
+            return ApiResponse::error(
+                'ACCOUNT_BANNED',
+                'This account has been suspended.',
+                403
+            );
+        }
+
         if ($user->hasConfirmedMfa()) {
             $mfaCode = $validated['mfa_code'] ?? null;
             $recoveryCode = $validated['recovery_code'] ?? null;

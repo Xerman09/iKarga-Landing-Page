@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.13] - 2026-12-19
+
+### Security
+- VULN-012: Banned accounts can no longer sign in: `POST /api/v1/auth/login` returns `403 ACCOUNT_BANNED`, and web login uses a `Fortify::authenticateUsing` callback that rejects banned and soft-deleted users.
+
 ## [1.0.12] - 2026-12-19
 
 ### Security
