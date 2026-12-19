@@ -19,9 +19,48 @@ class PriceReportPublisherService
 
     public const POINTS_OCR = 25;
 
+    /** A user earns points for the same station and fuel grade at most once per window. */
+    public const REWARD_COOLDOWN_HOURS = 6;
+
+    /** Maximum number of rewarded reports per user in a rolling 24 hours. */
+    public const DAILY_REWARDED_REPORT_CAP = 10;
+
     public function __construct(
         private readonly PriceReportSanityGuard $sanityGuard
     ) {}
+
+    /**
+     * Anti-farming: return the points a new report may earn, or 0 when the user
+     * was already rewarded for this station and grade within the cooldown window
+     * or has reached the rolling daily cap.
+     */
+    public function eligibleRewardPoints(PriceReport $report, int $basePoints): int
+    {
+        if ($basePoints <= 0) {
+            return 0;
+        }
+
+        $rewarded = PriceReport::query()
+            ->where('user_id', $report->user_id)
+            ->whereKeyNot($report->getKey())
+            ->where('reward_points_awarded', '>', 0);
+
+        $recentSameTarget = (clone $rewarded)
+            ->where('station_id', $report->station_id)
+            ->where('fuel_type', $report->fuel_type)
+            ->where('created_at', '>=', now()->subHours(self::REWARD_COOLDOWN_HOURS))
+            ->exists();
+
+        if ($recentSameTarget) {
+            return 0;
+        }
+
+        $rewardedToday = (clone $rewarded)
+            ->where('created_at', '>=', now()->subDay())
+            ->count();
+
+        return $rewardedToday >= self::DAILY_REWARDED_REPORT_CAP ? 0 : $basePoints;
+    }
 
     /**
      * Evaluate a price report against DOE sanity guardrails:

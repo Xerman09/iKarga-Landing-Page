@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.12] - 2026-12-19
+
+### Security
+- VULN-011: Manual and Confirm Price reports earn points at most once per station and fuel grade every 6 hours (`REWARD_COOLDOWN_HOURS`) and at most 10 rewarded reports per rolling 24 hours (`DAILY_REWARDED_REPORT_CAP`). Prices are still published; only the reward is withheld.
+
 ## [1.0.11] - 2026-12-19
 
 ### Security

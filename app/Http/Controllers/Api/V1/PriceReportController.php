@@ -85,9 +85,12 @@ class PriceReportController extends Controller
         if ($imagePath !== null) {
             ProcessPriceBoardOcrJob::dispatch($report->id);
         } elseif (isset($validated['fuel_type'], $validated['reported_price'])) {
-            $points = $mode === 'confirm'
-                ? PriceReportPublisherService::POINTS_CONFIRM
-                : PriceReportPublisherService::POINTS_MANUAL;
+            $points = $this->publisher->eligibleRewardPoints(
+                $report,
+                $mode === 'confirm'
+                    ? PriceReportPublisherService::POINTS_CONFIRM
+                    : PriceReportPublisherService::POINTS_MANUAL
+            );
 
             $report = $this->publisher->evaluateAndPublish(
                 $report,
