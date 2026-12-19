@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password;
 use Livewire\Livewire;
 
 class AppServiceProvider extends ServiceProvider
@@ -27,6 +28,13 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Livewire::forceAssetInjection();
+
+        // Reject passwords found in known breach corpora (HIBP k-anonymity range API).
+        Password::defaults(function (): Password {
+            $rule = Password::min(8);
+
+            return config('auth.password_breach_check') ? $rule->uncompromised() : $rule;
+        });
 
         RateLimiter::for('auth', function (Request $request): Limit {
             $identifier = Str::lower((string) $request->input('email', 'guest'));

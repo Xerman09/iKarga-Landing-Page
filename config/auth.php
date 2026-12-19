@@ -114,4 +114,17 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Breached Password Check
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, new passwords are checked against the Have I Been Pwned
+    | range API (k-anonymity: only the first 5 SHA-1 hex characters leave the
+    | server). Disabled in the test suite to avoid outbound calls.
+    |
+    */
+
+    'password_breach_check' => (bool) env('AUTH_PASSWORD_BREACH_CHECK', true),
+
 ];

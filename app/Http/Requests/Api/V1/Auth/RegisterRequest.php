@@ -24,7 +24,7 @@ class RegisterRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'string', 'email:rfc', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'confirmed', Password::min(8)->mixedCase()->numbers()],
+            'password' => ['required', 'string', 'confirmed', Password::default()->mixedCase()->numbers()],
             'timezone' => ['sometimes', 'string', 'timezone:all'],
             'currency' => ['sometimes', 'string', Rule::in(CurrencyFormatter::supportedCodes())],
             'default_fuel_type' => ['sometimes', 'string', Rule::in(['diesel', 'unleaded_91', 'premium_95', 'premium_97', 'kerosene'])],

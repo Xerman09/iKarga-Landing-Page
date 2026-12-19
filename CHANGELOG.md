@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.6] - 2026-12-19
+
+### Security
+- VULN-005: Password rules now reject passwords found in the Have I Been Pwned breach corpus (k-anonymity range API) for API registration and all Fortify password flows. Controlled by `AUTH_PASSWORD_BREACH_CHECK` (on by default, off in the test suite).
+
 ## [1.0.5] - 2026-12-19
 
 ### Security
