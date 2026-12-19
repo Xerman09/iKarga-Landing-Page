@@ -63,13 +63,16 @@ class GeminiPriceBoardOcrService
 
         $model = (string) config('services.gemini.model', 'gemini-2.5-flash');
         $baseUrl = rtrim((string) config('services.gemini.base_url', 'https://generativelanguage.googleapis.com/v1beta/models'), '/');
-        $url = sprintf('%s/%s:generateContent?key=%s', $baseUrl, $model, urlencode($apiKey));
+        // Send the key in a header, never the query string, so it cannot leak into
+        // exception messages, HTTP logs, or audit_logs via the request URL.
+        $url = sprintf('%s/%s:generateContent', $baseUrl, $model);
 
         $prompt = 'Extract Philippine retail fuel prices per liter (PHP) from this gas station price pylon or receipt photo. '
             .'Return strictly valid JSON with keys: diesel, unleaded_91, premium_95, premium_97, kerosene (numeric or null if absent), '
             .'and confidence_score (float between 0.0 and 1.0). If the image is blurry or unreadable, return all grades as null and confidence_score 0.0.';
 
         $response = Http::timeout(25)
+            ->withHeaders(['x-goog-api-key' => $apiKey])
             ->post($url, [
                 'contents' => [
                     [

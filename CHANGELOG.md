@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.9] - 2026-12-19
+
+### Security
+- VULN-008: The Gemini OCR client sends the API key in the `x-goog-api-key` header instead of the `?key=` query string, so it can no longer leak into exception messages, HTTP logs or `audit_logs`.
+
 ## [1.0.8] - 2026-12-19
 
 ### Security
