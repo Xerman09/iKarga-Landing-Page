@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.18] - 2026-12-19
+
+### Security
+- VULN-017: Upgraded guzzlehttp/guzzle from 7.18.0 to 7.19.1 (and guzzlehttp/psr7 patch) to close GHSA-jxpx-53gf-mvvw, where a proxy request header could be used as the HTTP proxy under CLI servers. (VULN-017)
+
 ## [1.0.17] - 2026-12-19
 
 ### Security
