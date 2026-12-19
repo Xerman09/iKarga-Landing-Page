@@ -19,7 +19,7 @@
         rel="stylesheet"
     >
 
-    <script>
+    <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
         (function () {
             function applyTheme(theme) {
                 var isDark = theme === 'dark';
@@ -40,6 +40,20 @@
                 }
                 window.dispatchEvent(new CustomEvent('ikarga-theme-changed', { detail: { dark: next === 'dark' } }));
             };
+
+            // Delegated handlers replace inline onclick attributes, which a
+            // nonce-based CSP blocks.
+            document.addEventListener('click', function (event) {
+                var target = event.target instanceof Element ? event.target : null;
+                if (target === null) {
+                    return;
+                }
+                if (target.closest('[data-theme-toggle]')) {
+                    window.ikargaToggleTheme();
+                } else if (target.closest('[data-reload-page]')) {
+                    window.location.reload();
+                }
+            });
 
             try {
                 var stored = localStorage.getItem('ikarga-theme');

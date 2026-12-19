@@ -5,7 +5,6 @@
 <button
     type="button"
     data-theme-toggle
-    onclick="window.ikargaToggleTheme && window.ikargaToggleTheme()"
     aria-pressed="false"
     aria-label="{{ $label }}"
     {{ $attributes->merge([

@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.24] - 2026-12-19
+
+### Security
+- VULN-023: CSP script-src now uses a per-request nonce (Vite::useCspNonce, also picked up by Livewire) instead of 'unsafe-inline'; the layout and cookie banner scripts carry the nonce and inline onclick handlers on the theme toggle and error-state retry were replaced by delegated listeners. (VULN-023)
+
 ## [1.0.23] - 2026-12-19
 
 ### Security

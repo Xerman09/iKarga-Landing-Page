@@ -39,7 +39,7 @@
         </div>
     </div>
 
-    <script>
+    <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
         (function () {
             try {
                 const banner = document.getElementById('ikarga-cookie-banner');
