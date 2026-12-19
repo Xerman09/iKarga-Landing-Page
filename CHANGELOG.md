@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.10] - 2026-12-19
+
+### Security
+- VULN-009: Third-party GitHub Actions are pinned to full commit SHAs (`appleboy/ssh-action` v1.2.5 in the deploy workflow, `shivammathur/setup-php` 2.41.0 in CI), with Dependabot keeping the pins current. Mobile release workflow pinned in iKarga-Mobile-App 1.0.9.
+
 ## [1.0.9] - 2026-12-19
 
 ### Security
