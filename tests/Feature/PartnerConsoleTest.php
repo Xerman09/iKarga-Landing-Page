@@ -45,7 +45,7 @@ it('restricts /partner access to station_staff and super_admin and enforces stat
 
     $this->actingAs($driver)->get('/partner')->assertForbidden();
 
-    $staffA = User::factory()->create(['station_id' => $stationA->id]);
+    $staffA = User::factory()->create(['station_id' => $stationA->id, 'two_factor_secret' => encrypt('JBSWY3DPEHPK3PXP'), 'two_factor_confirmed_at' => now()]);
     $staffA->assignRole('station_staff');
 
     $this->actingAs($staffA)
@@ -59,7 +59,7 @@ it('restricts /partner access to station_staff and super_admin and enforces stat
         ->get('/partner?station_id='.$stationB->id)
         ->assertForbidden();
 
-    $admin = User::factory()->create();
+    $admin = User::factory()->create(['two_factor_secret' => encrypt('JBSWY3DPEHPK3PXP'), 'two_factor_confirmed_at' => now()]);
     $admin->assignRole('super_admin');
 
     $this->actingAs($admin)

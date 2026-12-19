@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Http\Middleware\EnsurePrivilegedMfaEnabled;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -28,6 +29,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Livewire::forceAssetInjection();
+
+        // Re-apply the MFA gate on Livewire update requests from MFA-protected pages.
+        Livewire::addPersistentMiddleware([EnsurePrivilegedMfaEnabled::class]);
 
         // Reject passwords found in known breach corpora (HIBP k-anonymity range API).
         Password::defaults(function (): Password {

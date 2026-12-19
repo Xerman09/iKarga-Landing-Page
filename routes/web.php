@@ -34,7 +34,7 @@ Route::get('/unsubscribe/{token}', UnsubscribeController::class)->name('email.un
 Route::middleware('auth')->post('/account/delete', [AccountDeletionWebController::class, 'destroy'])
     ->name('account.destroy');
 
-Route::middleware(['auth', 'partner.access'])
+Route::middleware(['auth', 'partner.access', 'mfa.required'])
     ->prefix('partner')
     ->name('partner.')
     ->group(function (): void {

@@ -36,7 +36,7 @@ it('renders responsive breakpoints, Light/Dark theme persistence, and zero emoji
         'longitude' => 121.0244,
     ]);
 
-    $staff = User::factory()->create(['station_id' => $station->id]);
+    $staff = User::factory()->create(['station_id' => $station->id, 'two_factor_secret' => encrypt('JBSWY3DPEHPK3PXP'), 'two_factor_confirmed_at' => now()]);
     $staff->assignRole('station_staff');
 
     $partnerHtml = (string) $this->actingAs($staff)->get('/partner')->assertOk()->getContent();

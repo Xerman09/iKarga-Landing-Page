@@ -24,6 +24,7 @@ class User extends Authenticatable
      * @var list<string>
      */
     public const MFA_REQUIRED_ROLES = [
+        'station_staff',
         'fleet_manager',
         'pilot_viewer',
         'super_admin',

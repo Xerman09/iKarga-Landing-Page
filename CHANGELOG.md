@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.7] - 2026-12-19
+
+### Security
+- VULN-006: `station_staff` is now an MFA-required role and `/partner` carries `mfa.required`. `EnsurePrivilegedMfaEnabled` is registered as Livewire persistent middleware so component updates from MFA-protected pages are re-checked.
+
 ## [1.0.6] - 2026-12-19
 
 ### Security

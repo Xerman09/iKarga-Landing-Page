@@ -27,7 +27,7 @@ All core models use `App\Traits\AuditableSoftDeletes`, which automatically manag
 
 - **Password Hashing:** `Argon2id` enforced in `config/hashing.php`
 - **Sessions & Tokens:** Laravel Sanctum (`HttpOnly`, `Secure`, `SameSite=Lax` cookies for web portals; revocable personal access tokens for mobile)
-- **Mandatory MFA (Fortify):** `EnsurePrivilegedMfaEnabled` (`mfa.required`) enforces confirmed 2FA for `fleet_manager`, `pilot_viewer`, and `super_admin`
+- **Mandatory MFA (Fortify):** `EnsurePrivilegedMfaEnabled` (`mfa.required`) enforces confirmed 2FA for `station_staff`, `fleet_manager`, `pilot_viewer`, and `super_admin` (applied to `/partner`, `/fleet`, `/pilot`, `/admin`, and re-applied on Livewire update requests via persistent middleware)
 - **API Login Second Factor:** `POST /api/v1/auth/login` requires `mfa_code` (TOTP) or a single-use `recovery_code` for any user with confirmed 2FA, returning `401 MFA_CODE_REQUIRED` / `401 INVALID_MFA_CODE` otherwise. Users without 2FA (drivers) log in with password only.
 - **Rate Limiting:** Named `throttle:auth` limiter (5 requests/min per normalized email + IP) applied to auth and OTP endpoints
 - **RBAC Roles (`RoleSeeder`):** `driver`, `station_staff`, `fleet_manager`, `pilot_viewer`, `super_admin`
