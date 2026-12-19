@@ -31,7 +31,21 @@ class User extends Authenticatable
     ];
 
     /**
+     * In-memory defaults mirroring the column defaults, so freshly created users
+     * report reward_points = 0 without mass-assigning it.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'reward_points' => 0,
+    ];
+
+    /**
      * The attributes that are mass assignable.
+     *
+     * Privileged columns (reward_points, fleet_id, station_id, is_banned, banned_at,
+     * unsubscribe_token, anonymized_at) are deliberately excluded: server code sets
+     * them with forceFill() or direct assignment so no request payload can.
      *
      * @var list<string>
      */
@@ -42,15 +56,8 @@ class User extends Authenticatable
         'timezone',
         'currency',
         'default_fuel_type',
-        'reward_points',
-        'fleet_id',
-        'station_id',
-        'is_banned',
-        'banned_at',
         'marketing_opt_in',
         'email_unsubscribed_at',
-        'unsubscribe_token',
-        'anonymized_at',
     ];
 
     /**

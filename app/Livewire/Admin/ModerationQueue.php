@@ -112,7 +112,7 @@ class ModerationQueue extends Component
             return;
         }
 
-        $target->fill([
+        $target->forceFill([
             'is_banned' => true,
             'banned_at' => now(),
         ]);

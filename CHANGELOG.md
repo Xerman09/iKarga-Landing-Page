@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.31] - 2026-12-19
+
+### Security
+- VULN-032: Removed reward_points, fleet_id, station_id, is_banned, banned_at, unsubscribe_token and anonymized_at from User $fillable; the moderation ban now uses forceFill and reward_points defaults to 0 in-model. (VULN-032)
+
 ## [1.0.30] - 2026-12-19
 
 ### Security

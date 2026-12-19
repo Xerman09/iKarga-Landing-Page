@@ -30,7 +30,6 @@ class AuthController extends Controller
             'timezone' => $validated['timezone'] ?? 'Asia/Manila',
             'currency' => $validated['currency'] ?? 'PHP',
             'default_fuel_type' => $validated['default_fuel_type'] ?? 'diesel',
-            'reward_points' => 0,
         ]);
 
         Role::query()->firstOrCreate(['name' => 'driver', 'guard_name' => 'web']);
