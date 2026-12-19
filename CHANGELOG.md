@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.35] - 2026-12-19
+
+### Security
+- VULN-036: VerifyWebhookSignature now records each verified signature with Cache::add for longer than the skew window and returns 409 WEBHOOK_REPLAYED for a repeated delivery. (VULN-036)
+
 ## [1.0.34] - 2026-12-19
 
 ### Security

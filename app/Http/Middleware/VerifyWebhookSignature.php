@@ -7,6 +7,7 @@ namespace App\Http\Middleware;
 use App\Support\ApiResponse;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Symfony\Component\HttpFoundation\Response;
 
 class VerifyWebhookSignature
@@ -44,6 +45,12 @@ class VerifyWebhookSignature
 
         if (! hash_equals($expected, $provided)) {
             return ApiResponse::error('INVALID_WEBHOOK_SIGNATURE', 'Webhook HMAC-SHA256 signature verification failed.', 401);
+        }
+
+        // Each signed delivery is accepted once. The key outlives the whole skew
+        // window on both sides, so a captured request cannot be replayed in it.
+        if (! Cache::add('webhook-signature:'.$expected, true, self::MAX_SKEW_SECONDS * 2 + 60)) {
+            return ApiResponse::error('WEBHOOK_REPLAYED', 'This webhook delivery has already been processed.', 409);
         }
 
         return $next($request);
