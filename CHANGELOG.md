@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Landing-Page** are documented in this file.
 
+## [1.0.16] - 2026-12-19
+
+### Security
+- VULN-015: Partner Tier 1 price publishing now runs `PriceReportSanityGuard`: any grade deviating more than PHP 9.00 from the active city DOE baseline is refused with a field error instead of going live.
+
 ## [1.0.15] - 2026-12-19
 
 ### Security

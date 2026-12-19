@@ -10,6 +10,7 @@ use App\Models\FuelPrice;
 use App\Models\Station;
 use App\Services\DoeBaselineService;
 use App\Services\FuelPriceResolver;
+use App\Services\PriceReportSanityGuard;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -55,7 +56,7 @@ class LivePricePublisher extends Component
         }
     }
 
-    public function publish(FuelPriceResolver $resolver): void
+    public function publish(FuelPriceResolver $resolver, PriceReportSanityGuard $sanityGuard): void
     {
         $this->statusMessage = null;
         $this->errorMessage = null;
@@ -78,6 +79,26 @@ class LivePricePublisher extends Component
 
         if ($nonEmpty === []) {
             $this->addError('prices.diesel', 'Enter at least one fuel grade price to publish.');
+
+            return;
+        }
+
+        // Tier 1 prices go live instantly, so they must pass the same DOE
+        // outlier guard that quarantines crowdsourced and OCR reports.
+        $evaluation = $sanityGuard->evaluate(
+            $station,
+            array_map(fn (mixed $value): float => (float) $value, $nonEmpty)
+        );
+
+        if (! $evaluation['passed']) {
+            foreach ($evaluation['outliers'] as $grade => $outlier) {
+                $this->addError("prices.{$grade}", sprintf(
+                    'PHP %s differs from the DOE baseline of PHP %s by more than PHP %s. Check the price before publishing.',
+                    number_format($outlier['reported'], 2),
+                    number_format($outlier['baseline'], 2),
+                    number_format(PriceReportSanityGuard::MAX_DEVIATION_PHP, 2)
+                ));
+            }
 
             return;
         }
